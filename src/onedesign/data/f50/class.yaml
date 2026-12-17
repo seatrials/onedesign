@@ -525,16 +525,17 @@ configurations:
     pitch: 0.0
     trim: {wing: [12.0, 18.0], flap: [16.0, 10.0], jib: [10.0, 15.0]}
     boards: leeward down, windward raised
-    # ESTIMATE: six crew (crew.count) in the windward hull's pods, 80.5 kg each (483 kg, rockwool_flight_2023;
-    # the 438 kg limit was for five). Pod floors 0.8 m below the deck; the hull solid does not model the pods,
-    # so each body is cut where it meets the hull and only what shows above the deck remains.
+    # Positions measured on commons_sf2023_3270_41_gbr_beam.jpg (beam-on, camera solved; 49 px/m): crew heads at
+    # 3.9, 4.8, 6.0, 7.4 and 8.2 m from the transoms, 0.5-0.8 m above the deck, so the pods' floors are about 0.6 m
+    # down; the sixth is placed aft. Six crew (crew.count), 80.5 kg each (483 kg, rockwool_flight_2023; the 438 kg
+    # limit was for five). The hull solid does not model the pods: each body is cut where it meets the hull.
     crew:
-      - {role: driver, pose: crouch, mass: 80.5, x: 2.6, side: windward, off_centre: 0.0, feet: -0.8, facing: 30}
-      - {role: flight_controller, pose: crouch, mass: 80.5, x: 3.4, side: windward, off_centre: 0.0, feet: -0.8, facing: 20}
-      - {role: wing_trimmer, pose: crouch, mass: 80.5, x: 4.3, side: windward, off_centre: 0.0, feet: -0.8, facing: 20}
-      - {role: grinder_1, pose: grind, mass: 80.5, x: 5.2, side: windward, off_centre: 0.0, feet: -0.8, facing: 90}
-      - {role: grinder_2, pose: grind, mass: 80.5, x: 6.0, side: windward, off_centre: 0.0, feet: -0.8, facing: -90}
-      - {role: strategist, pose: crouch, mass: 80.5, x: 6.8, side: windward, off_centre: 0.0, feet: -0.8, facing: 20}
+      - {role: driver, pose: crouch, mass: 80.5, x: 3.1, side: windward, off_centre: 0.0, feet: -0.6, facing: 30}
+      - {role: flight_controller, pose: grind, mass: 80.5, x: 3.9, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
+      - {role: wing_trimmer, pose: grind, mass: 80.5, x: 4.8, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
+      - {role: grinder_1, pose: crouch, mass: 80.5, x: 6.0, side: windward, off_centre: 0.0, feet: -0.6, facing: 90}
+      - {role: grinder_2, pose: crouch, mass: 80.5, x: 7.3, side: windward, off_centre: 0.0, feet: -0.6, facing: -90}
+      - {role: strategist, pose: crouch, mass: 80.5, x: 8.2, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
   foiling_downwind:
     wing: w24
     sails: [wing, jib]
@@ -543,16 +544,17 @@ configurations:
     pitch: 0.0
     trim: {wing: [28.0, 36.0], flap: [22.0, 14.0], jib: [30.0, 38.0]}
     boards: leeward down, windward raised
-    # ESTIMATE: six crew (crew.count) in the windward hull's pods, 80.5 kg each (483 kg, rockwool_flight_2023;
-    # the 438 kg limit was for five). Pod floors 0.8 m below the deck; the hull solid does not model the pods,
-    # so each body is cut where it meets the hull and only what shows above the deck remains.
+    # Positions measured on commons_sf2023_3270_41_gbr_beam.jpg (beam-on, camera solved; 49 px/m): crew heads at
+    # 3.9, 4.8, 6.0, 7.4 and 8.2 m from the transoms, 0.5-0.8 m above the deck, so the pods' floors are about 0.6 m
+    # down; the sixth is placed aft. Six crew (crew.count), 80.5 kg each (483 kg, rockwool_flight_2023; the 438 kg
+    # limit was for five). The hull solid does not model the pods: each body is cut where it meets the hull.
     crew:
-      - {role: driver, pose: crouch, mass: 80.5, x: 2.6, side: windward, off_centre: 0.0, feet: -0.8, facing: 30}
-      - {role: flight_controller, pose: crouch, mass: 80.5, x: 3.4, side: windward, off_centre: 0.0, feet: -0.8, facing: 20}
-      - {role: wing_trimmer, pose: crouch, mass: 80.5, x: 4.3, side: windward, off_centre: 0.0, feet: -0.8, facing: 20}
-      - {role: grinder_1, pose: grind, mass: 80.5, x: 5.2, side: windward, off_centre: 0.0, feet: -0.8, facing: 90}
-      - {role: grinder_2, pose: grind, mass: 80.5, x: 6.0, side: windward, off_centre: 0.0, feet: -0.8, facing: -90}
-      - {role: strategist, pose: crouch, mass: 80.5, x: 6.8, side: windward, off_centre: 0.0, feet: -0.8, facing: 20}
+      - {role: driver, pose: crouch, mass: 80.5, x: 3.1, side: windward, off_centre: 0.0, feet: -0.6, facing: 30}
+      - {role: flight_controller, pose: grind, mass: 80.5, x: 3.9, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
+      - {role: wing_trimmer, pose: grind, mass: 80.5, x: 4.8, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
+      - {role: grinder_1, pose: crouch, mass: 80.5, x: 6.0, side: windward, off_centre: 0.0, feet: -0.6, facing: 90}
+      - {role: grinder_2, pose: crouch, mass: 80.5, x: 7.3, side: windward, off_centre: 0.0, feet: -0.6, facing: -90}
+      - {role: strategist, pose: crouch, mass: 80.5, x: 8.2, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
   hullborne:
     wing: w24
     sails: [wing, jib]
@@ -561,13 +563,14 @@ configurations:
     pitch: 0.0
     trim: {wing: [20.0, 26.0], flap: [6.0, 4.0], jib: [16.0, 22.0]}
     boards: both down
-    # ESTIMATE: six crew (crew.count) in the hulls' pods (the windward hull here), 80.5 kg each (483 kg, rockwool_flight_2023;
-    # the 438 kg limit was for five). Pod floors 0.8 m below the deck; the hull solid does not model the pods,
-    # so each body is cut where it meets the hull and only what shows above the deck remains.
+    # Positions measured on commons_sf2023_3270_41_gbr_beam.jpg (beam-on, camera solved; 49 px/m): crew heads at
+    # 3.9, 4.8, 6.0, 7.4 and 8.2 m from the transoms, 0.5-0.8 m above the deck, so the pods' floors are about 0.6 m
+    # down; the sixth is placed aft. Six crew (crew.count), 80.5 kg each (483 kg, rockwool_flight_2023; the 438 kg
+    # limit was for five). The hull solid does not model the pods: each body is cut where it meets the hull.
     crew:
-      - {role: driver, pose: crouch, mass: 80.5, x: 2.6, side: windward, off_centre: 0.0, feet: -0.8, facing: 30}
-      - {role: flight_controller, pose: crouch, mass: 80.5, x: 3.4, side: windward, off_centre: 0.0, feet: -0.8, facing: 20}
-      - {role: wing_trimmer, pose: crouch, mass: 80.5, x: 4.3, side: windward, off_centre: 0.0, feet: -0.8, facing: 20}
-      - {role: grinder_1, pose: grind, mass: 80.5, x: 5.2, side: windward, off_centre: 0.0, feet: -0.8, facing: 90}
-      - {role: grinder_2, pose: grind, mass: 80.5, x: 6.0, side: windward, off_centre: 0.0, feet: -0.8, facing: -90}
-      - {role: strategist, pose: crouch, mass: 80.5, x: 6.8, side: windward, off_centre: 0.0, feet: -0.8, facing: 20}
+      - {role: driver, pose: crouch, mass: 80.5, x: 3.1, side: windward, off_centre: 0.0, feet: -0.6, facing: 30}
+      - {role: flight_controller, pose: grind, mass: 80.5, x: 3.9, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
+      - {role: wing_trimmer, pose: grind, mass: 80.5, x: 4.8, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
+      - {role: grinder_1, pose: crouch, mass: 80.5, x: 6.0, side: windward, off_centre: 0.0, feet: -0.6, facing: 90}
+      - {role: grinder_2, pose: crouch, mass: 80.5, x: 7.3, side: windward, off_centre: 0.0, feet: -0.6, facing: -90}
+      - {role: strategist, pose: crouch, mass: 80.5, x: 8.2, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}

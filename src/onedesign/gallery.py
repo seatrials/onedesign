@@ -1,7 +1,8 @@
 """Overview renders for the README: each boat sailing with its crew, and each boat with its crew lifted off (the crew
 are separate objects, printed and meshed on their own).
 
-    python -m onedesign.gallery [j105 ilca7 f50]      -> docs/gallery/<id>_sailing.png, <id>_parts.png
+    python -m onedesign.gallery [j105 ilca7 f50]
+        -> docs/gallery/<id>_sailing.png, <id>_parts.png, <id>_turntable.gif; docs/models/<id>_boat.stl, <id>_crew.stl
 """
 
 from __future__ import annotations
@@ -98,7 +99,50 @@ def main(argv=None):
     for cid in ids:
         sailing(cid)
         parts(cid)
+        models(cid)
+        turntable(cid)
         print(cid, "done")
+
+
+def turntable(cid, n=36, W=480, H=580, spp=40, fps=12):
+    """An animated GIF orbiting the boat (crew aboard), for the README: docs/gallery/<id>_turntable.gif."""
+    s = SHOTS[cid]
+    boat = _build(cid, s["configuration"])
+    if s["heel"]:
+        boat = boat.heeled(s["heel"])
+    meshes = R.boat_meshes(boat, split_deck=True)
+    # one zoom for every frame: the widest of a few views
+    cams = [_camera(boat, az, s["cam_z"], s["fov"], W, H, fill=0.9) for az in (-90, -45, 0, 45, 90, 135, 180)]
+    f = min(c.focal_px for c in cams)
+    c0 = _camera(boat, -90, s["cam_z"], s["fov"], W, H, fill=0.9)
+    pts = np.vstack([m.vertices for m, _ in meshes.values()])
+    lo, hi = pts.min(axis=0), pts.max(axis=0)
+    target = (lo + hi) / 2
+    target[2] = max(target[2] * 0.9, 1.0)
+    d = float(np.linalg.norm(c0.position[:2] - target[:2]))
+    frames = []
+    for i in range(n):
+        az = math.radians(s["az"] + 360.0 * i / n)
+        pos = np.array([target[0] + d * math.cos(az), target[1] + d * math.sin(az), s["cam_z"]])
+        v = target - pos
+        cam = R.Camera(pos, math.atan2(v[1], v[0]), math.atan2(v[2], math.hypot(v[0], v[1])), 0.0, f, W, H)
+        img = R.render(meshes, cam, R.MATERIALS, sun=s["sun"], spp=spp)
+        frames.append(Image.fromarray(img).convert("P", palette=Image.ADAPTIVE, colors=255))
+    OUT.mkdir(parents=True, exist_ok=True)
+    frames[0].save(OUT / f"{cid}_turntable.gif", save_all=True, append_images=frames[1:], duration=int(1000 / fps),
+                   loop=0, optimize=True)
+
+
+def models(cid):
+    """Binary STLs that GitHub shows in its 3D viewer: the boat (solids, sails thickened) and its crew, apart."""
+    from .geometry.mesh import union
+    s = SHOTS[cid]
+    boat = _build(cid, s["configuration"])
+    out = REPO / "docs" / "models"
+    out.mkdir(parents=True, exist_ok=True)
+    parts = list(boat.solids.values()) + [boat.sail_mesh(n, 0.02) for n in boat.sails]
+    union(parts).export(out / f"{cid}_boat.stl")
+    union(list(boat.crew_meshes().values())).export(out / f"{cid}_crew.stl")
 
 
 if __name__ == "__main__":

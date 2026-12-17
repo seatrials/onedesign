@@ -314,22 +314,23 @@ configurations:
   upwind:
     sails: [main, jib]
     trim: {main: [1.0, 9.0], jib: [11.0, 17.0]}
-    # ESTIMATE (positions and poses): five crew at the rule 7.1 limit (crew.max_weight 500 kg, 100 kg each); helm
-    # and mainsheet aft on the windward side deck, three on the windward rail facing out, legs over the side.
+    # Positions measured on a beam-on photo of a J/105 racing upwind (sources/j105, local only; scaled from the mast
+    # and LOA): the rail crew bunched from 0.4 to 1.6 m aft of the mast, legs over the side; the trimmer and helm
+    # aft, 3.6 and 4.6 m aft of the mast. Five crew at the rule 7.1 limit (crew.max_weight 500 kg, 100 kg each).
     crew:
-      - {role: helm, pose: helm, mass: 100, x: 2.0, side: windward, inboard: 0.30, facing: 45}
-      - {role: main_trimmer, pose: sit, mass: 100, x: 2.9, side: windward, inboard: 0.35, facing: 75}
-      - {role: rail_1, pose: rail, mass: 100, x: 4.1, side: windward, inboard: 0.22, facing: -90}
-      - {role: rail_2, pose: rail, mass: 100, x: 4.8, side: windward, inboard: 0.22, facing: -90}
-      - {role: rail_3, pose: rail, mass: 100, x: 5.5, side: windward, inboard: 0.22, facing: -90}
+      - {role: helm, pose: helm, mass: 100, x: 1.8, side: windward, inboard: 0.30, facing: 45}
+      - {role: main_trimmer, pose: sit, mass: 100, x: 2.8, side: windward, inboard: 0.32, facing: 75}
+      - {role: rail_1, pose: rail, mass: 100, x: 4.8, side: windward, inboard: 0.22, facing: -90}
+      - {role: rail_2, pose: rail, mass: 100, x: 5.4, side: windward, inboard: 0.22, facing: -90}
+      - {role: rail_3, pose: rail, mass: 100, x: 6.0, side: windward, inboard: 0.22, facing: -90}
   downwind_a2:
     sails: [main, spinnaker]
     trim: {main: [60.0, 72.0], spinnaker: [40.0, 58.0]}
-    # ESTIMATE: helm and main to windward aft, the kite trimmer to leeward watching the luff, two crew forward
-    # to windward sitting in.
+    # Positions fore and aft from commons_J105spin.jpg (back-projected with the solved camera): helm at 2.1,
+    # crew at 3.0, 4.1, 4.9 and 5.5 m, one more at the mast. Sides are estimates: kite trimmer to leeward.
     crew:
       - {role: helm, pose: helm, mass: 100, x: 2.0, side: windward, inboard: 0.30, facing: 45}
-      - {role: main_trimmer, pose: sit, mass: 100, x: 2.9, side: windward, inboard: 0.35, facing: 75}
-      - {role: kite_trimmer, pose: sit, mass: 100, x: 3.6, side: leeward, inboard: 0.30, facing: 60}
-      - {role: crew_4, pose: sit, mass: 100, x: 4.5, side: windward, inboard: 0.30, facing: 90}
-      - {role: crew_5, pose: sit, mass: 100, x: 5.2, side: windward, inboard: 0.30, facing: 90}
+      - {role: main_trimmer, pose: sit, mass: 100, x: 3.0, side: windward, inboard: 0.32, facing: 75}
+      - {role: kite_trimmer, pose: sit, mass: 100, x: 4.1, side: leeward, inboard: 0.30, facing: 60}
+      - {role: crew_4, pose: sit, mass: 100, x: 4.9, side: windward, inboard: 0.30, facing: 90}
+      - {role: crew_5, pose: sit, mass: 100, x: 5.5, side: windward, inboard: 0.30, facing: 90}
