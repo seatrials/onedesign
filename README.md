@@ -1,2 +1,153 @@
 # onedesign
-Digital renders of boats
+
+One sourced definition of each one-design boat. Every Seatrials project takes its geometry from here:
+
+- CFD (fleet-wind-shadow);
+- racing and navigation sims (sailrl);
+- wind-tunnel models printed in 3D;
+- design challenges.
+
+Every number has a unit, a kind and a source. The kinds are published, class rule, certificate, official offsets, measured on a drawing, or estimate. Every build is checked against the sources it was not tuned to.
+
+| J/105 | ILCA 7 (Laser) | SailGP F50 |
+|:---:|:---:|:---:|
+| ![J/105 upwind with five crew](docs/gallery/j105_sailing.png) | ![ILCA 7 upwind, hiking](docs/gallery/ilca7_sailing.png) | ![F50 foiling upwind](docs/gallery/f50_sailing.png) |
+| 10.5 m keelboat, five crew | 4.2 m singlehander | 15 m foiling catamaran, six crew |
+
+All images are physically based renders (Mitsuba 3) of the exported geometry, not illustrations.
+
+## Checked against photographs
+
+For each photo, the camera is solved from landmarks picked in it: masthead, stem, transom corners and gooseneck. The camera fit also solves for the boat's heel. The model is then rendered from that camera and its outline drawn over the photo (magenta). The boom is checked as well, but the solve never uses it. The fit is the rms distance between the model's landmarks and the photo's.
+
+| | photo · model · overlay | camera fit |
+|---|---|---|
+| **J/105** reaching under the A2 | ![](docs/renders/j105_spin.jpg) | 6.8 px (1.2 % of width) |
+| **ILCA 7** close-hauled, beam on | ![](docs/renders/ilca7_beam.jpg) | 8.3 px (0.7 %) |
+| **ILCA 7** close-hauled, from leeward | ![](docs/renders/ilca7_upwind.jpg) | 5.9 px (0.7 %) |
+| **F50** GBR, San Francisco 2023 | ![](docs/renders/f50_sf2023.jpg) | 13.0 px (0.5 %) |
+| **F50** CAN, Halifax 2024 | ![](docs/renders/f50_halifax.jpg) | 6.1 px (0.4 %) |
+
+Photos, all from Wikimedia Commons:
+- J/105: Jeff Johnstone (J/Boats), 1995, copyrighted free use;
+- ILCA beam-on: Ahunt, 2020, CC0;
+- ILCA from leeward: User:Etnoy, CC BY-SA 3.0;
+- F50 San Francisco: Gregory Varnum, 2023, CC BY-SA 4.0;
+- F50 Halifax: Jenhallcanada, 2024, CC BY-SA 4.0.
+
+Links are in [docs/renders/photos.yaml](docs/renders/photos.yaml).
+
+The sails are trimmed as in each photo, with sheet, vang, cunningham and outhaul set:
+- **Vang:** it bends the mast and twists the head.
+- **Cunningham:** it pulls the draft forward and flattens the sail.
+- **Vang setting:** it is fitted so that the model's boom lies along the photo's.
+
+## Crew are separate objects
+
+Each sailor is a simple articulated body, posed for the job:
+- J/105: hiking on the rail, helming, trimming;
+- ILCA: hiking from the side deck;
+- F50: crouched or grinding in a pod.
+
+Each body is watertight and weighs what the class says, at 1000 kg/m³:
+- J/105: 500 kg in five;
+- ILCA: 80 kg;
+- F50: 483 kg in six.
+
+Each body is also cut clear of the hull, so nothing overlaps.
+
+Crew are never merged into the boat's own files:
+- `cfd/crew/<role>.stl`, `crew.stl` and `crew.json`: masses, centres of mass and roles;
+- a second print file at the same scale, to glue on or leave off;
+- separate nodes in `sim/boat.glb`.
+
+| J/105 | ILCA 7 | F50 |
+|:---:|:---:|:---:|
+| ![J/105 crew lifted off](docs/gallery/j105_parts.png) | ![ILCA crew lifted off](docs/gallery/ilca7_parts.png) | ![F50 crew lifted off](docs/gallery/f50_parts.png) |
+
+Crew places and poses are estimates. Each photo can set its own in `photos.yaml`.
+
+## What is sourced, and what is not
+
+| | J/105 | ILCA 7 | F50 |
+|---|---|---|---|
+| hull | J/Boats drawings, sheer set to ORC's measured freeboards; displacement and GM fitted to the ORC certificate | class diagrams and a Wikimedia side view; volume from two published hull studies | photos and published dimensions (no drawings are public) |
+| rig and sails | ORC certificate (I, J, P, E, sail areas and girths) | class rules (luff, leech, foot, widths) | published wing sizes (18, 24, 27.5 m); jib measured on photos |
+| rigging | estimates (spreaders, wire sizes) | estimates (vang, sheet, traveller) | estimates (forestay to the hounds seen in photos) |
+| known gap | waterplane 5.5 % smaller than ORC's: ORC's offsets would settle it | rule maximum widths give 8.7 m² of sail against the 7.06 m² quoted | most of the boat is estimated |
+
+The per-class report checks the J/105 on 17 independent checks. It passes 16; the only miss is the waterplane: [docs/j105/REPORT.md](docs/j105/REPORT.md).
+
+A side-by-side comparison of the three classes with every source is in `docs/comparison/index.html`. Open it in a browser.
+
+## Feedback wanted
+
+- Do the boats look right to someone who sails them? Check the hull shape, rig proportions, sail shapes and trim.
+- Are the crew positions and poses plausible for each boat and point of sail?
+- Which matters more next: J/105 hull offsets from ORC, measured mast bend, or real rigging sizes?
+- Anything you would need from the exports (CFD, print, sim) that isn't there?
+
+## Use
+
+```bash
+python3.12 -m venv .venv && .venv/bin/pip install -e '.[figures,render,test]'
+.venv/bin/onedesign list
+.venv/bin/onedesign check j105              # the checks table
+.venv/bin/onedesign build j105 --scale 50   # exports to out/j105/, figures and docs/j105/REPORT.md
+.venv/bin/python -m onedesign.photomatch    # re-solve and re-render the photo comparisons (Mitsuba)
+.venv/bin/python -m onedesign.gallery       # the renders above
+.venv/bin/python -m pytest -q
+```
+
+From another project, pin a release and build in code:
+
+```python
+# pip install "onedesign @ git+https://github.com/seatrials/onedesign@v0.1.0"
+from onedesign.boats import j105, ilca7, f50
+boat = j105.build("upwind")            # or "downwind_a2"; ilca7: "upwind", "downwind"; f50: "foiling_upwind", ...
+boat.hull                              # closed trimesh: canoe body, coachroof, keel, bulb, rudder
+boat.sails["main"]                     # (n_luff, n_chord, 3) surface points
+boat.rigging["forestay"]               # polyline + diameter
+boat.crew["helm"].mesh, boat.crew["helm"].mass
+boat.points["masthead"]                # named reference points
+heeled = boat.heeled(20)               # rotated about the x axis (crew and rigging too)
+bare = j105.build("upwind", crew=False)
+```
+
+## What `build` writes, per configuration
+
+- `cfd/`:
+  - closed STL solids in metres, one per part, with the sails thickened;
+  - the whole boat;
+  - the boat above the DWL, for air-only CFD over a flat sea;
+  - the hull below it, for hydrodynamics;
+  - `rigging.json` and `rigging.stl`, for windage;
+  - `crew/`, `crew.stl` and `crew.json`.
+- `sim/boat.glb`: named parts, with the sails as open surfaces and rigging and crew as their own nodes.
+- `print/`: one watertight STL in millimetres at the chosen scale.
+  - Sails and spars are thickened to printable walls.
+  - The model is cut at the DWL, to sit on a tunnel floor.
+  - The crew are a second STL.
+- `physics_<configuration>.json`: hydrostatics, sail areas and centres of effort, reference points, and crew masses and centre of mass.
+
+## Layout
+
+```
+src/onedesign/data/<class>/   class.yaml (sourced numbers, configurations, crew), lines.yaml (traced drawings)
+sources/<class>/              the sources themselves: PDFs, drawings, transcribed pages, photos
+src/onedesign/geometry/       hull lines, foils, sails (with sail controls), rigging, crew, mesh helpers
+src/onedesign/boats/          one builder per class (and checks for the J/105)
+src/onedesign/hydrostatics.py volumes, waterplanes, wetted area, GM
+src/onedesign/render.py       Mitsuba scenes, cameras solved from photo landmarks
+src/onedesign/photomatch.py   the photo comparisons (docs/renders/photos.yaml)
+src/onedesign/compare.py      the side-by-side page (docs/comparison/)
+src/onedesign/frames.py       conversions to fleet-wind-shadow's and sailrl's frames
+docs/SCHEMA.md                the data schema and the frame
+```
+
+Frame (all classes):
+- x: metres forward of the aftmost point of the hull;
+- y: to port;
+- z: up from the design waterline.
+
+Sails are drawn on starboard tack, so leeward is +y and the crew sit at −y.

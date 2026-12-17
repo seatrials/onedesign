@@ -1,0 +1,36 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+out/
+# photos whose origin and licence are not recorded (kept locally for photomatch only)
+sources/j105/j105_photo_downwind_stern.jpg
+sources/j105/j105_photo_upwind_beam.jpg
+sources/ilca7/ilca7_photo_beam.jpg
+sources/ilca7/ilca7_photo_bow_quarter.jpg
+docs/renders/j105_downwind.jpg
+
+# third-party documents not redistributed (see sources/MANIFEST.md)
+sources/j105/jboats_profile.png
+sources/j105/jboats_deck.png
+sources/j105/j105_class_rules_2026.pdf
+sources/j105/rudder_offsets.pdf
+sources/j105/shoal_keel_offsets.pdf
+sources/f50/sailgp_f50_page_render.png
+sources/ilca7/ilca_handbook_2024.pdf
+sources/ilca7/ilca_handbook_2024.txt
+sources/ilca7/ilca_class_rules_2020_worldsailing.pdf
+sources/ilca7/ilca_class_rules_2020_worldsailing.txt
+sources/ilca7/ilca_rules_diagram_hull_p33.png
+sources/ilca7/ilca_rules_diagram_spars_foils_p34.png
+sources/ilca7/ilca_rules_diagram_mk1_sail_p35.png
+sources/ilca7/ilca_rules_diagram_mk2_sail_p36.png
+sources/ilca7/ilca_measurement_bylaw-42.png
+sources/ilca7/ilca_measurement_bylaw-43.png
+sources/ilca7/magnander_larsson_2023_jst.pdf
+sources/ilca7/magnander_larsson_2023_jst.txt
+sources/ilca7/lindstrand_peter_2014_chalmers_msc.pdf
+sources/ilca7/lindstrand_peter_2014_chalmers_msc.txt
+sources/ilca7/day_2017_oe_dinghy_performance.pdf
+sources/ilca7/day_2017_oe_dinghy_performance.txt

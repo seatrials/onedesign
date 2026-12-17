@@ -1,0 +1,37 @@
+{{short description|Class of racing catamaran yacht that was developed for the 2017 America's Cup}}
+{{Use dmy dates|date=March 2025}}
+{{Infobox sailboat specifications
+|design        = development class<ref>{{cite web|url=http://noticeboard.acracemgt.com/home/ac-class/ac-class-rule-changes|title=AC50 class rule version 1.11|website=America's Cup Event Authority|date=9 June 2016}}</ref>
+|crew          = 6
+|image         = Oracle_Racing_AC50.jpg
+|image_caption = America's Cup defender ''[[Oracle Racing|17]]'', 2017
+|construction  = carbonfiber
+|type          = inshore racing catamaran
+|loh           = {{convert|15.00|m|ftin|abbr=on}}
+|beam          = {{convert|8.47|m|ftin|abbr=on}}
+|hull_weight   = {{convert|2332|-|2432|kg|abbr=on}}
+|ballast       = forbidden (solid or liquid)
+|mast_height   = {{convert|23.60|m|ftin|abbr=on}}
+|air_draft     = {{convert|24.90|m|ftin|abbr=on}}
+|draft         = {{convert|2.40|m|ftin|abbr=on}}
+|mainsail_area = {{convert|100|m2|sqft|abbr=on}} (wingsail)
+|rig_type      = wingsail sloop
+|appendages    = • L-shaped daggerboards<br>• T-shaped rudders
+}}
+The '''AC50''' (defined in the America's Cup rules as '''AC Class yacht''', or '''ACC''') was a [[wingsail]] [[catamaran]] development rule that governed the construction of the yachts used in the [[2017 Louis Vuitton Cup]] and the [[2017 America's Cup]]. Like the larger [[AC72]]s used in the 2013 America's Cup, AC50s used L-shaped daggerboard stabilizers as well as T-shaped rudder elevators that were able to generate enough lift to allow the boats to exit displacement mode in winds in excess of 7kt. Prototype versions of crossbeams, wingsails, appendages, as well as steering and trimming systems had been tested by all syndicates on [[AC45]] platforms as surrogate yachts before building their AC50. The class allowed hydraulic control of the wingsails and appendages. Motors and computer automation was banned in the class. Each challenger team was only allowed to build one AC50 for competition and only six boats were built. The class was replaced with the monohull [[AC75]] after the 2017 America's Cup.
+
+The class achieved a maximum peak speed of {{convert|47.2|kn|mi/h km/h}} over the water, recorded by ACRM telemetry aboard Sweden's ''[[Artemis Technologies|Magic Blue]]''.<ref>{{citation |url= http://drive.google.com/uc?id=0BzkoH6r9Mf_JY0dBNW9fZHVyMDQ |title= Peak speed, raw data |publisher= America's Cup Race Management |place=Bermuda |date= 6 June 2017 |work= 170606.zip/20170606151002-NAV-SWE.csv |time= 15:13:05.797-15:13:06.597, 15:28:40.797-15:28:41.597}}</ref>
+
+The 2017 America's Cup class winning boat, designed by a team led by [[Daniel Bernasconi]] and sailed by [[Team New Zealand]], featured a distinct polyhedral daggerboard stabilizer and pedal-powered hydraulics to control its 24m high fixed-wing mainsail; four crew providing the power from cycling stations in each hull instead of grinding winches by hand.<ref>{{cite web |title=John Britten Black Pin Winner, 2017 |url=https://designersinstitute.nz/initiatives/black-pin/2017/dan-bernasconi/interview/ |website=The Designers Institute of New Zealand |access-date=18 March 2021}}</ref><ref>{{cite news |last1=Greaves |first1=Simon |title=New Zealand pedals towards America's Cup Victory |url=https://www.ft.com/content/02a27c50-54fb-11e7-80b6-9bfa4c1f83d2 |publisher=Financial Times |date=24 June 2017}}</ref>
+
+The AC50 design was developed into the one design [[F50 (catamaran)|F50]] class used for the [[SailGP]] competition.
+
+==References==
+{{reflist}}
+
+{{America'sCup}}
+
+[[Category:America's Cup yachts]]
+[[Category:Catamarans]]
+[[Category:Box rule sailing classes]]
+[[Category:2017 America's Cup]]

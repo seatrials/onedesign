@@ -1,0 +1,335 @@
+# J/105: every number the model is built from, with where it comes from.
+# Schema: docs/SCHEMA.md. Units SI (m, kg, m2, deg). Frame: x forward of the aftmost point of the hull,
+# y to port, z up from the design waterline (DWL); see frame below.
+schema: onedesign/class/1
+id: j105
+name: J/105
+designer: Rod Johnstone
+builder: J/Boats (Newport, RI), from 1991
+rig: fractional sloop, aluminium mast, retractable carbon bowsprit, asymmetric spinnaker
+
+frame:
+  x: metres forward of the aftmost point of the hull (the foot of the reverse transom)
+  y: metres to port
+  z: metres up from the design waterline (DWL)
+  dwl: the waterline at which the draft is the published 1.98 m (J/Boats); see hull.draft
+
+sources:
+  jboats_specs:
+    title: J/Boats J/105 technical specifications
+    url: https://www.jboats.com/j105-tech-specs
+    accessed: 2026-12-16
+  jboats_drawings:
+    title: J/Boats J/105 profile and deck drawings (images on the tech-specs page)
+    url: https://www.jboats.com/j105-tech-specs
+    files: [sources/j105/jboats_profile.png, sources/j105/jboats_deck.png]
+    accessed: 2026-12-16
+  class_rules_2026:
+    title: J/105 Class Association rules, effective 2026-01-01
+    url: https://j105.org/wp-content/uploads/2025/12/Class-Rules-2026-final.pdf
+    files: [sources/j105/j105_class_rules_2026.pdf]
+    accessed: 2026-12-16
+  class_rudder_offsets:
+    title: J/105 class official rudder offsets (J/Boats, 2002-05-14)
+    url: https://archive.j105.org/docs/rudder.pdf
+    files: [sources/j105/rudder_offsets.pdf]
+    accessed: 2026-12-16
+  class_shoal_keel_offsets:
+    title: J/105 class official shoal keel offsets (J/Boats, 2002-05-14)
+    url: https://archive.j105.org/docs/shoalkeel.pdf
+    files: [sources/j105/shoal_keel_offsets.pdf]
+    accessed: 2026-12-16
+  orc_od_2026:
+    title: ORC One Design International Certificate 2026, J-105 class sample (ORC Ref 02920004HP9)
+    url: https://data.orc.org/public/WPub.dll/CC/02920004HP9
+    files: [sources/j105/orc_od_2026_02920004HP9.md]
+    accessed: 2026-12-16
+
+quantities:
+  # ---------------------------------------------------------------- hull
+  hull.loa:
+    value: 10.51
+    unit: m
+    kind: published
+    source: jboats_specs
+    note: 34.50 ft. Scales the profile drawing (stern foot to stem head).
+    alternatives:
+      - {value: 10.570, source: orc_od_2026, note: ORC length overall (measured over the stemhead fitting)}
+  hull.beam:
+    value: 3.35
+    unit: m
+    kind: published
+    source: jboats_specs
+    note: Scales the deck drawing.
+    alternatives:
+      - {value: 3.344, source: orc_od_2026}
+  hull.lwl:
+    value: 8.99
+    unit: m
+    kind: published
+    source: jboats_specs
+    note: 29.50 ft; a check, not an input (the model's waterline length is computed).
+  hull.draft:
+    value: 1.98
+    unit: m
+    kind: published
+    source: jboats_specs
+    note: Standard keel, 6.50 ft. Sets the DWL against the keel bottom on the drawing.
+    alternatives:
+      - {value: 2.004, source: orc_od_2026, note: at the measured lightship displacement of 3891 kg}
+  hull.displacement_design:
+    value: 3515
+    unit: kg
+    kind: published
+    source: jboats_specs
+    note: 7,750 lb, the builder's design displacement. The hull's underwater sections are fitted to float at the DWL at this weight.
+  hull.displacement_lightship:
+    value: 3891
+    unit: kg
+    kind: certificate
+    source: orc_od_2026
+    note: Measured lightship; agrees with the class minimum empty weight (class_rules_2026 7.3.1, 3,890 kg).
+  hull.empty_weight_min:
+    value: 3890
+    unit: kg
+    kind: rule
+    source: class_rules_2026
+    note: Rule 7.3.1, Exhibit 7.3A (empty, dry, clean bottom; correctors allowed).
+  hull.ballast:
+    value: 1542
+    unit: kg
+    kind: published
+    source: jboats_specs
+    note: Lead and antimony fin keel with bulb, bolted to a moulded stub.
+  hull.wetted_area_lightship:
+    value: 22.69
+    unit: m2
+    kind: certificate
+    source: orc_od_2026
+    note: Check. From ORC's hull offsets at 3891 kg; includes keel and rudder.
+  hull.immersion_lightship:
+    value: 17.00
+    unit: kg/mm
+    kind: certificate
+    source: orc_od_2026
+    note: Check. Waterplane area = 17000 / (1027 kg/m3) = 16.55 m2 at 3891 kg.
+  hull.vcg_lightship:
+    value: -0.175
+    unit: m
+    kind: certificate
+    source: orc_od_2026
+    note: VCGM, measured by inclining; relative to the flotation plane at 3891 kg (negative = below).
+  hull.rm_per_degree:
+    value: 103.3
+    unit: kg m/deg
+    kind: certificate
+    source: orc_od_2026
+    note: Righting moment at 1 deg heel, lightship, no crew. GM = RM * 57.296 / 3891 = 1.521 m.
+  hull.lps:
+    value: 119.5
+    unit: deg
+    kind: certificate
+    source: orc_od_2026
+  rig.forestay_diameter:
+    value: 0.034
+    unit: m
+    kind: certificate
+    source: orc_od_2026
+    note: ORC FSD, the forestay with its furler foil (single headsail furler).
+  rig.standing:
+    value: {spreaders: 2, spreader_heights: [0.36, 0.68], spreader_lengths: [0.82, 0.60], spreader_sweep: 18.0,
+            chainplate_inboard: 0.10, chainplate_aft_of_mast: 0.05, cap_diameter: 0.0079, diagonal_diameter: 0.0071,
+            backstay_diameter: 0.0064}
+    unit: m, fractions of I (spreader heights above the sheer), deg (sweep aft)
+    kind: estimate
+    source: orc_od_2026
+    note: >-
+      ORC gives the layout only: aluminium mast, fixed base, 2 spreaders, adjustable backstay, no runners. Spreader
+      heights, lengths (mast centreline to tip), sweep, chainplate positions and wire sizes are ESTIMATES for a
+      fractional rig of this size (caps over both spreader tips to the hounds, D1 and D2 to the spreader roots,
+      backstay from the masthead to the transom). A measured rig plan would replace them.
+  deck.lifelines:
+    value: {stanchion_height: 0.61, stanchions_per_side: 5, inboard: 0.04, pulpit_from_bow: 0.30, pushpit_from_stern: 0.15,
+            lifelines: [0.30, 0.61], stanchion_diameter: 0.025, lifeline_diameter: 0.005}
+    unit: m
+    kind: estimate
+    source: jboats_drawings
+    note: >-
+      Pulpit, pushpit and stanchions are drawn on the J/Boats profile; their heights here follow World Sailing's
+      offshore minimum (0.60 m) and the drawing's proportions; spacing ESTIMATE.
+  hull.sheer_correction:
+    value: [[0.966, -0.089], [10.056, -0.106]]
+    unit: m
+    kind: certificate
+    source: orc_od_2026
+    note: >-
+      Height added to the sheer traced on the J/Boats profile, at ORC's freeboard stations (m aft of the bow), linear
+      between and constant beyond them, so that the model's lightship freeboards are ORC's measured FFM 1.096 and
+      FAM 0.763 m. The traced sheer stood 9-11 cm too high: 4-5 px on the 665 px drawing, its reading limit. The
+      draft at the measured lightship (2.004 m) already agreed, so the keel and waterline are kept and only the
+      sheer (with the deck, transom top and the rig heights measured from it) comes down.
+  hull.deck_camber:
+    value: 0.08
+    unit: m
+    kind: estimate
+    note: Deck crown at the centreline above the sheer. Not on the drawings.
+  hull.section_fullness:
+    value: [[0.0, 3.0], [0.25, 2.6], [0.5, 2.0], [0.8, 1.4], [1.0, 1.0]]
+    unit: ""
+    kind: estimate
+    note: >-
+      Relative superellipse exponent of the hull sections against x / LOA (1 = a straight V, 2 = an ellipse,
+      larger = fuller). Only its shape along the boat is an estimate: the whole curve is scaled so that the
+      boat displaces hull.displacement_design at the DWL (the fit is reported). No hull offsets are public;
+      ORC holds them (offset file j105.off).
+  # ---------------------------------------------------------------- appendages
+  keel.section_t_over_c:
+    value: 0.097
+    unit: ""
+    kind: estimate
+    note: >-
+      The standard keel's offsets are not published. Its fin uses the class shoal keel's fin section
+      (class_shoal_keel_offsets, sections 1-3: half width 64.0 mm on a 1320 mm chord), scaled to each chord.
+  keel.bulb_half_width:
+    value: 0.12
+    unit: m
+    kind: estimate
+    note: >-
+      Greatest half width of the bulb. The profile gives its length and depth; its width is not drawn.
+      The class shoal keel's bulb is 0.147 m at its axis. Checked against the lead volume.
+  rudder.te_top:
+    value: [0.259, 0.114]
+    unit: m
+    kind: drawing
+    source: jboats_drawings
+    note: (x, z) of the top of the rudder's trailing edge, where the class offsets' section 1 is located.
+  # ---------------------------------------------------------------- rig
+  rig.P:
+    value: 12.65
+    unit: m
+    kind: published
+    source: jboats_specs
+    note: Equal to the class rule's mainsail luff limit (6.4.2) and ORC P.
+  rig.E:
+    value: 4.45
+    unit: m
+    kind: published
+    source: jboats_specs
+  rig.I:
+    value: 12.37
+    unit: m
+    kind: published
+    source: jboats_specs
+    note: Forestay height above the sheer at the mast.
+    alternatives:
+      - {value: 12.433, source: orc_od_2026, note: IG}
+  rig.J:
+    value: 4.12
+    unit: m
+    kind: published
+    source: jboats_specs
+    note: Front of the mast to the forestay at the sheer. Places the mast.
+    alternatives:
+      - {value: 4.130, source: orc_od_2026}
+  rig.ISP:
+    value: 12.83
+    unit: m
+    kind: published
+    source: jboats_specs
+    note: Spinnaker halyard height above the sheer.
+    alternatives:
+      - {value: 12.853, source: orc_od_2026}
+  rig.BAS:
+    value: 1.553
+    unit: m
+    kind: certificate
+    source: orc_od_2026
+    note: Boom (main tack) above the sheer at the mast. The drawing gives 1.54 m.
+  rig.TPS:
+    value: 5.901
+    unit: m
+    kind: certificate
+    source: orc_od_2026
+    note: Spinnaker tack point (bowsprit end) forward of the mast front.
+  rig.mast_section:
+    value: {chord: 0.164, width: 0.101, chord_top: 0.105, width_top: 0.085, taper_length: 2.010}
+    unit: m
+    kind: certificate
+    source: orc_od_2026
+    note: MDL1, MDT1, MDL2, MDT2, TL.
+  rig.mast_rake:
+    value: 2.0
+    unit: deg
+    kind: drawing
+    source: jboats_drawings
+    note: Aft. The mast's front and aft faces on the profile lean 3.4 and 1.2 deg; their mean, +-1 deg.
+  rig.boom_depth:
+    value: 0.130
+    unit: m
+    kind: certificate
+    source: orc_od_2026
+  rig.bowsprit_diameter:
+    value: 0.108
+    unit: m
+    kind: published
+    source: jboats_specs
+    note: 4.25 in carbon tube.
+  # ---------------------------------------------------------------- sails (class maxima; measured class sails agree)
+  sails.main:
+    value: {luff: 12.65, foot: 4.45, leech: 13.26, half_width: 2.89, three_quarter_width: 1.685, top_width: 0.178}
+    unit: m
+    kind: rule
+    source: class_rules_2026
+    note: Rule 6.4.2 maxima. The ORC class sample measures MHW 2.89, MTW 1.69, MHB 0.18 and 34.05 m2.
+  sails.jib:
+    value: {luff: 12.15, foot: 4.45, leech: 11.28, half_width: 2.02, top_width: 0.080}
+    unit: m
+    kind: rule
+    source: class_rules_2026
+    note: Rule 6.5.2 maxima; hollow leech (6.5.5); on the furler. ORC class sample HLU 12.15, HHW 2.02, HLP 4.14, 25.34 m2.
+  sails.spinnaker:
+    value: {luff: 15.10, leech: 12.14, foot: 7.85, half_width: 7.85, area: 89.10}
+    unit: m
+    kind: certificate
+    source: orc_od_2026
+    note: >-
+      The ORC class sample's asymmetric (89.10 m2). Within rule 6.6.2: luff 13.6-15.1 m, leech at most 12.14 m,
+      half width at least 0.65 foot, area at most 89 m2 by the class formula.
+  sails.cambers:
+    value: {main: [0.11, 0.45], jib: [0.10, 0.38], spinnaker: [0.26, 0.45]}
+    unit: ""
+    kind: estimate
+    note: Camber / chord and its position from the luff, for every section of each sail.
+  # ---------------------------------------------------------------- crew and racing
+  crew.max_weight:
+    value: 500
+    unit: kg
+    kind: rule
+    source: class_rules_2026
+    note: Rule 7.1 (no limit for crews of up to 6 with 3 or more women).
+
+# Sail trims of the standard configurations (estimates): the angle of each sail's chord from the centreline
+# at its foot and at its head (twist between), deg.
+configurations:
+  upwind:
+    sails: [main, jib]
+    trim: {main: [1.0, 9.0], jib: [11.0, 17.0]}
+    # ESTIMATE (positions and poses): five crew at the rule 7.1 limit (crew.max_weight 500 kg, 100 kg each); helm
+    # and mainsheet aft on the windward side deck, three on the windward rail facing out, legs over the side.
+    crew:
+      - {role: helm, pose: helm, mass: 100, x: 2.0, side: windward, inboard: 0.30, facing: 45}
+      - {role: main_trimmer, pose: sit, mass: 100, x: 2.9, side: windward, inboard: 0.35, facing: 75}
+      - {role: rail_1, pose: rail, mass: 100, x: 4.1, side: windward, inboard: 0.22, facing: -90}
+      - {role: rail_2, pose: rail, mass: 100, x: 4.8, side: windward, inboard: 0.22, facing: -90}
+      - {role: rail_3, pose: rail, mass: 100, x: 5.5, side: windward, inboard: 0.22, facing: -90}
+  downwind_a2:
+    sails: [main, spinnaker]
+    trim: {main: [60.0, 72.0], spinnaker: [40.0, 58.0]}
+    # ESTIMATE: helm and main to windward aft, the kite trimmer to leeward watching the luff, two crew forward
+    # to windward sitting in.
+    crew:
+      - {role: helm, pose: helm, mass: 100, x: 2.0, side: windward, inboard: 0.30, facing: 45}
+      - {role: main_trimmer, pose: sit, mass: 100, x: 2.9, side: windward, inboard: 0.35, facing: 75}
+      - {role: kite_trimmer, pose: sit, mass: 100, x: 3.6, side: leeward, inboard: 0.30, facing: 60}
+      - {role: crew_4, pose: sit, mass: 100, x: 4.5, side: windward, inboard: 0.30, facing: 90}
+      - {role: crew_5, pose: sit, mass: 100, x: 5.2, side: windward, inboard: 0.30, facing: 90}

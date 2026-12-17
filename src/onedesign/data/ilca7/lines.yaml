@@ -1,0 +1,108 @@
+# ILCA 7 lines, 2026-12-16. Points are drawing units (x right, y down). Kind: drawing.
+# profile: read from the vector paths of the Wikimedia Commons SVG (sources/ilca7/wikimedia_laser_dinghy.svg,
+#   545 x 800 user units; the 1090 x 1600 PNG in sailrl's artwork/reference is the same drawing at 2x, so double
+#   these numbers for it). Cubic Beziers sampled at the x given; the path ids are named per line.
+# deck: traced by reading pixel runs of the class's hull measurement diagram (sources/ilca7/ilca_rules_diagram_hull_p33.png,
+#   handbook page 33 rendered at 300 dpi, 1749 x 2481 px): the centre of the 7 px outline stroke, starboard side
+#   (port agrees within 1 px where both are clear of labels).
+schema: onedesign/lines/1
+source: wikimedia_svg   # the profile's; deck has its own (ilca_rules_diagrams)
+
+profile:
+  image: sources/ilca7/wikimedia_laser_dinghy.svg
+  source: wikimedia_svg
+  # Bow to the LEFT (x px decreases forward). Scale from LOA: the aftmost hull point (transom foot, x 492.81) to the
+  # stem head (deck tip, x 10.57) is 482.24 units = hull.loa (8.772 mm/unit). The drawing is isotropic: its MKI sail
+  # luff/leech/foot scale to 5.102/5.587/2.802 m against the class maxima 5.130/5.570/2.740.
+  calibration:
+    x_stern_px: 492.81
+    x_bow_px: 10.57
+    length: hull.loa
+    keel_bottom_px: 715.93    # lowest point of the hull bottom, at x 254.4 (2.09 m forward of the transom)
+    dwl: hull.draft_canoe     # the DWL lies 0.1022 m (11.65 units) above keel_bottom_px: y 704.28
+    no_waterline_drawn: true  # the SVG has no waterline; the DWL is placed by the measured draft
+  # CHECK FAILURE, to be handled by the geometry code: at y 704.28 this drawing's transom foot (y 707.18) would be
+  # 0.025 m immersed and its waterline 3.92 m long, against a dry transom (day_2017) and 3.747 m (peter_lindstrand_2014).
+  # The drawing's bottom is too flat aft (its transom foot is 0.077 m above the lowest point; the hydrostatics imply
+  # about 0.10 m). The waterline that just touches its transom (y 707.18) gives LWL 3.80 m (class 3.81).
+  # Suggest: keep the stem and the forward bottom, and lift the bottom aft of the lowest point linearly so the transom
+  # foot sits at z = 0 (0.0254 m, 2.9 units, at the transom), then fit sections to hull.volume_design.
+  # keel line (path "hull", outer): transom foot, forward along the bottom, round the stem to the sheer at the bow
+  keel_line: [[492.8,707.2],[475.0,708.5],[450.0,710.1],[425.0,711.5],[400.0,712.7],[375.0,713.8],[350.0,714.6],
+              [325.0,715.2],[300.0,715.6],[275.0,715.9],[254.4,715.9],[225.0,715.8],[200.0,715.4],[175.0,714.9],
+              [150.0,714.1],[125.0,713.0],[100.0,711.5],[80.0,710.0],[60.0,707.8],[50.0,706.1],[46.7,705.0],
+              [40.7,700.4],[34.5,694.6],[27.8,688.0],[23.5,683.7],[19.7,679.8],[16.6,676.6],[14.6,674.4],[13.9,673.6]]
+  # gunwale (hull-deck edge) seen from the side, transom top to the bow
+  sheer: [[491.7,688.4],[475.0,688.2],[450.0,687.9],[425.0,687.5],[400.0,687.1],[375.0,686.7],[350.0,686.3],
+          [325.0,685.8],[300.0,685.3],[275.0,684.8],[250.0,684.2],[225.0,683.6],[200.0,682.9],[175.0,682.2],
+          [150.0,681.4],[125.0,680.5],[100.0,679.5],[75.0,678.4],[50.0,676.9],[30.0,675.4],[13.9,673.6]]
+  # deck silhouette above the sheer (centreline crown), stem head to transom. The step at x 241-252 is the front of
+  # the cockpit / daggerboard trunk area; aft of it the line is the side deck beside the cockpit.
+  deck_crown: [[10.6,672.4],[13.0,671.6],[16.0,671.3],[20.0,670.9],[30.0,670.6],[50.0,670.3],[75.0,670.5],
+               [100.0,670.9],[125.0,671.4],[148.1,671.9],[175.0,672.7],[200.0,673.4],[225.0,674.2],[241.2,674.6],
+               [247.8,677.1],[251.8,679.5],[275.0,680.0],[300.0,680.6],[350.0,681.8],[400.0,683.1],[450.0,684.3],
+               [491.7,685.3]]
+  # transom: foot (aftmost point) up to the sheer; nearly vertical, a slight convex curve
+  transom: [[492.8,707.2],[493.0,703.0],[492.4,697.0],[491.7,688.4]]
+  # daggerboard (path "center board"), fully down: leading edge top (at the hull) down, round the tip, trailing edge up.
+  # Its depth here (0.61 m below the hull) is less than the class diagram's 0.815 m along the trailing edge: use
+  # class.yaml daggerboard.* for size and this only for position and sweep.
+  daggerboard: [[236.7,715.9],[237.6,718.6],[239.8,725.9],[243.0,736.2],[246.8,748.2],[250.9,760.3],[254.8,771.1],
+                [258.2,779.3],[260.6,783.2],[266.6,785.2],[275.6,785.9],[285.2,785.8],[292.7,785.3],[295.7,785.0],
+                [295.3,780.9],[293.3,772.5],[290.2,761.2],[286.6,748.7],[282.9,736.4],[279.7,725.8],[277.5,718.5],
+                [276.6,715.9]]
+  # rudder head and blade (path "rudder", first subpath), fully down: from the head's forward top corner, aft over the
+  # head, down the trailing edge to the tip, up the leading edge (which runs along the transom at the top)
+  rudder: [[496.3,680.5],[504.4,680.2],[509.7,679.8],[512.9,679.6],[514.5,680.2],[514.9,681.9],[515.1,684.6],
+           [515.7,687.9],[516.7,691.4],[518.0,695.0],[519.7,698.3],[522.2,706.2],[526.3,721.7],[530.6,739.6],
+           [533.8,754.7],[534.6,761.8],[532.0,762.7],[526.8,762.3],[520.6,761.0],[514.9,759.0],[511.4,756.7],
+           [508.4,750.8],[504.2,740.2],[499.9,727.8],[496.7,716.4],[495.6,709.1],[496.1,703.4],[496.4,696.1],
+           [496.6,688.9],[496.6,683.2],[496.3,680.5]]
+  rudder_pintles_y: [692.5, 702.5]    # path "rudder connectors": the two gudgeon/pintle lines on the transom
+  tiller: [[385.2,676.1],[511.1,680.5]]  # path "rudder", second subpath (forward end, aft end)
+  # mast (path "mast"): drawn only below the sail's luff sleeve; centre at the deck x 148.1 (deck y 671.9)
+  mast:
+    front: [[144.8,591.0],[141.9,672.2]]
+    aft: [[156.1,593.0],[154.3,673.1]]
+  boom: {gooseneck: [156.9,609.7], aft_end: [470.6,612.0]}   # path "boom", centre of its depth (6.6 units = 0.058 m)
+  # sail (path "sail", MKI): tack is the lowest point of the luff (above the boom), head at the top of the luff
+  sail:
+    tack: [144.9,591.0]
+    head_luff: [219.0,14.1]
+    head_leech: [229.6,16.7]
+    clew: [463.8,609.0]
+    foot_round: [[462.9,596.9],[457.1,598.7],[439.7,603.2],[411.1,608.2],[371.9,612.1],[323.0,613.1],[269.8,610.3],[210.9,603.1],[144.9,591.0]]   # clew to tack, drawn foot curve (sampled)
+
+deck:
+  image: sources/ilca7/ilca_rules_diagram_hull_p33.png
+  source: ilca_rules_diagrams
+  # Bow UP: the length runs along the image's y axis. The class diagram is not drawn to one scale: lengthwise it is
+  # scaled from LOA (stem tip y 568 to transom stroke y 2000.5: 1432.5 px = hull.loa, 2.953 mm/px) and athwartships from
+  # the beam (531 px = hull.beam, 2.580 mm/px; on the length scale the beam would be 1.57 m). The athwartship scale is
+  # confirmed by the traveller eyes (drawn 0.98 m apart, window 0.965-1.067 m). Lengthwise its fittings sit up to
+  # 0.1 m off their printed windows: treat stations as +/- 0.1 m.
+  calibration:
+    length_axis: y
+    stern_px: 2000.5
+    bow_px: 568.0
+    length: hull.loa
+    centreline_px: 1144.5
+    beam_px: 531.0
+    beam: hull.beam
+  # [y_px, half breadth px] of the deck edge, bow to transom. The aft corners are rounded in plan (radius about 15 px);
+  # the last point is the transom line at the corner.
+  half_breadth: [[568,0],[575,10.0],[580,13.0],[590,19.0],[600,25.0],[620,37.0],[640,49.0],[670,66.0],[700,80.5],
+                 [740,98.5],[780,116.5],[830,138.5],[880,157.5],[940,177.5],[1000,195.0],[1060,210.5],[1120,224.5],
+                 [1180,237.5],[1200,241.5],[1260,251.5],[1320,259.5],[1380,263.5],[1440,265.5],[1460,265.5],
+                 [1500,264.5],[1560,261.0],[1620,255.5],[1680,247.5],[1740,238.5],[1800,230.0],[1860,220.5],
+                 [1900,212.5],[1940,203.5],[1960,199.0],[1980,194.5],[1990,192.5],[1996,189.5],[2000.5,186.0]]
+  mast_hole: {centre: [1144.5,922.5], drawn_diameter_px: 51}   # symbol, not to size (the mast is 63.5 mm)
+  daggerboard_slot: {front_y: 1182, aft_y: 1290}               # elongated slot on the centreline
+  cockpit:
+    # inner outline: straight sides x 1034 and about 1252 (y 1325-1750), aft edge y 1764, forward end y 1325 where it
+    # meets the triangular trunk area whose apex is at y 1180
+    sides_x: [1034, 1252]
+    forward_y: 1325
+    aft_y: 1764
+    trunk_apex_y: 1180
+  fittings_y: {bow_fitting: 680.5, deck_block: 968.0, centreline_fitting: 1142.0, aft_fitting: 1799.0, traveller_eyes: 1940.0}
