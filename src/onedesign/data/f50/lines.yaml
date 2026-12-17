@@ -1,0 +1,82 @@
+# F50 lines traced from the Wikimedia Commons side-view drawing (sources/f50/commons_F50_Catamaran.png, 410 x 565 px,
+# bow to the right), 2026-12-16, by reading pixel runs of each line (dark pixels, grey < 160). Points are drawing
+# pixels (x right, y down). Kind: drawing. The drawing is not an official one (user "Mozzie", 2019): its rig is drawn
+# at about 1.24 times the hull's scale (at one scale the hull would be 18.6 m long or the wing 19.5 m tall), so the hull
+# and the rig carry separate calibrations, each from two known points, and the rig is placed on the hull by class
+# quantities (wing.step_x, wing.foot_above_sheer), not by the drawing. Checks against photos are in class.yaml notes.
+# No plan view, three-view or offsets of the F50 exist in public: the hull's plan and sections are estimates
+# (class.yaml hull.half_breadth, hull.section_shape).
+schema: onedesign/lines/1
+source: commons_drawing
+
+profile:
+  image: sources/f50/commons_F50_Catamaran.png
+  # one hull seen from the side (both hulls coincide). Scale from LOA: the transom (x 31.5) to the stem point (x 392)
+  # is 360.5 px = hull.loa (24.03 px/m).
+  calibration:
+    x_stern_px: 31.5
+    x_bow_px: 392.0
+    length: hull.loa
+    hull_bottom_px: 518.0     # lowest point of the bottom (x 180-290 px); z = -hull.draft_hullborne hull-borne,
+                              # z = flight.ride_height foiling
+  # bottom of the hull, transom foot round to the stem point; x 40 px is hidden by the rudder (read 511, between 510 and 512)
+  keel_line: [[31.5,510],[36,510],[40,511],[50,511],[60,512],[70,513],[80,513],[100,515],[120,516],[140,517],
+              [160,517],[180,518],[200,518],[240,518],[280,518],[300,517.5],[320,517],[340,516],[360,516],
+              [370,515],[380,515],[386,515],[390,514],[391,513],[392,511.5]]
+  # sheer (hull-deck edge) seen from the side, transom top to the stem point: flat aft, falling over the front 40 %
+  # to the low, pointed wave-piercing bow. Between x 240 and 340 a second line (486 falling to 484) runs just above it,
+  # read as the cockpit/beam fairing and not traced.
+  sheer: [[31.5,487],[40,487],[60,486.5],[100,488],[150,488],[200,488],[250,489],[270,491],[290,491.5],[310,492.5],
+          [330,493.5],[340,494],[350,495],[360,496],[370,498],[380,501.5],[386,505],[388,506.5],[390,508.5],[392,511.5]]
+  # vertical transom, sheer to bottom
+  transom: [[31.5,487],[31.5,510]]
+  # a line 0.2-0.3 m above the sheer from the transom to x 340 px (y 481-482): the windward hull's sheer or the
+  # trampoline/beam fairing seen behind; recorded, not used.
+  upper_line: [[30,482],[100,480],[200,482],[340,481]]
+  # appendages as drawn (raised, hull-borne stubs: their depths in class.yaml come from published figures)
+  board:
+    leading_edge: [[227,518],[227,554]]
+    trailing_edge: [[216,518],[219,554]]
+  rudder:
+    leading_edge: [[39,510],[38,541]]
+    trailing_edge: [[31,510],[32,541]]
+
+rig:
+  image: sources/f50/commons_F50_Catamaran.png
+  # the 24 m wing (the Wikipedia caption: "standard twenty-four metre wingsail"; the Commons description says 28 m).
+  # Vertical scale from the wing's span: foot (y 474) to tip (y 6) is 468 px = wing.heights.w24 (0.05128 m/px).
+  # Chordwise the traced planform is scaled so that its area is wing.area_24 (0.04853 m/px, 0.946 of the vertical
+  # scale); scaled isotropically it would be 112.5 m2. Origin: the leading edge at the foot (x 211, y 474), which is
+  # placed at (wing.step_x, sheer + wing.foot_above_sheer).
+  calibration:
+    wing_foot_px: 474.0
+    wing_tip_px: 6.0
+    height: wing.heights.w24
+    chord_area: wing.area_24
+    le_foot_px: [211.0, 474.0]
+  wing:
+    # bow to the right, so the leading edge is the right-hand line
+    leading_edge: [[181,6],[184,29],[186,45],[188,60],[189,75],[191,90],[192,105],[193,120],[195,135],[196,150],
+                   [197,165],[198,180],[199,195],[200,225],[201,240],[202,255],[203,270],[203,285],[204,300],
+                   [205,315],[205,330],[206,345],[207,360],[208,375],[208,390],[209,405],[209,420],[210,435],[211,474]]
+    trailing_edge: [[139,6],[137,15],[135,21],[133,27],[132,30],[128,45],[124,60],[121,75],[118,90],[115,105],
+                    [112.5,120],[110,135],[108.5,150],[107,165],[105,180],[104,195],[102.5,210],[101.5,225],[101,240],
+                    [100,255],[100,300],[100,315],[100,330],[101,345],[101,360],[102,375],[102,390],[102.5,405],
+                    [103,420],[103.5,435],[105,456],[106,474]]
+    # hinge line between the main element (forward) and the flap (aft)
+    element_split: [[162,6],[162,30],[161,45],[159.5,60],[158.5,75],[157.5,90],[157,105],[156,120],[155,135],
+                    [154,150],[154,165],[153.5,180],[153,195],[153,240],[152,270],[152,315],[153,330],[154,345],
+                    [155,360],[155.5,375],[156,390],[157,405],[158,420],[159,435],[160,450],[161,474]]
+    # spanwise divisions of the flap into three segments (lines across the wing)
+    flap_divisions_y: [147, 308.5]
+    tip_y: 6          # flat tip from x 139 to 181
+    foot_y: 474       # flat foot from x 106 to 211
+  # forestay from the wing's leading edge to the jib tack; the jib's luff lies on it
+  forestay: [[191,90],[196,105],[208.5,150],[221,195],[233.5,240],[237.5,255],[253,300],[270,350],[288,400],
+             [305,450],[312,470],[316,481]]
+  jib:
+    head: [236,259]
+    tack: [316,481]
+    clew: [216,481]
+    # leech, head to clew, nearly straight (slightly hollow)
+    leech: [[232,262],[229,270],[226,280],[223,300],[219.5,350],[218,400],[217,450],[216,470],[216,481]]

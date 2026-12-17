@@ -1,0 +1,440 @@
+{
+ "j105_spin": {
+  "name": "j105_spin",
+  "boat": "j105",
+  "configuration": "downwind_a2",
+  "tack": "starboard",
+  "heel_deg": 5.1,
+  "camera": {
+   "position": [
+    6.2,
+    -33.07,
+    1.28
+   ],
+   "yaw_deg": 90.0,
+   "pitch_deg": 2.2,
+   "roll_deg": 0.0,
+   "fov_x_deg": 22.25,
+   "distance_m": 32.5
+  },
+  "checks": {
+   "boom_end": {
+    "photo_px": [
+     56,
+     204
+    ],
+    "model_px": [
+     89.7,
+     196.4
+    ],
+    "miss_px": 34.5
+   },
+   "spinnaker_clew": {
+    "photo_px": [
+     275,
+     128
+    ],
+    "model_px": [
+     298.0,
+     127.8
+    ],
+    "miss_px": 23.0
+   }
+  },
+  "vang_fit": {
+   "vang_deg": -5.35,
+   "off_line_px": 6.1,
+   "photo_px": [
+    56,
+    204
+   ],
+   "model_px": [
+    89.7,
+    196.4
+   ],
+   "boom_length_photo_over_model": 1.175,
+   "controls": {
+    "mast_bend": 0.45,
+    "boom_angle": -1.85,
+    "natural_boom_angle": 0.08,
+    "sheet": [
+     12.0,
+     22.0
+    ],
+    "vang": -5.345884812358046,
+    "cunningham": 0.0,
+    "outhaul": 0.3
+   }
+  },
+  "controls": {
+   "main": {
+    "mast_bend": 0.45,
+    "boom_angle": -1.85,
+    "natural_boom_angle": 0.08,
+    "sheet": [
+     12.0,
+     22.0
+    ],
+    "vang": -5.345884812358046,
+    "cunningham": 0.0,
+    "outhaul": 0.3
+   }
+  },
+  "metres_per_px": 0.0222,
+  "fit": {
+   "rms_px": 6.8,
+   "max_px": 11.7,
+   "errors": {
+    "transom_top_stbd": 3.0,
+    "stem_head": 8.4,
+    "bow_wl": 11.7,
+    "bowsprit_tip": 1.9,
+    "main_tack": 2.6
+   },
+   "rms_pct_of_width": 1.18
+  },
+  "photo": {
+   "file": "sources/j105/commons_J105spin.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:J105spin.jpg",
+   "credit": "Jeff Johnstone (J/Boats), 1995-06-10; \"copyrighted free use\""
+  },
+  "note": "Reaching under the A2 with the main eased; crew of five on the rail (not modelled)."
+ },
+ "j105_downwind": {
+  "name": "j105_downwind",
+  "boat": "j105",
+  "configuration": "downwind_a2",
+  "tack": "starboard",
+  "heel_deg": -8.0,
+  "camera": {
+   "position": [
+    -61.29,
+    -53.77,
+    1.45
+   ],
+   "yaw_deg": 33.4,
+   "pitch_deg": 3.3,
+   "roll_deg": 0.1,
+   "fov_x_deg": 22.94,
+   "distance_m": 86.9
+  },
+  "checks": {},
+  "vang_fit": null,
+  "controls": {
+   "main": {
+    "mast_bend": 0.353,
+    "boom_angle": 0.0,
+    "natural_boom_angle": 0.89,
+    "sheet": [
+     55.0,
+     65.0
+    ],
+    "vang": 0.0,
+    "cunningham": 0.0,
+    "outhaul": 0.0
+   }
+  },
+  "metres_per_px": 0.0392,
+  "fit": {
+   "rms_px": 4.9,
+   "max_px": 9.1,
+   "errors": {
+    "masthead": 0.5,
+    "transom_top_port": 1.6,
+    "stem_head": 3.3,
+    "bowsprit_tip": 5.0,
+    "mast_coachroof": 9.1
+   },
+   "rms_pct_of_width": 0.55
+  },
+  "photo": {
+   "file": "sources/j105/j105_photo_downwind_stern.jpg",
+   "source": "sailrl_original_boats/artwork/reference (origin and licence not recorded)",
+   "credit": "unknown"
+  },
+  "note": "USA 25605 \"Tenacious\", broad reaching away from the camera, seen from her port quarter."
+ },
+ "ilca7_beam": {
+  "name": "ilca7_beam",
+  "boat": "ilca7",
+  "configuration": "upwind",
+  "tack": "starboard",
+  "heel_deg": -4.8,
+  "camera": {
+   "position": [
+    -2.81,
+    -27.1,
+    1.2
+   ],
+   "yaw_deg": 79.9,
+   "pitch_deg": 3.3,
+   "roll_deg": 0.2,
+   "fov_x_deg": 13.42,
+   "distance_m": 28.0
+  },
+  "checks": {
+   "boom_end": {
+    "photo_px": [
+     247,
+     1127
+    ],
+    "model_px": [
+     258.0,
+     1104.5
+    ],
+    "miss_px": 25.1
+   }
+  },
+  "vang_fit": null,
+  "controls": {
+   "main": {
+    "mast_bend": 0.398,
+    "boom_angle": 0.0,
+    "natural_boom_angle": 4.27,
+    "sheet": [
+     9.0,
+     19.0
+    ],
+    "vang": 0.0,
+    "cunningham": 0.5,
+    "outhaul": 0.5
+   }
+  },
+  "metres_per_px": 0.0057,
+  "fit": {
+   "rms_px": 8.3,
+   "max_px": 14.2,
+   "errors": {
+    "masthead": 1.9,
+    "stem_head": 5.3,
+    "transom_top_stbd": 5.4,
+    "mast_deck": 9.1,
+    "main_tack": 14.2
+   },
+   "rms_pct_of_width": 0.72
+  },
+  "photo": {
+   "file": "sources/ilca7/commons_Laser_sailboat_2495.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Laser_sailboat_2495.jpg",
+   "credit": "Ahunt, 2020-08-28, CC0"
+  },
+  "note": "A Laser with a coloured (non-class) sail, close-hauled on starboard, sailed upright; seen beam-on."
+ },
+ "ilca7_upwind": {
+  "name": "ilca7_upwind",
+  "boat": "ilca7",
+  "configuration": "upwind",
+  "tack": "starboard",
+  "heel_deg": -3.4,
+  "camera": {
+   "position": [
+    13.31,
+    16.54,
+    1.05
+   ],
+   "yaw_deg": -124.4,
+   "pitch_deg": 5.8,
+   "roll_deg": 0.4,
+   "fov_x_deg": 13.35,
+   "distance_m": 20.6
+  },
+  "checks": {
+   "boom_end": {
+    "photo_px": [
+     708,
+     1025
+    ],
+    "model_px": [
+     673.8,
+     1014.0
+    ],
+    "miss_px": 36.0
+   }
+  },
+  "vang_fit": {
+   "vang_deg": -3.63,
+   "off_line_px": 7.9,
+   "photo_px": [
+    708,
+    1025
+   ],
+   "model_px": [
+    673.8,
+    1014.0
+   ],
+   "boom_length_photo_over_model": 1.085,
+   "controls": {
+    "mast_bend": 0.739,
+    "boom_angle": -3.63,
+    "natural_boom_angle": 4.27,
+    "sheet": [
+     9.0,
+     19.0
+    ],
+    "vang": -3.6275090308847826,
+    "cunningham": 0.8,
+    "outhaul": 0.6
+   }
+  },
+  "controls": {
+   "main": {
+    "mast_bend": 0.739,
+    "boom_angle": -3.63,
+    "natural_boom_angle": 4.27,
+    "sheet": [
+     9.0,
+     19.0
+    ],
+    "vang": -3.6275090308847826,
+    "cunningham": 0.8,
+    "outhaul": 0.6
+   }
+  },
+  "metres_per_px": 0.006,
+  "fit": {
+   "rms_px": 5.9,
+   "max_px": 10.0,
+   "errors": {
+    "masthead": 1.5,
+    "stem_head": 7.4,
+    "transom_top_port": 1.7,
+    "mast_deck": 4.2,
+    "main_tack": 10.0
+   },
+   "rms_pct_of_width": 0.74
+  },
+  "photo": {
+   "file": "sources/ilca7/commons_Laser_Standard_160588_01.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Laser_Standard_160588_01.jpg",
+   "credit": "User:Etnoy, CC BY-SA 3.0"
+  },
+  "note": "ILCA 7 (standard rig) 160588 close-hauled on starboard, seen from leeward (port side); the sailor sits on the far side deck, seen through the window."
+ },
+ "f50_sf2023": {
+  "name": "f50_sf2023",
+  "boat": "f50",
+  "configuration": "foiling_upwind",
+  "tack": "port",
+  "heel_deg": -1.4,
+  "camera": {
+   "position": [
+    -19.78,
+    105.44,
+    2.89
+   ],
+   "yaw_deg": -72.8,
+   "pitch_deg": 6.3,
+   "roll_deg": 0.0,
+   "fov_x_deg": 28.4,
+   "distance_m": 107.5
+  },
+  "checks": {
+   "jib_head": {
+    "photo_px": [
+     1617,
+     1128
+    ],
+    "model_px": [
+     1597.2,
+     1129.5
+    ],
+    "miss_px": 19.9
+   },
+   "jib_tack": {
+    "photo_px": [
+     1455,
+     1575
+    ],
+    "model_px": [
+     1455.9,
+     1582.1
+    ],
+    "miss_px": 7.1
+   },
+   "hounds": {
+    "photo_px": [
+     1722,
+     650
+    ],
+    "model_px": [
+     1745.2,
+     655.6
+    ],
+    "miss_px": 23.8
+   }
+  },
+  "vang_fit": null,
+  "controls": {},
+  "metres_per_px": 0.019,
+  "fit": {
+   "rms_px": 13.0,
+   "max_px": 20.4,
+   "errors": {
+    "bow_port": 11.9,
+    "transom_port": 5.2,
+    "wing_foot": 20.4,
+    "wing_tip": 9.4
+   },
+   "rms_pct_of_width": 0.45
+  },
+  "photo": {
+   "file": "sources/f50/commons_sf2023_3270_41_gbr_beam.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:SailGP_Season_3_Grand_Final_-_San_Francisco_-_May_2023_(3270)_41.jpg",
+   "credit": "Gregory Varnum, 2023-05-07, CC BY-SA 4.0"
+  },
+  "note": "Emirates GBR foiling on port with the 24 m wing; the near (windward, port) board raised."
+ },
+ "f50_halifax": {
+  "name": "f50_halifax",
+  "boat": "f50",
+  "configuration": "foiling_upwind",
+  "tack": "starboard",
+  "heel_deg": -1.5,
+  "camera": {
+   "position": [
+    56.31,
+    24.23,
+    4.6
+   ],
+   "yaw_deg": -149.4,
+   "pitch_deg": 5.7,
+   "roll_deg": -0.6,
+   "fov_x_deg": 54.5,
+   "distance_m": 59.6
+  },
+  "checks": {
+   "jib_head": {
+    "photo_px": [
+     915,
+     521
+    ],
+    "model_px": [
+     904.2,
+     522.1
+    ],
+    "miss_px": 10.8
+   }
+  },
+  "vang_fit": null,
+  "controls": {},
+  "metres_per_px": 0.0384,
+  "fit": {
+   "rms_px": 6.1,
+   "max_px": 8.2,
+   "errors": {
+    "wing_tip": 1.2,
+    "bow_starboard": 6.3,
+    "bow_port": 4.3,
+    "transom_port": 8.2,
+    "jib_tack": 7.9
+   },
+   "rms_pct_of_width": 0.38
+  },
+  "photo": {
+   "file": "sources/f50/commons_ROCKWOOL_CANADA_SAIL_GRAND_PRIX_2024.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:ROCKWOOL_CANADA_SAIL_GRAND_PRIX_2024.jpg",
+   "credit": "Halifax 2024, CC BY-SA 4.0 (see sources/f50/commons_images.md)"
+  },
+  "note": "Canada foiling towards the crowd, bow quarter. Which hull is which is read from the perspective (try both tacks)."
+ }
+}

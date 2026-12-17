@@ -1,0 +1,510 @@
+# ILCA 7 (Laser, standard rig): every number the model is built from, with where it comes from.
+# Schema: docs/SCHEMA.md. Units SI (m, kg, m2, deg). Frame: x forward of the aftmost point of the hull,
+# y to port, z up from the design waterline (DWL); see frame below. Research notes: NOTES.md.
+schema: onedesign/class/1
+id: ilca7
+name: ILCA 7 (Laser)
+designer: Bruce Kirby (with Ian Bruce), 1969-70
+builder: ILCA-approved builders (Performance Sailcraft Australia, Ovington and others); built as the Laser from 1970
+rig: cat rig, unstayed two-piece aluminium mast (composite top section class-approved since 2017), MKII (or MKI) sail
+
+frame:
+  x: metres forward of the aftmost point of the hull (the foot of the transom)
+  y: metres to port
+  z: metres up from the design waterline (DWL)
+  dwl: >-
+    the level-trim waterline at the sailing displacement hull.displacement_design (160 kg: rigged boat 80 kg plus an
+    80 kg sailor), where the hull's lowest point is hull.draft_canoe (0.1022 m) below it. Fresh water (the
+    hydrostatics source's towing tank); in sea water the boat floats about 1.4 mm higher.
+
+sources:
+  ilca_handbook_2024:
+    title: ILCA 2024 Handbook (Constitution and Class Rules, Measurement Diagrams pp. 33-39 valid from 2023-08-21, Measurement ByLaw)
+    url: https://cdn.hunsail.hu/uploads/2023/12/ilca4_handbook-2024.pdf
+    files: [sources/ilca7/ilca_handbook_2024.pdf, sources/ilca7/ilca_handbook_2024.txt]
+    accessed: 2026-12-16
+  ilca_rules_diagrams:
+    title: ILCA Class Rules Measurement Diagrams (pages of ilca_handbook_2024, rendered to PNG)
+    url: https://cdn.hunsail.hu/uploads/2023/12/ilca4_handbook-2024.pdf
+    files: [sources/ilca7/ilca_rules_diagram_hull_p33.png, sources/ilca7/ilca_rules_diagram_spars_foils_p34.png,
+            sources/ilca7/ilca_rules_diagram_mk1_sail_p35.png, sources/ilca7/ilca_rules_diagram_mk2_sail_p36.png,
+            sources/ilca7/ilca_measurement_bylaw-42.png, sources/ilca7/ilca_measurement_bylaw-43.png]
+    accessed: 2026-12-16
+  ilca_rules_2020:
+    title: ILCA Class Rules 2020 (World Sailing copy)
+    url: https://sailing.org/tools/documents/2020ILCAClassRules-[26057].pdf
+    files: [sources/ilca7/ilca_class_rules_2020_worldsailing.pdf]
+    accessed: 2026-12-16
+  magnander_larsson_2023:
+    title: Magnander & Larsson (2023), Wind-Tunnel Investigation of the ILCA 7 MKII Sail in Downwind Conditions, J. Sailing Technology 8(1) 118-142, doi 10.5957/jst/2023.8.7.118
+    url: https://research.chalmers.se/publication/546299/file/546299_Fulltext.pdf
+    files: [sources/ilca7/magnander_larsson_2023_jst.pdf]
+    accessed: 2026-12-16
+  peter_lindstrand_2014:
+    title: Peter & Lindstrand Levin (2014), CFD prediction of the effect of heel and trim on the resistance of an Olympic dinghy, MSc thesis, Chalmers (3D-scanned Laser hull; hydrostatics from Orca3D)
+    url: https://odr.chalmers.se/items/eb4167c0-4e0c-47cb-bf3e-3360c56d8bda
+    files: [sources/ilca7/lindstrand_peter_2014_chalmers_msc.pdf]
+    accessed: 2026-12-16
+  day_2017:
+    title: Day (2017), Performance prediction for sailing dinghies, Ocean Engineering (accepted manuscript; hull form from Day & Nixon 2014 optical measurement)
+    url: https://strathprints.strath.ac.uk/59980/1/Day_OE_2017_Performance_prediction_for_sailing_dinghies.pdf
+    files: [sources/ilca7/day_2017_oe_dinghy_performance.pdf]
+    accessed: 2026-12-16
+  wikimedia_svg:
+    title: Wikimedia Commons "Laser dinghy.svg" (Gustavb, 2006; side view, MKI sail; not stated to be to scale)
+    url: https://commons.wikimedia.org/wiki/File:Laser_dinghy.svg
+    files: [sources/ilca7/wikimedia_laser_dinghy.svg, sources/ilca7/wikimedia_laser_dinghy_svg.md]
+    accessed: 2026-12-16
+  wikipedia:
+    title: Wikipedia, ILCA (dinghy)
+    url: https://en.wikipedia.org/wiki/ILCA_(dinghy)
+    files: [sources/ilca7/wikipedia_ilca_dinghy.md]
+    accessed: 2026-12-16
+  ovington:
+    title: Ovington Boats (ILCA builder), ILCA boat specifications
+    url: https://ovingtonboats.com/ilca-boat/
+    files: [sources/ilca7/ovington_ilca_boat.md]
+    accessed: 2026-12-16
+  ussailing:
+    title: US Sailing one-design profile, ILCA North America
+    url: https://www.ussailing.org/one-design-profile/international-laser-class-association-of-north-america/
+    files: [sources/ilca7/ussailing_ilca_profile.md]
+    accessed: 2026-12-16
+  forum_mast_step:
+    title: Owners' forum reports on the Laser mast step (anecdotal)
+    url: https://sailingforums.com/threads/mast-step-dimensions-and-repair.15632/
+    files: [sources/ilca7/forum_mast_step.md]
+    accessed: 2026-12-16
+
+quantities:
+  # ---------------------------------------------------------------- hull
+  hull.loa:
+    value: 4.23
+    unit: m
+    kind: published
+    source: ilca_handbook_2024
+    note: '"Length overall 4.23 m" (Handbook, Parts of the ILCA Class dinghy). Scales the profile and the deck plan.'
+    alternatives:
+      - {value: 4.2, source: ovington, note: '"Length 4.2m"'}
+  hull.beam:
+    value: 1.37
+    unit: m
+    kind: published
+    source: ilca_handbook_2024
+    note: '"Beam 1.37 m". Scales the deck plan athwartships (the class plan is drawn about 14 % wider than its length scale).'
+    alternatives:
+      - {value: 1.39, source: ovington, note: '"Width 1.39m"'}
+  hull.lwl:
+    value: 3.81
+    unit: m
+    kind: published
+    source: ilca_handbook_2024
+    note: '"Length waterline 3.81 m" (condition not stated). A check, not an input.'
+    alternatives:
+      - {value: 3.747, source: peter_lindstrand_2014, note: 'Table A.2, scanned hull, level trim, 160 kg (fresh water)'}
+      - {value: 3.96, source: wikipedia, note: 'body text, cited to sailboatdata.com; disagrees with its own infobox (3.81)'}
+  hull.weight_nominal:
+    value: 58
+    unit: kg
+    kind: published
+    source: ilca_handbook_2024
+    note: '"Nominal weight (with fittings) 58 kg". The class rules set no minimum hull weight (hulls are builder-controlled, not weighed).'
+    alternatives:
+      - {value: 58.97, source: wikipedia, note: 'infobox "Hull weight 58.97 kg (130.0 lb)", uncited'}
+      - {value: 57, source: ovington, note: '"Fitted Hull Weight 57kg"'}
+      - {value: 56.7, source: peter_lindstrand_2014, note: '"The hull weight is 56.7 kg"'}
+  hull.positive_flotation:
+    value: 158.7
+    unit: kg
+    kind: published
+    source: ilca_handbook_2024
+    note: '"Positive flotation 158.7 kg" (buoyancy of the sealed hull when swamped).'
+  boat.weight_rigged:
+    value: 79.5
+    unit: kg
+    kind: certificate
+    source: day_2017
+    note: >-
+      Measured on one boat: "The total weight of the boat without the sail was found to be 79.5 kg" (hull, foils, mast,
+      boom). peter_lindstrand_2014 gives 80 kg for "the dinghy with its appendages, rig and equipment".
+    alternatives:
+      - {value: 80, source: peter_lindstrand_2014, note: nominal, used for its hydrostatics}
+  boat.cg_rigged:
+    value: {x: 2.00, z: 0.40}
+    unit: m
+    kind: estimate
+    note: >-
+      day_2017 measured the CG of the boat without sail "12cm above the deck at the forward end of the cockpit". The
+      forward end of the cockpit is placed 2.00 m forward of the transom on the class deck diagram (lines.yaml,
+      deck.cockpit) and the deck there is about 0.28 m above the DWL (lines.yaml profile), so z = 0.28 + 0.12.
+      Only the placing on our frame is ours.
+  crew.sailor_weight:
+    value: 80
+    unit: kg
+    kind: estimate
+    note: >-
+      The sailor assumed for the sailing displacement. 80 kg is the nominal sailor of both hull studies
+      (peter_lindstrand_2014 nominal case; day_2017 baseline 80 kg / 1.83 m, citing Goodison's 78-83 kg optimum) and
+      sits in the published ideal ranges (wikipedia, citing Davidson: 80-84 kg ideal, 70-95 kg; ovington: 70-90 kg).
+      The class sets no crew weight limit.
+  crew.clothing_max:
+    value: 9
+    unit: kg
+    kind: rule
+    source: ilca_handbook_2024
+    note: Rule 6(a), maximum total weight of the competitor's clothing and equipment (RRS 50.1(b)). Not in the displacement.
+  hull.displacement_design:
+    value: 160
+    unit: kg
+    kind: estimate
+    note: >-
+      Sailing displacement defining the DWL: boat.weight_rigged (80 kg, rounded) + crew.sailor_weight (80 kg). Chosen to be
+      the condition at which both measured hulls' hydrostatics are published (peter_lindstrand_2014 "Nominal",
+      day_2017 "Level Trim 160 kg"), so the DWL is sourced for this weight. Sail (about 2 kg) and clothing excluded,
+      as in those studies.
+  hull.volume_design:
+    value: 0.160
+    unit: m3
+    kind: certificate
+    source: peter_lindstrand_2014
+    note: Table A.2 "Nominal" (fresh water, 1000 kg/m3). Light 0.150 and heavy 0.170 m3 rows in hull.hydrostatics_table.
+  hull.draft_canoe:
+    value: 0.1022
+    unit: m
+    kind: certificate
+    source: peter_lindstrand_2014
+    note: >-
+      Table A.2 "TLpp/2", draft at mid-Lpp of the scanned hull, level trim, 160 kg. Taken as the depth of the hull's
+      lowest point below the DWL (the profile's lowest point lies within 0.2 m of mid-Lpp). Sets the DWL on the profile.
+    alternatives:
+      - {value: 0.0927, source: day_2017, note: 'Tc from Table 2 (Bwl/Tc 11.755 with Bwl = 0.291 x 3.747 m); optically measured hull'}
+  hull.waterplane_area_design:
+    value: 2.878
+    unit: m2
+    kind: certificate
+    source: peter_lindstrand_2014
+    note: Table A.2 "Aw", 160 kg. Check for the modelled hull; immersion 2.88 kg/mm in fresh water.
+    alternatives:
+      - {value: 2.81, source: day_2017, note: 'from Table 2 (V^(2/3)/Aw = 0.103 with V = 0.1561 m3)'}
+  hull.hydrostatics_table:
+    value:
+      columns: [total_mass_kg, volume_m3, draft_mid_m, waterplane_m2, lwl_m]
+      rows: [[150, 0.150, 0.0985, 2.806, 3.702], [160, 0.160, 0.1022, 2.878, 3.747], [170, 0.170, 0.1057, 2.947, 3.793]]
+    unit: ""
+    kind: certificate
+    source: peter_lindstrand_2014
+    note: Table A.2 (light, nominal, heavy crew of 70/80/90 kg with an 80 kg boat), even keel.
+  hull.form_coefficients_design:
+    value: {lcb_over_lwl: 0.532, cp: 0.552, v23_over_aw: 0.103, bwl_over_lwl: 0.291, lcb_over_lcf: 0.941,
+            bwl_over_tc: 11.755, cm: 0.757, v13_over_lwl: 0.143}
+    unit: ""
+    kind: certificate
+    source: day_2017
+    note: >-
+      Table 2 "Level Trim 160 kg" (transom just touching the static waterline). LCB and LCF measured from the forward
+      perpendicular. Implied Bwl about 1.09 m. Rows for 150 and 170 kg are in the source. For fitting the underwater
+      sections (prismatic and midship coefficients) and checking LCB.
+  hull.wetted_area_design:
+    value: 2.89
+    unit: m2
+    kind: estimate
+    note: >-
+      Canoe body, upright, 160 kg. No measured value was reachable (Day & Nixon 2014 and Pennanen et al. 2016 are
+      paywalled). Delft regression Sc = (1.97 + 0.171 Bwl/Tc)(0.65/Cm)^(1/3)(V Lwl)^(1/2) with day_2017's
+      coefficients and V = 0.156 m3, Lwl = 3.747 m. A check only; replace with Day & Nixon (2014) or the Chalmers scan.
+  hull.transom_immersion_design:
+    value: 0.0
+    unit: m
+    kind: certificate
+    source: day_2017
+    note: At level trim the transom's lower edge just touches the static waterline ("transom just touching static waterline for each displacement").
+  hull.rocker_reference:
+    value: {string_above_keel_at_transom: 0.125, string_above_keel_forward: 0.085, forward_station_from_transom: 3.430, tolerance: 0.002}
+    unit: m
+    kind: rule
+    source: ilca_handbook_2024
+    note: >-
+      Measurement ByLaw, "Measurement of Rocker": a string over the inverted hull's centreline 125 mm above the keel at
+      the transom and 85 mm above it 3430 mm forward; a protested boat may not differ from five sample boats by more
+      than 2 mm (3 mm elsewhere on the hull). A reference line, not the rocker itself.
+  hull.deck_camber:
+    value: 0.08
+    unit: m
+    kind: drawing
+    source: wikimedia_svg
+    note: >-
+      Deck crown at the centreline above the sheer on the foredeck (0.08 m at 2.6-3.0 m forward of the transom, falling
+      to 0.03 m at the stem and aft of the cockpit front). lines.yaml profile.deck_crown.
+  hull.transom_width:
+    value: 1.0
+    unit: m
+    kind: drawing
+    source: ilca_rules_diagrams
+    note: >-
+      Deck width at the transom on the class deck diagram (0.98 m at the corners, 1.03 m 0.1 m forward), scaled from
+      the beam. The "MIN 965 / MAX 1067" printed at the transom are the athwartship window of the two traveller eyes,
+      not the transom width (their drawn spacing, 0.98 m on the beam scale, falls inside it).
+  hull.section_fullness:
+    value: [[0.0, 3.0], [0.25, 2.6], [0.5, 2.2], [0.8, 1.5], [1.0, 1.0]]
+    unit: ""
+    kind: estimate
+    note: >-
+      Same meaning as the J/105's: relative superellipse exponent of the underwater sections against x / LOA (1 = a
+      straight V, 2 = an ellipse, larger = fuller); only the shape along the boat is ours, the whole curve is scaled so
+      the hull displaces hull.volume_design at the DWL. Check the fit against hull.form_coefficients_design (Cp 0.552,
+      Cm 0.757), the waterplane 2.878 m2 and LWL 3.747 m. No offsets are public; the Chalmers scan
+      (peter_lindstrand_2014) and the Day & Nixon (2014) optical model exist but are not published.
+  # ---------------------------------------------------------------- deck fittings (class diagram; "only as a guide")
+  deck.mast_x:
+    value: 3.024
+    unit: m
+    kind: drawing
+    source: wikimedia_svg
+    note: >-
+      Centre of the mast at the deck, forward of the transom (1.206 m aft of the bow). A beam-quarter photo
+      (sources/ilca7/ilca7_photo_beam.jpg) puts the mast at least 1.2 m aft of the bow, agreeing.
+    alternatives:
+      - {value: 3.183, source: ilca_rules_diagrams, note: 'mast hole centre on the class deck diagram scaled to LOA (1.047 m aft of the bow); that diagram is only approximately to scale lengthwise (its fittings sit up to 0.1 m and its cockpit length 20 % off its own printed dimensions)'}
+  deck.fitting_windows:
+    value: {bow_fitting: [3.848, 3.961], deck_block_aft_of_mast: [2.903, 2.947], fitting_forward_of_trunk: [2.426, 2.538],
+            aft_cockpit_fitting: [0.684, 0.796], traveller_eyes_forward: [0.235, 0.290], traveller_eyes_span: [0.965, 1.067]}
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: >-
+      MIN/MAX printed on the hull measurement diagram (p. 33), distances forward of the transom (spans athwartships),
+      "shown only as a guide to replacement in the event of failure". Our reading of which fitting each window
+      belongs to is from the drawing.
+  deck.cockpit:
+    value: {aft_x: 0.70, forward_x: 2.00, trunk_front_x: 2.42, width: 0.56, side_length_min: 0.965}
+    unit: m
+    kind: drawing
+    source: ilca_rules_diagrams
+    note: >-
+      Traced on the deck diagram (lines.yaml deck.cockpit); side_length_min is the printed "MIN 965" along the
+      cockpit side (the drawing shows it 1.17 m long on its length scale: a sign of the diagram's distortion).
+      The daggerboard slot spans 2.10-2.41 m forward of the transom on the same drawing.
+  # ---------------------------------------------------------------- appendages
+  daggerboard.chord:
+    value: 0.341
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: Centreboard diagram, "341" across the board perpendicular to its edges (the board is a parallelogram with parallel, swept edges).
+  daggerboard.span_below_keel_line:
+    value: 0.815
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: >-
+      Along the trailing edge from the board's "KEEL LINE" mark to the sharp trailing tip: "680" + "135" (the 135 is
+      the trailing tip's offset from the perpendicular through the rounded R=60 leading tip). Diagram not to scale.
+  daggerboard.max_thickness:
+    value: 0.033
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: '"MAX 33". t/c = 0.097; a symmetric NACA 00-series section ("NACA 00 wing shaped centerboard and rudder", peter_lindstrand_2014).'
+  daggerboard.tip_radius:
+    value: 0.060
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: '"R=60" at the lower leading corner.'
+  daggerboard.sweep:
+    value: 17
+    unit: deg
+    kind: estimate
+    note: >-
+      Sweep back of the board's edges from the vertical, fully down. The not-to-scale class diagram draws 18.4 deg; the
+      SVG side view 15.4 (trailing) and 19.6 (leading). Gives a depth below the keel of 0.815 cos 17 = 0.78 m and a
+      total draft of about 0.88 m.
+    alternatives:
+      - {value: 0.787, source: wikipedia, note: 'infobox "Draft 0.787 m" (uncited; not clear whether board only or total)'}
+  daggerboard.x_leading_edge_at_hull:
+    value: 2.246
+    unit: m
+    kind: drawing
+    source: wikimedia_svg
+    note: Leading edge where it leaves the hull bottom; trailing edge at 1.896 m. The class deck diagram's slot spans 2.10-2.41 m (the board is swept, so it exits the hull aft of the slot).
+  rudder.chord:
+    value: 0.203
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: Rudder diagram "203" across the blade perpendicular to its edges.
+  rudder.trailing_edge_max:
+    value: 0.527
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: '"TRAILING EDGE MAX 527" (from the rudder head to the tip); "MAX 635" from the pivot bolt to the trailing tip; "66" tip offset.'
+  rudder.max_thickness:
+    value: 0.020
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: '"MAX 20" (t/c 0.099). Rule 15(k): blade plus padding at most 20.3 mm in the head.'
+  rudder.tip_radius:
+    value: 0.060
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: '"R=60".'
+  rudder.max_angle_to_head:
+    value: 78
+    unit: deg
+    kind: rule
+    source: ilca_rules_diagrams
+    note: '"MAX 78" between the blade and the bottom edge of the rudder head (fully down); rule 15(d)/(e).'
+  rudder.tip_depth:
+    value: 0.505
+    unit: m
+    kind: drawing
+    source: wikimedia_svg
+    note: Depth of the blade tip below the DWL, fully down; tip 0.37 m aft of the transom. lines.yaml profile.rudder.
+  # ---------------------------------------------------------------- rig
+  rig.mast_bottom_section_length_max:
+    value: 2.865
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: '"MAX 2865 (INCLUDING BASE PLUG)", ILCA 7 bottom section (MKI and MKII diagrams).'
+  rig.mast_top_section_length_max:
+    value: 3.600
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: '"MAX 3600 (INCLUDING TOP PLUG)"; its lower 305 +/- 5 mm sleeves into the bottom section ("305 +/- 5").'
+  rig.mast_length:
+    value: 6.160
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: >-
+      Assembled mast, heel to masthead: 2.865 + 3.600 - 0.305 (overlap; magnander_larsson_2023 describes the top
+      section inserted into the bottom one "with an overlap").
+    alternatives:
+      - {value: 6.46, source: ussailing, note: '"The ILCA 7 mast is 6.46 meters" = 2.865 + 3.600, the overlap not deducted; ovington prints the same'}
+  rig.mast_step_depth:
+    value: 0.36
+    unit: m
+    kind: estimate
+    note: >-
+      Heel of the mast below the deck at the step. Owners report a 14 in (0.356 m) deep tube (forum_mast_step). The SVG
+      side view (gooseneck 0.546 m above the deck there) with the class's 0.945 m gooseneck height on the mast implies
+      0.40 m; its masthead height implies 0.39 m. Replace with a builder drawing of the mast tube.
+  rig.mast_section:
+    value: {bottom: {od: 0.0635, wall: 0.0030}, top: {od: 0.0512, wall: 0.0020}}
+    unit: m
+    kind: published
+    source: magnander_larsson_2023
+    note: >-
+      Table 2, aluminium prototype mast radii: bottom r_out 31.75, r_in 28.75 mm; top r_out 25.60, r_in 23.60 mm
+      (I = 0.261e-6 and 0.0941e-6 m4). Builder tolerance on the bottom OD quoted by owners: 63.5-66 mm (forum_mast_step).
+  rig.gooseneck_height_on_mast:
+    value: 0.945
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: '"945 +/- 5" from the heel of the bottom section to the gooseneck fitting. Gooseneck about 0.945 - 0.36 = 0.585 m above the deck, z = 0.87 m.'
+  rig.vang_tang_height_on_mast:
+    value: 0.445
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: '"MIN 445" from the heel to the lowest part of the kicker (vang) tang; about 0.09 m above the deck.'
+  rig.masthead_z:
+    value: 6.08
+    unit: m
+    kind: estimate
+    note: >-
+      Derived: deck at the mast (z 0.284, lines.yaml) - rig.mast_step_depth + rig.mast_length. The SVG's sail head is at
+      z 6.05. Depends on the step depth (+/- 0.03 m).
+  rig.mast_rake:
+    value: 1.7
+    unit: deg
+    kind: drawing
+    source: wikimedia_svg
+    note: Aft, of the unloaded mast below the sail (SVG mast faces 2.1 and 1.3 deg).
+    alternatives:
+      - {value: 11, source: day_2017, note: 'equivalent rake at the sail CE height when sailing upwind (mast bend), from photographs'}
+  rig.boom_length_max:
+    value: 2.740
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: '"MAX 2740". Fittings from its aft end: outhaul fitting 1186 +/- 12, kicker key MAX 482 from the front, mainsheet blocks 1653 +/- 12 and 71 +/- 12, eye 1047 +/- 25.'
+  rig.boom_diameter:
+    value: 0.050
+    unit: m
+    kind: estimate
+    note: Not in the class diagrams. A round aluminium tube of about the top mast section's size; replace with a builder spar specification.
+  # ---------------------------------------------------------------- sail (class maxima)
+  sails.main:
+    value: {luff: 5.120, leech: 5.555, foot: 2.750, half_foot_to_head: 5.340, quarter_width: 2.345, half_width: 1.760,
+            three_quarter_width: 0.990, battens: [0.400, 0.600, 0.750]}
+    unit: m
+    kind: rule
+    source: ilca_rules_diagrams
+    note: >-
+      ILCA 7 MKII sail maxima (p. 36), measured from the front corner of the luff sleeve. half_foot_to_head is the
+      head to the middle of the foot (5.340 against 5.162 for a straight foot: a foot round of about 0.18 m);
+      the quarter/half/three-quarter widths are taken at the leech's quarter points. Luff, leech and foot agree with
+      magnander_larsson_2023 Table 1 (5.120, 5.555, 2.750). The tack angle implied by luff, leech and foot is 84 deg
+      (not 90), so the luff-foot-leech triangle is 7.00 m2 before roach.
+    alternatives:
+      - {value: {luff: 5.130, leech: 5.570, foot: 2.740, half_foot_to_head: 5.380, quarter_width: 2.330, half_width: 1.720, three_quarter_width: 0.965}, source: ilca_rules_diagrams, note: MKI (cross-cut) sail maxima, p. 35}
+  rig.running:
+    value: {vang_mast_height: 0.20, vang_boom_from_mast: 0.55, vang_bundle_diameter: 0.025, traveller_half_span: 0.45,
+            traveller_block_height: 0.12, traveller_x: 0.05, sheet_block_on_boom: 1.55, ratchet_x: 1.75, ratchet_height: 0.05,
+            sheet_diameter: 0.008}
+    unit: m
+    kind: estimate
+    source: ilca_rules_diagrams
+    note: >-
+      The vang (a block-and-tackle kicker from the mast's foot to the boom), the traveller rope across the transom
+      and the mainsheet (boom end to the traveller block, along the boom to a block about mid-boom, down to the
+      ratchet block in the cockpit) as the class rules' fittings place them; positions ESTIMATES from the rules'
+      diagrams and photographs, to within about 0.1 m. sources/ilca7 photos show all of them.
+  sails.main_area:
+    value: 7.06
+    unit: m2
+    kind: published
+    source: ilca_handbook_2024
+    note: >-
+      "Sail area: ILCA 7 7.06 m2"; magnander_larsson_2023 Table 1 the same. The class does not say how it is
+      computed. It matches the luff-leech-foot triangle (7.00 m2 with the leech straight, head point to clew point,
+      as ERS measures it); the rule's maximum widths add a roach that makes the flat sail about 8.7 m2, so 7.06 reads
+      as a nominal (triangle) area, not the cloth's.
+  sails.cambers:
+    value: {main: [0.10, 0.40]}
+    unit: ""
+    kind: estimate
+    note: >-
+      Camber / chord and its position from the luff. magnander_larsson_2023 says only that the MKII has "a larger
+      camber close to the mast" than the MKI; no figure is published (their CAD sail model is not public).
+
+# Standard configurations. Trim: angle of the boom (foot) and of the head chord from the centreline, deg (twist between).
+configurations:
+  upwind:
+    sails: [main]
+    trim: {main: [9.0, 19.0]}
+    heel: 0.0
+    # ESTIMATE: hiking from the windward side deck, hips just outboard of the gunwale, feet under the strap,
+    # aft of the cockpit's forward end (2.00 m). Mass crew.sailor_weight.
+    crew:
+      - {role: sailor, pose: hike, mass: 80, x: 1.40, side: windward, inboard: -0.05, z: 0.05, facing: 90}
+    note: >-
+      ESTIMATE: boom end over the traveller about 0.45 m off the centreline at 2.74 m from the mast (atan 0.45/2.74 = 9
+      deg), 10 deg of twist. Sailed flat; true wind angle of best VMG about 40-46 deg (day_2017).
+  downwind:
+    sails: [main]
+    trim: {main: [90.0, 98.0]}
+    heel: 0.0
+    # ESTIMATE: sitting on the windward side deck, feet in the cockpit.
+    crew:
+      - {role: sailor, pose: sit, mass: 80, x: 1.55, side: windward, inboard: 0.18, z: 0.02, facing: 70}
+    note: >-
+      Boom angle 90 deg: the best sheet angle measured by magnander_larsson_2023 in light wind at every apparent wind
+      angle 150-190 deg (80 deg dead downwind in strong wind), tight kicker. The head twist (8 deg) is an ESTIMATE.

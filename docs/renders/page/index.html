@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models against photographs</title>
+<meta name="claude:search" content="Rendered 3D models of the J/105, ILCA 7 and SailGP F50 compared with real photographs taken from the same camera position. Each comparison shows the photo, a physically based render of the model and the model's outline drawn over the photo, with notes on where they disagree. Like a photo-match or camera-match study.">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--soft:light-dark(#53646c,#9fb3bb);--rule:light-dark(#dde2e4,#25404d);--acc:light-dark(#d6127e,#ff5aaf);--band:light-dark(#bfe3ee,#173847)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 12px;max-width:22ch}
+h2{font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0 0 6px}
+p{max-width:72ch;margin:0 0 12px}
+.lede{font-size:17px;color:var(--soft)}
+header{background:var(--band)}
+img{max-width:100%;display:block;border-radius:4px}
+figure{margin:0 0 10px}
+.cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px;color:var(--soft);margin-top:4px}
+.meta{font-size:13px;color:var(--soft)}
+.find{border-left:3px solid var(--acc);padding:2px 0 2px 14px;margin:12px 0}
+.find b{color:var(--acc)}
+section+section{border-top:1px solid var(--rule)}
+ul{max-width:72ch;padding-left:20px}
+li{margin:4px 0}
+a{color:inherit}
+.scroll{overflow-x:auto}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap;font-weight:600;font-size:15px}
+nav a{padding:10px 0;text-decoration:none}
+table{border-collapse:collapse;font-size:14px;margin:8px 0 12px}th,td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:600}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>The models seen from the photographers' cameras</h1>
+<p class="lede">For each photograph, the camera position, direction and lens and the boat's heel were solved from five or six points picked on the boat and the horizon. The model was then rendered from that camera (Mitsuba 3, physically based, procedural sky and sea). The magenta outline is the model drawn over the photo. Green circles are the points picked in the photo, and magenta crosses are where the model puts them.</p>
+<p class="meta">Each sail is set as its photo shows it: sheet angle at the foot and head, cunningham and outhaul (judged by eye from luff wrinkles and foot depth), and the vang. Where a photo shows the boom clearly, the vang is fitted together with the camera so the model's boom points where the photo's does. The vang can only bring the boom down by bending the mast, so the bend each fit needs is reported. Standing rigging, lifelines, the ILCA's vang and mainsheet, the F50's forestay and shrouds, and the crew are modelled; deck gear and livery are not. In each photo the crew are placed and posed as it shows them. Landmarks and camera results: <code>docs/renders/photos.yaml</code> and <code>matches.json</code>.</p>
+<nav><a href="#crew">Crew</a><a href="#changed">What changed</a><a href="#controls">Sail controls</a><a href="#j105">J/105</a><a href="#ilca">ILCA 7</a><a href="#f50">F50</a><a href="#left">What is left</a></nav>
+</div></header>
+
+<section class="band" id="crew"><div class="in">
+<h2>Crew, as separate objects</h2>
+<p>Each sailor is a simple articulated body posed for the job:</p>
+<ul>
+<li>J/105: hiking on the rail, helming, trimming;</li>
+<li>ILCA: hiking from the side deck;</li>
+<li>F50: crouched or grinding in a pod.</li>
+</ul>
+<p>Segment lengths are standard fractions of stature (Drillis and Contini), and each body is sized so that its volume times 1000 kg/m³ is the class crew mass:</p>
+<ul>
+<li>J/105: 500 kg in five, the rule limit;</li>
+<li>ILCA: 80 kg;</li>
+<li>F50: 483 kg in six.</li>
+</ul>
+<p>Each body is watertight and cut clear of the hull, so it never overlaps the boat. The crew are never merged into the boat's files. They export on their own:</p>
+<ul>
+<li><code>cfd/crew/</code>, <code>crew.stl</code> and <code>crew.json</code>, with masses and centres of mass;</li>
+<li>a second print file at the same scale, to glue on or leave off;</li>
+<li>their own nodes in the sim model.</li>
+</ul>
+<div class="cap" style="margin-bottom:6px"><span>J/105, upwind</span><span>ILCA 7, upwind</span><span>F50, foiling upwind</span></div>
+<div class="cap"><img src="g_j105_sailing.jpg" alt="J/105 render with five crew on the rail" loading="lazy"><img src="g_ilca7_sailing.jpg" alt="ILCA 7 render with the sailor hiking" loading="lazy"><img src="g_f50_sailing.jpg" alt="F50 render with six crew in the pods" loading="lazy"></div>
+<p class="meta" style="margin-top:14px">The same boats with the crew lifted clear, in orange: what a printer or a CFD mesher receives as separate files.</p>
+<div class="cap"><img src="g_j105_parts.jpg" alt="J/105 with its crew lifted off" loading="lazy"><img src="g_ilca7_parts.jpg" alt="ILCA 7 with its sailor lifted off" loading="lazy"><img src="g_f50_parts.jpg" alt="F50 with its crew lifted off" loading="lazy"></div>
+</div></section>
+
+<section class="band" id="changed"><div class="in">
+<h2>What the photographs led to</h2>
+<div class="scroll"><table>
+<thead><tr><th>Boat</th><th>Problem the photos showed</th><th>Cause</th><th>Fix, and its check</th></tr></thead>
+<tbody>
+<tr><td>All</td><td>Booms rose aft; no way to trim them down</td><td>Sails had only a sheet angle</td><td>Vang (bends the mast), cunningham and outhaul added to the sail model</td></tr>
+<tr><td>ILCA 7, J/105</td><td>ILCA boom rose 6.7° on its own</td><td>Leech maximum read as the length along the roached leech; the class rules use ERS terms, where it is the straight head-point-to-clew distance</td><td>Leech taken as ERS defines it. ILCA tack angle now 84°, as the rule's triangle gives; J/105 main 34.6 m², against ORC's measured 34.05</td></tr>
+<tr><td>J/105</td><td>Hull stood too high out of the water</td><td>Traced sheer 9–11 cm above ORC's measured freeboards (4–5 px on the drawing)</td><td>Sheer brought to ORC's FFM and FAM; the lightship draft (2.003 against 2.004 m) shows the keel and waterline were already right</td></tr>
+<tr><td>J/105</td><td>Spinnaker leech 14% long, half width 8% short</td><td>Single-curved sections cannot hold an asymmetric's measurements</td><td>Doubly curved spinnaker: luff, leech, foot, mid width (measured flat) and area all exactly ORC's</td></tr>
+<tr><td>F50</td><td>Jib head 2.4 m too high</td><td>Jib traced on a sketch at the wrong scale (29 m²)</td><td>Jib measured on the San Francisco photo: luff 9.2, foot 4.6, leech 8.5 m, about 19.5 m². Independent check on the Halifax photo: head within 11 px (about 0.4 m)</td></tr>
+<tr><td>All</td><td>Empty decks beside crewed boats</td><td>No crew modelled</td><td>Crew added as separate objects (<code>Boat.crew</code>): posed bodies weighing the class crew mass, cut clear of the hull, exported on their own and as a second print file</td></tr>
+<tr><td>All</td><td>Bare masts beside rigged boats</td><td>No rigging modelled</td><td>Rigging built as wires (<code>Boat.rigging</code>), exported separately (<code>cfd/rigging.json</code>, <code>rigging.stl</code>) so they stay out of print and CFD solids</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="controls"><div class="in">
+<h2>How each sail is set</h2>
+<div class="scroll"><table>
+<thead><tr><th>Photo</th><th>Sheet, foot→head</th><th>Vang</th><th>Mast bend at the top</th><th>Cunningham</th><th>Outhaul</th></tr></thead>
+<tbody>
+<tr><td>J/105 reaching</td><td>main 12°→22°; A2 22°→42°, clew 20° up</td><td>fitted with the camera</td><td>0.45 m (the limit set)</td><td>off</td><td>0.3</td></tr>
+<tr><td>ILCA 7 close-hauled</td><td>9°→19°</td><td>fitted with the camera: boom droops 3.6°</td><td>0.74 m</td><td>0.8</td><td>0.6</td></tr>
+<tr><td>Laser beam-on (non-class sail)</td><td>9°→19°</td><td>boom held level, as in the photo</td><td>0.40 m</td><td>0.5</td><td>0.5</td></tr>
+<tr><td>F50 (both)</td><td>jib 10°→15°</td><td>none: a wing has no vang, its twist is the wing trim</td><td>n/a</td><td>jib halyard 0.8</td><td>n/a</td></tr>
+</tbody></table></div>
+<p class="meta">Cunningham and outhaul run from 0 (off) to 1 (hard on). Their effect on sail shape uses rule-of-thumb estimates (draft moved forward, camber reduced, head twisted off) until there is sail-scan data to replace them; see <code>geometry/sails.py</code>.</p>
+</div></section>
+
+<section class="band" id="j105"><div class="in">
+<h2>J/105, reaching under the A2</h2>
+<figure><img src="j105_spin.jpg" alt="J/105 photo, model render from the same camera, and the model outline over the photo" loading="lazy"></figure>
+<p class="meta">Camera fit: 6.8 px rms (1.2 % of the width), 33 m away; heel solved 5°. Photo: Jeff Johnstone (J/Boats), 1995, <a href="https://commons.wikimedia.org/wiki/File:J105spin.jpg">Wikimedia Commons</a>, copyrighted free use.</p>
+<div class="find"><b>Hull, rig and bowsprit fit.</b> With the sheer at ORC's freeboards, the hull's outline follows the photo's topsides. The stem, bowsprit tip and gooseneck land within 2–12 px. Lifelines, stanchions, pulpit and shrouds now show as in the photo.</div>
+<div class="find"><b>Spinnaker clew within 23 px</b> (about 0.5 m) once its height is trimmed. Clew height is trim, not geometry: the sail itself has exactly ORC's measured edges and area.</div>
+<div class="find"><b>Boom still about 17% longer in the photo.</b> J/Boats' own profile drawing puts the model's boom (E 4.45 m) right, ending about 1.5 m forward of the transom. In this 1995 photo, taken in the boat's first year, it nearly reaches the transom. I kept the class rule's E.</div>
+</div></section>
+
+<section class="band" id="ilca"><div class="in">
+<h2>ILCA 7, close-hauled (standard rig)</h2>
+<figure><img src="ilca7_upwind.jpg" alt="ILCA 7 photo, model render and outline overlay" loading="lazy"></figure>
+<p class="meta">Camera fit: 5.9 px rms (0.7 %). Starboard tack, seen from leeward: the sail is between the camera and the sailor, who sits on the far side deck (seen through the window). Photo: User:Etnoy, <a href="https://commons.wikimedia.org/wiki/File:Laser_Standard_160588_01.jpg">Wikimedia Commons</a>, CC BY-SA 3.0.</p>
+<figure><img src="ilca7_beam.jpg" alt="Laser beam-on photo, model render and outline overlay" loading="lazy"></figure>
+<p class="meta">Camera fit: 8.3 px rms (0.7 %). This boat flies a coloured, non-class sail. Photo: Ahunt, 2020, <a href="https://commons.wikimedia.org/wiki/File:Laser_sailboat_2495.jpg">Wikimedia Commons</a>, CC0.</p>
+<div class="find"><b>Sail, boom and bent topmast match upwind.</b> With the vang fitted (the boom drooping 3.6°, the mast bent 0.74 m at the top), the cunningham and outhaul on, the model's luff, leech and boom follow the photo's sail. Beam-on, with the boom held level, the model's sail and boom lie almost on the photo's; the vang and mainsheet sit about where the photo's do.</div>
+<div class="find"><b>Sail area: 7.06 m² is nominal.</b> The rule's maximum widths give a flat sail of about 8.7 m². The published 7.06 m² matches the luff-leech-foot triangle (7.00 m²), so it reads as a nominal area, not the cloth's. Recorded in the data.</div>
+</div></section>
+
+<section class="band" id="f50"><div class="in">
+<h2>SailGP F50, foiling</h2>
+<figure><img src="f50_sf2023.jpg" alt="F50 GBR photo, model render and outline overlay" loading="lazy"></figure>
+<p class="meta">Camera fit on the hulls and wing: 13 px rms (0.45 %), 108 m away. The jib was measured on this photo, so its corners here are not independent. The forestay reaches the wing within 24 px (0.45 m) of where the photo shows it. Photo: Gregory Varnum, San Francisco 2023, <a href="https://commons.wikimedia.org/wiki/File:SailGP_Season_3_Grand_Final_-_San_Francisco_-_May_2023_(3270)_41.jpg">Wikimedia Commons</a>, CC BY-SA 4.0.</p>
+<figure><img src="f50_halifax.jpg" alt="F50 Canada photo, model render and outline overlay" loading="lazy"></figure>
+<p class="meta">Camera fit: 6.1 px rms (0.4 %), 60 m away. Independent check: the jib head lands within 11 px (about 0.4 m). Photo: Jenhallcanada, Halifax 2024, <a href="https://commons.wikimedia.org/wiki/File:ROCKWOOL_CANADA_SAIL_GRAND_PRIX_2024.jpg">Wikimedia Commons</a>, CC BY-SA 4.0.</p>
+<div class="find"><b>Wing, hulls, ride height and now the jib fit.</b> The 24 m wing's tip and foot, the bows and the transoms land within 0.2–0.4 m in both photos. The re-measured jib passes its check on the second photo.</div>
+</div></section>
+
+<section class="band" id="left"><div class="in">
+<h2>What is left</h2>
+<ul>
+<li><b>J/105 immersion</b> is 5.5% below ORC's (16.1 against 17.0 kg/mm): the waterplane's ends are too fine for this section family. ORC's hull offsets (<code>j105.off</code>) or a scan would settle it.</li>
+<li><b>Rig details are estimates.</b> This covers J/105 spreader heights, lengths and sweep, wire sizes, ILCA fitting positions, F50 shroud positions and sizes, and the sail-control shape rules. Each is marked as an estimate in the data, with what would replace it.</li>
+<li><b>Mast bend is large.</b> It is 0.74 m for the ILCA and 0.45 m (the limit set) for the J/105. Each bend shape is a simple height-squared curve, and no bend has been measured.</li>
+<li><b>Crew are simple bodies</b>, with no lifejackets, helmets or clothing bulk; their places and poses are estimates. There is no livery; the sea is a texture, not simulated waves.</li>
+<li>A sixth match against a J/105 stern-quarter photo of unknown licence was run locally (<code>docs/renders/j105_downwind.jpg</code>) and is not shown here.</li>
+</ul>
+</div></section>
+</body>
+</html>

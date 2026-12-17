@@ -1,0 +1,155 @@
+# Photographs the renders are compared with, and the landmarks picked in each (pixels in the file as stored,
+# x right, y down), 2026-12-16. Each landmark names a point of the built model (see photomatch.py POINTS).
+# The camera (position, direction, focal length) and the boat's heel are solved from the landmarks. The sails
+# are set as each photo shows them (sails.Controls): sheet [foot, head] deg, cunningham and outhaul 0..1 (judged
+# by eye: luff wrinkles, foot depth), and the vang, fitted (vang_fit) so the model's boom end lands on the boom
+# end picked in the photo; the mast bends to let the boom down, and how far it must bend is reported.
+# side: which side of the boat faces the camera; tack: starboard (sails to port, the model's default) or port
+# (the model is mirrored).
+
+j105_spin:
+  boat: j105
+  configuration: downwind_a2
+  file: sources/j105/commons_J105spin.jpg
+  crew:                                # as in the photo: helm standing aft, three in the cockpit facing the camera (to windward), one at the mast
+    - {role: helm, pose: stand, mass: 100, x: 1.9, side: centre, off_centre: -0.2, feet: -0.35, facing: -30}
+    - {role: main_trimmer, pose: sit, mass: 100, x: 2.7, side: leeward, inboard: 0.75, z: -0.25, facing: 100}
+    - {role: kite_trimmer, pose: sit, mass: 100, x: 3.3, side: leeward, inboard: 0.75, z: -0.25, facing: 100}
+    - {role: crew_4, pose: sit, mass: 100, x: 3.9, side: leeward, inboard: 0.80, z: -0.25, facing: 90}
+    - {role: mast, pose: stand, mass: 100, x: 5.9, side: centre, off_centre: -0.35, feet: 0.15, facing: 0}
+  source: https://commons.wikimedia.org/wiki/File:J105spin.jpg
+  credit: Jeff Johnstone (J/Boats), 1995-06-10; "copyrighted free use"
+  tack: starboard
+  guess: {position: [6, -35, 2], yaw: 90, pitch: 0, focal_px: 1500}   # focal: a telephoto from a chase boat, about 21 deg
+  sun: [55, -120]
+  trim:                                # reaching under the A2: main sheeted near the centreline, vang on, cunningham off
+    main: {sheet: [12.0, 22.0], cunningham: 0.0, outhaul: 0.3}
+    spinnaker: {sheet: [22.0, 42.0], clew_rise: 20.0}   # the clew flies high, near the mast in this view
+  vang_fit: {sail: main, point: boom_end, photo_px: [56, 204]}
+  checks:
+    spinnaker_clew: [275, 128]
+  sea: [0.01, 0.10, 0.13]
+  colours: {topsides: [topsides, [0.03, 0.035, 0.05]], kite: [kite, [0.85, 0.08, 0.45]]}
+  horizon: [[5, 244], [570, 246]]   # sea horizon (or a distant shoreline) at two columns
+  landmarks:
+    transom_top_stbd: [24, 275]     # near (starboard) corner of the reverse transom at the sheer
+    stem_head: [471, 250]
+    bow_wl: [465, 297]              # stem at the waterline (in spray: about)
+    bowsprit_tip: [558, 246]
+    main_tack: [284, 194]           # gooseneck
+  note: Reaching under the A2 with the main eased; five crew, placed as in the photo (crew above).
+
+j105_downwind:
+  boat: j105
+  configuration: downwind_a2
+  file: sources/j105/j105_photo_downwind_stern.jpg
+  source: sailrl_original_boats/artwork/reference (origin and licence not recorded)
+  credit: unknown
+  tack: starboard
+  guess: {position: [-35, 25, 3], yaw: -35, pitch: 8, focal_px: 2000}
+  sun: [55, 150]
+  trim:                                # running: boom well out, vang holding it level against twist, cunningham and outhaul eased
+    main: {sheet: [55.0, 65.0], vang: 0.0, cunningham: 0.0, outhaul: 0.0}
+    spinnaker: [18.0, 36.0]
+  colours: {kite: [kite, [0.08, 0.2, 0.75]]}
+  sea: [0.01, 0.10, 0.13]
+  horizon: [[20, 351], [880, 352]]   # sea horizon (or a distant shoreline) at two columns
+  landmarks:
+    masthead: [199, 3]
+    transom_top_port: [129, 374]
+    stem_head: [314, 363]
+    bowsprit_tip: [341, 360]
+    mast_coachroof: [247, 343]      # where the mast leaves the coachroof (about: crew in front)
+  note: USA 25605 "Tenacious", broad reaching away from the camera, seen from her port quarter.
+
+ilca7_beam:
+  boat: ilca7
+  configuration: upwind
+  file: sources/ilca7/commons_Laser_sailboat_2495.jpg
+  crew:                                # sitting upright on the near (windward) side deck, back to the camera
+    - {role: sailor, pose: sit, mass: 80, x: 1.65, side: windward, inboard: 0.12, z: 0.02, facing: 90}
+  source: https://commons.wikimedia.org/wiki/File:Laser_sailboat_2495.jpg
+  credit: Ahunt, 2020-08-28, CC0
+  tack: starboard
+  guess: {position: [2, -25, 1.5], yaw: 90, pitch: 5, focal_px: 2500}
+  sun: [50, -60]
+  trim:                                # close-hauled, flat water: cunningham part on, outhaul part on
+    main: {sheet: [9.0, 19.0], vang: 0.0, cunningham: 0.5, outhaul: 0.5}   # boom level as in the photo (not fitted: the sail is not to class)
+  checks:
+    boom_end: [247, 1127]
+  horizon: [[400, 1044], [1050, 1045]]   # sea horizon (or a distant shoreline) at two columns
+  landmarks:
+    masthead: [632, 203]
+    stem_head: [958, 1208]
+    transom_top_stbd: [222, 1226]
+    mast_deck: [738, 1203]
+    main_tack: [738, 1110]
+  note: A Laser with a coloured (non-class) sail, close-hauled on starboard, sailed upright; seen beam-on.
+
+ilca7_upwind:
+  boat: ilca7
+  configuration: upwind
+  file: sources/ilca7/commons_Laser_Standard_160588_01.jpg
+  crew:                                # sitting in on the far (windward) side deck, seen through the window
+    - {role: sailor, pose: sit, mass: 80, x: 1.55, side: windward, inboard: 0.08, z: 0.02, facing: 80}
+  source: https://commons.wikimedia.org/wiki/File:Laser_Standard_160588_01.jpg
+  credit: User:Etnoy, CC BY-SA 3.0
+  tack: starboard                      # the sail is between the camera and the sailor (who sits on the far side); port tack fits at 18 px rms, this at 6
+  guess: {position: [2, 20, 1.5], yaw: -90, pitch: 5, focal_px: 1800}
+  sun: [45, 60]
+  trim:                                # close-hauled, hiking: vang hard on (vang sheeting), cunningham on (luff smooth), outhaul on
+    main: {sheet: [9.0, 19.0], cunningham: 0.8, outhaul: 0.6}
+  vang_fit: {sail: main, point: boom_end, photo_px: [708, 1025]}
+  horizon: [[20, 950], [790, 955]]   # sea horizon (or a distant shoreline) at two columns
+  landmarks:
+    masthead: [423, 95]
+    stem_head: [61, 1087]
+    transom_top_port: [719, 1110]
+    mast_deck: [244, 1089]
+    main_tack: [261, 985]
+  note: ILCA 7 (standard rig) 160588 close-hauled on starboard, seen from leeward (port side); the sailor sits on the far side deck, seen through the window.
+
+f50_sf2023:
+  boat: f50
+  configuration: foiling_upwind
+  file: sources/f50/commons_sf2023_3270_41_gbr_beam.jpg
+  source: https://commons.wikimedia.org/wiki/File:SailGP_Season_3_Grand_Final_-_San_Francisco_-_May_2023_(3270)_41.jpg
+  credit: Gregory Varnum, 2023-05-07, CC BY-SA 4.0
+  tack: port
+  guess: {position: [8, 120, 3], yaw: -90, pitch: 4, focal_px: 6000}
+  sun: [50, 30]
+  trim:                                # the wing has no vang or cunningham: its twist is the wing trim; the jib's luff (halyard) tension on, as racing upwind
+    jib: {sheet: [10.0, 15.0], cunningham: 0.8}
+  horizon: [[200, 1572], [2700, 1572]]   # sea horizon (or a distant shoreline) at two columns
+  landmarks:
+    bow_port: [1260, 1662]
+    transom_port: [2047, 1603]
+    wing_foot: [1687, 1555]
+    wing_tip: [1772, 345]
+  checks:                           # not used to place the camera (the jib corners were measured on this photo: jib.dims_24)
+    jib_head: [1617, 1128]
+    jib_tack: [1455, 1575]
+    hounds: [1722, 650]             # the forestay meets the wing's leading edge
+  note: Emirates GBR foiling on port with the 24 m wing; the near (windward, port) board raised.
+
+f50_halifax:
+  boat: f50
+  configuration: foiling_upwind
+  file: sources/f50/commons_ROCKWOOL_CANADA_SAIL_GRAND_PRIX_2024.jpg
+  source: https://commons.wikimedia.org/wiki/File:ROCKWOOL_CANADA_SAIL_GRAND_PRIX_2024.jpg
+  credit: Jenhallcanada (own work), Halifax 2024-06-01, CC BY-SA 4.0
+  tack: starboard
+  guess: {position: [40, 30, 2], yaw: -150, pitch: 10, focal_px: 1500}
+  sun: [40, 200]
+  trim:                                # the wing has no vang or cunningham: its twist is the wing trim; the jib's luff (halyard) tension on, as racing upwind
+    jib: {sheet: [10.0, 15.0], cunningham: 0.8}
+  horizon: [[1450, 718]]   # sea horizon (or a distant shoreline) at two columns
+  landmarks:
+    wing_tip: [962, 113]
+    bow_starboard: [702, 825]
+    bow_port: [922, 839]
+    transom_port: [1100, 796]
+    jib_tack: [859, 779]
+  checks:                           # independent of the jib's measurement (made on f50_sf2023)
+    jib_head: [915, 521]
+  note: Canada foiling towards the crowd, bow quarter. Which hull is which is read from the perspective (try both tacks).

@@ -1,0 +1,66 @@
+# J/105 lines traced from the J/Boats drawings (sources/j105/jboats_profile.png, jboats_deck.png, 665 px wide),
+# 2026-12-16, by reading pixel runs of each line (onedesign/digitize.py notes the method). Points are drawing
+# pixels (x right, y down); onedesign.spec converts them with the calibration below. Kind: drawing.
+schema: onedesign/lines/1
+source: jboats_drawings
+
+profile:
+  image: sources/j105/jboats_profile.png
+  size_px: [665, 338]
+  # bow to the right. Scale from LOA: the stern foot (x 16) to the stem head (x 563) is 547 px = hull.loa.
+  calibration:
+    x_stern_px: 16.0
+    x_bow_px: 563.0
+    length: hull.loa
+    keel_bottom_px: 316.0     # bulb bottom; the DWL lies hull.draft above it (y 212.95 px)
+    sea_line_px: 209.0        # the drawing's own waterline, a check (the DWL is set by the draft)
+  # aftmost point (foot of the transom) round under the hull to the stem head
+  keel_line: [[16,202],[27,204.5],[39,207],[57.5,210],[81.5,214],[105.5,218],[131.5,222],[163,226],[206,230],
+              [250,232],[300,232.5],[350,231],[368.5,230],[430,226],[479.5,222],[519.5,218],[531,215],
+              [535.5,212],[539.5,209.5],[542,206],[543,203],[545,200],[545.5,197],[547,194],[548,191],[549,188],
+              [550.5,185],[552,182],[553,179],[554,176],[555.5,173],[556.5,170],[558,167],[559,164],[560,161],
+              [561.5,158],[562.5,154],[563,150]]
+  # hull-deck edge seen from the side, transom top to stem head
+  sheer: [[39.5,166.5],[50,167],[80,167],[130,167],[160,166],[200,165.5],[250,164],[300,162.5],[350,160],
+          [400,157.5],[450,154.5],[500,151.5],[520,149.5],[551,149],[563,150]]
+  # reverse transom: foot (aftmost point) to the deck
+  transom: [[16,202],[39.5,166.5]]
+  keel:
+    leading_edge: [[340.5,234],[298.5,306]]
+    trailing_edge: [[262.5,234],[254,306]]
+    bulb_bottom: [[226,313.5],[235,315],[255,316],[276,316],[290,314],[296,310],[298.5,306]]
+    bulb_top: [[226,313],[238,310],[245,309],[254,307]]
+  rudder:
+    trailing_edge: [[29.5,207],[30,278.5]]
+    leading_edge: [[63,213],[43,278]]
+  mast:
+    front: [[342,2],[344.5,50],[347,90],[349,120],[350,135]]
+    aft: [[333.5,2],[335,50],[335.5,100],[335.5,150]]
+  boom: {gooseneck: [338,81], aft_end: [97,83]}
+  bowsprit: {tip: [657,145], at_stem: [563,150]}
+  coachroof:
+    aft_face_x: 218
+    crown: [[222,137.5],[330,137.5],[360,138.5],[400,141.5],[420,143],[430,146.5],[440,149.5],[446,153.5]]
+    side_top: 143
+
+deck:
+  image: sources/j105/jboats_deck.png
+  size_px: [665, 336]
+  # bow to the right, centreline y 160.3. Scale from the beam (207.6 px = hull.beam); lengthwise the outline's
+  # ends (x 0.5 and 656) are mapped onto the profile's stern foot and stem head (the two scales agree to 0.6 %).
+  calibration:
+    x_stern_px: 0.5
+    x_bow_px: 656.0
+    centreline_px: 160.3
+    beam_px: 207.6
+  # half breadth of the outline (sheer forward of the transom; the transom's lower edge aft of it), px.
+  # Forward of x 600 the bow pulpit hides the outline: [620,19.5] and [640,10.0] are drawn by eye between the
+  # traced line and the stem (an estimate inside the drawing).
+  half_breadth: [[0.5,0],[1,15.9],[2,24.9],[3,29.8],[4,33.8],[6,40.8],[8,44.9],[10,48.0],[15,54.1],[30,66.8],
+                 [45,73.5],[60,76.7],[75,79.3],[90,83.0],[105,85.8],[120,88.6],[135,91.4],[150,93.7],[165,96.2],
+                 [180,98.2],[195,99.9],[210,101.3],[225,102.3],[240,103.2],[255,103.7],[270,103.8],[285,103.5],
+                 [300,103.1],[315,102.3],[330,101.3],[345,100.0],[360,98.2],[375,96.3],[390,94.0],[405,91.3],
+                 [420,88.2],[435,84.8],[450,81.0],[465,77.0],[480,72.5],[495,67.9],[510,62.7],[525,57.5],
+                 [540,52.1],[555,46.3],[570,40.4],[585,34.4],[600,28.1],[620,19.5],[640,10.0],[656,0]]
+  # coachroof outline: [x, half width] px
+  coachroof: [[243,58],[300,55],[400,45],[488,30]]
