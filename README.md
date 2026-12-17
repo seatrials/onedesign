@@ -11,10 +11,19 @@ Every number has a unit, a kind and a source. The kinds are published, class rul
 
 | J/105 | ILCA 7 (Laser) | SailGP F50 |
 |:---:|:---:|:---:|
-| ![J/105 upwind with five crew](docs/gallery/j105_sailing.png) | ![ILCA 7 upwind, hiking](docs/gallery/ilca7_sailing.png) | ![F50 foiling upwind](docs/gallery/f50_sailing.png) |
+| ![J/105 turning, upwind with five crew](docs/gallery/j105_turntable.gif) | ![ILCA 7 turning, upwind, hiking](docs/gallery/ilca7_turntable.gif) | ![F50 turning, foiling upwind](docs/gallery/f50_turntable.gif) |
 | 10.5 m keelboat, five crew | 4.2 m singlehander | 15 m foiling catamaran, six crew |
+| [rotate the boat in 3D](docs/models/j105_boat.stl) · [its crew](docs/models/j105_crew.stl) | [rotate the boat in 3D](docs/models/ilca7_boat.stl) · [its sailor](docs/models/ilca7_crew.stl) | [rotate the boat in 3D](docs/models/f50_boat.stl) · [its crew](docs/models/f50_crew.stl) |
 
-All images are physically based renders (Mitsuba 3) of the exported geometry, not illustrations.
+All images are physically based renders (Mitsuba 3) of the exported geometry, not illustrations. The 3D links open GitHub's model viewer: drag to rotate, scroll to zoom. The boat and its crew are separate files, as they are in every export.
+
+<details><summary>Still renders</summary>
+
+| J/105 | ILCA 7 | F50 |
+|:---:|:---:|:---:|
+| ![J/105 upwind with five crew](docs/gallery/j105_sailing.png) | ![ILCA 7 upwind, hiking](docs/gallery/ilca7_sailing.png) | ![F50 foiling upwind](docs/gallery/f50_sailing.png) |
+
+</details>
 
 ## Checked against photographs
 
@@ -65,7 +74,12 @@ Crew are never merged into the boat's own files:
 |:---:|:---:|:---:|
 | ![J/105 crew lifted off](docs/gallery/j105_parts.png) | ![ILCA crew lifted off](docs/gallery/ilca7_parts.png) | ![F50 crew lifted off](docs/gallery/f50_parts.png) |
 
-Crew places and poses are estimates. Each photo can set its own in `photos.yaml`.
+Where the crew sit is measured on photographs, using the camera solved for each photo:
+- **J/105 upwind:** the rail crew are bunched 0.4–1.6 m aft of the mast, legs over the side, and the trimmer and helm sit 3.6 and 4.6 m aft of it;
+- **J/105 downwind:** the crew are at 2.1–5.5 m from the stern, as in the spinnaker photo;
+- **F50:** heads are at 3.9–8.2 m from the transoms and 0.5–0.8 m above the deck, which puts the pod floors about 0.6 m down.
+
+How far across the boat each sailor sits, and their poses, are estimates. Each photo can set its own crew in `photos.yaml`.
 
 ## What is sourced, and what is not
 
