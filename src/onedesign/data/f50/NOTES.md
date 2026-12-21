@@ -44,13 +44,13 @@
 | quantity | value | replace with |
 |---|---|---|
 | hull.width, half_breadth, sections | 0.90 m, tables | AC Class Rule hull IGES / a plan or stern-on dock photo with a known scale |
-| hull.draft_hullborne | 0.30 m | rule MN3 load waterline, or a dock photo |
+| hull.draft_hullborne | 0.257 m | rule MN3 load waterline, or a dock photo |
 | platform beams, bowsprit | x 7.6 / 1.5 / 13.6 m | a plan photo (drone shot) |
 | wing.step_x, foot height | 7.6 m, 0.5 m | rule App E / wing rotation point drawing |
 | wing.area_24 | 106.5 m2 (the AC50's) | SailGP wing area; 18/29 m areas from a plug assumption |
 | wing.plug position | 4-10 m above foot | SailGP description of the modular wing |
 | jib (24 m) | 29.2 m2 traced; AC50 36 m2 | SailGP J1/J2 dimensions |
-| rudder.x | 0.65 m (photo) | drawing or rule |
+| rudder.x | 0.62 m (two photos) | builder drawing or rule |
 | rudder.elevator_span | 1.5 m | SailGP |
 | board T-foil span | (2.9 m light-air L-foil only) | SailGP / Armstrong Foils |
 | trims, heel, pitch in configurations | | telemetry (SailGP publishes race data; the app shows ride height, not trims) |
@@ -84,7 +84,7 @@ sailrl (sailrl/boats/cfd_geometry.py F50_CFD, sailrl/cinema/f50.py) copies these
 | details.py f50_foils `x = 15.0 * 0.38` (boards 5.7 m aft of the bows) | 7.1 m aft of the bows (x 7.9) | drawing and photo agree |
 | details.py f50_foils leeward strut bottom `lo = -2.6` (2.6 m below the sea) | board 1.90 m below the hull bottom, so about 0.7-0.8 m below the sea when foiling | published (0.65 m immersed at 1.25 m) |
 | details.py f50_foils foil arm 2.3 m | 2.9 m light-air L-foil wing (2021); T-foils since 2025, span unknown | SailGP |
-| details.py rudder at `xr = 15.0 * 0.97` (0.45 m forward of the stern), tip at -2.0 m | 0.65 m forward of the transom (photo); elevator 1.65 m below the hull bottom (0.4 m immersed at 1.25 m) | photo; published |
+| details.py rudder at `xr = 15.0 * 0.97` (0.45 m forward of the stern), tip at -2.0 m | 0.62 m forward of the transom (photos); elevator 1.65 m below the hull bottom (0.4 m immersed at 1.25 m) | photo; published |
 | details.py docstring: Commons drawing's wing "about 19.6 m above the hull, the 18 m wing" | the drawing's rig is at a different scale; its wing is the 24 m (caption) or 28 m (description) | see above |
 | classes.py comment "beam 8.8 m including foils (F50); AC50 beam 8.47 m, wing area 100 m2, mast height 23.6 m" | AC50 wing 106.5 m2 (Seahorse); Wikipedia's infobox gives 100 m2 without a rule citation | Seahorse quotes the rule figures |
 | sailrl cinema `crew: 5` | 6 since 2023 (Wikipedia), 5 at launch | |

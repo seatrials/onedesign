@@ -4,18 +4,18 @@
   "boat": "j105",
   "configuration": "downwind_a2",
   "tack": "starboard",
-  "heel_deg": 5.1,
+  "heel_deg": 4.5,
   "camera": {
    "position": [
-    6.2,
-    -33.07,
+    5.09,
+    -32.21,
     1.28
    ],
-   "yaw_deg": 90.0,
+   "yaw_deg": 88.1,
    "pitch_deg": 2.2,
    "roll_deg": 0.0,
-   "fov_x_deg": 22.25,
-   "distance_m": 32.5
+   "fov_x_deg": 22.76,
+   "distance_m": 31.5
   },
   "checks": {
    "boom_end": {
@@ -24,10 +24,10 @@
      204
     ],
     "model_px": [
-     89.7,
-     196.4
+     86.6,
+     194.7
     ],
-    "miss_px": 34.5
+    "miss_px": 32.0
    },
    "spinnaker_clew": {
     "photo_px": [
@@ -35,96 +35,96 @@
      128
     ],
     "model_px": [
-     298.0,
-     127.8
+     296.5,
+     129.2
     ],
-    "miss_px": 23.0
+    "miss_px": 21.6
    }
   },
   "vang_fit": {
-   "vang_deg": -5.35,
-   "off_line_px": 6.1,
+   "vang_deg": 9.98,
+   "off_line_px": 7.9,
    "photo_px": [
     56,
     204
    ],
    "model_px": [
-    89.7,
-    196.4
+    86.6,
+    194.7
    ],
-   "boom_length_photo_over_model": 1.175,
+   "boom_length_photo_over_model": 1.157,
    "controls": {
-    "mast_bend": 0.45,
-    "boom_angle": -1.85,
-    "natural_boom_angle": 0.08,
+    "mast_bend": 0.0,
+    "boom_angle": -1.29,
+    "natural_boom_angle": -1.29,
     "sheet": [
      12.0,
      22.0
     ],
-    "vang": -5.345884812358046,
+    "vang": 9.9821179974192,
     "cunningham": 0.0,
     "outhaul": 0.3
    }
   },
   "controls": {
    "main": {
-    "mast_bend": 0.45,
-    "boom_angle": -1.85,
-    "natural_boom_angle": 0.08,
+    "mast_bend": 0.0,
+    "boom_angle": -1.29,
+    "natural_boom_angle": -1.29,
     "sheet": [
      12.0,
      22.0
     ],
-    "vang": -5.345884812358046,
+    "vang": 9.9821179974192,
     "cunningham": 0.0,
     "outhaul": 0.3
    }
   },
-  "metres_per_px": 0.0222,
+  "metres_per_px": 0.022,
   "fit": {
-   "rms_px": 6.8,
-   "max_px": 11.7,
+   "rms_px": 6.7,
+   "max_px": 11.4,
    "errors": {
-    "transom_top_stbd": 3.0,
-    "stem_head": 8.4,
-    "bow_wl": 11.7,
-    "bowsprit_tip": 1.9,
-    "main_tack": 2.6
+    "transom_top_stbd": 3.2,
+    "stem_head": 8.8,
+    "bow_wl": 11.4,
+    "bowsprit_tip": 1.8,
+    "main_tack": 2.4
    },
-   "rms_pct_of_width": 1.18
+   "rms_pct_of_width": 1.17
   },
   "photo": {
    "file": "sources/j105/commons_J105spin.jpg",
    "source": "https://commons.wikimedia.org/wiki/File:J105spin.jpg",
    "credit": "Jeff Johnstone (J/Boats), 1995-06-10; \"copyrighted free use\""
   },
-  "note": "Reaching under the A2 with the main eased; crew of five on the rail (not modelled)."
+  "note": "Reaching under the A2 with the main eased; five crew, placed as in the photo (crew above)."
  },
  "j105_downwind": {
   "name": "j105_downwind",
   "boat": "j105",
   "configuration": "downwind_a2",
   "tack": "starboard",
-  "heel_deg": -8.0,
+  "heel_deg": -7.9,
   "camera": {
    "position": [
-    -61.29,
-    -53.77,
+    -61.3,
+    -53.73,
     1.45
    ],
    "yaw_deg": 33.4,
    "pitch_deg": 3.3,
    "roll_deg": 0.1,
    "fov_x_deg": 22.94,
-   "distance_m": 86.9
+   "distance_m": 86.8
   },
   "checks": {},
   "vang_fit": null,
   "controls": {
    "main": {
-    "mast_bend": 0.353,
-    "boom_angle": 0.0,
-    "natural_boom_angle": 0.89,
+    "mast_bend": 0.033,
+    "boom_angle": -0.0,
+    "natural_boom_angle": 0.08,
     "sheet": [
      55.0,
      65.0
@@ -159,18 +159,18 @@
   "boat": "ilca7",
   "configuration": "upwind",
   "tack": "starboard",
-  "heel_deg": -4.8,
+  "heel_deg": -4.3,
   "camera": {
    "position": [
-    -2.81,
-    -27.1,
+    -2.9,
+    -27.35,
     1.2
    ],
-   "yaw_deg": 79.9,
-   "pitch_deg": 3.3,
-   "roll_deg": 0.2,
-   "fov_x_deg": 13.42,
-   "distance_m": 28.0
+   "yaw_deg": 79.8,
+   "pitch_deg": 3.2,
+   "roll_deg": 0.3,
+   "fov_x_deg": 13.29,
+   "distance_m": 28.3
   },
   "checks": {
    "boom_end": {
@@ -179,18 +179,18 @@
      1127
     ],
     "model_px": [
-     258.0,
-     1104.5
+     257.7,
+     1103.4
     ],
-    "miss_px": 25.1
+    "miss_px": 25.9
    }
   },
   "vang_fit": null,
   "controls": {
    "main": {
-    "mast_bend": 0.398,
+    "mast_bend": 0.41,
     "boom_angle": 0.0,
-    "natural_boom_angle": 4.27,
+    "natural_boom_angle": 4.42,
     "sheet": [
      9.0,
      19.0
@@ -202,16 +202,16 @@
   },
   "metres_per_px": 0.0057,
   "fit": {
-   "rms_px": 8.3,
-   "max_px": 14.2,
+   "rms_px": 8.4,
+   "max_px": 14.5,
    "errors": {
-    "masthead": 1.9,
-    "stem_head": 5.3,
-    "transom_top_stbd": 5.4,
-    "mast_deck": 9.1,
-    "main_tack": 14.2
+    "masthead": 2.0,
+    "stem_head": 5.2,
+    "transom_top_stbd": 5.8,
+    "mast_deck": 9.0,
+    "main_tack": 14.5
    },
-   "rms_pct_of_width": 0.72
+   "rms_pct_of_width": 0.73
   },
   "photo": {
    "file": "sources/ilca7/commons_Laser_sailboat_2495.jpg",
@@ -225,18 +225,18 @@
   "boat": "ilca7",
   "configuration": "upwind",
   "tack": "starboard",
-  "heel_deg": -3.4,
+  "heel_deg": -4.2,
   "camera": {
    "position": [
-    13.31,
-    16.54,
-    1.05
+    13.39,
+    16.34,
+    1.04
    ],
-   "yaw_deg": -124.4,
+   "yaw_deg": -124.9,
    "pitch_deg": 5.8,
    "roll_deg": 0.4,
-   "fov_x_deg": 13.35,
-   "distance_m": 20.6
+   "fov_x_deg": 13.36,
+   "distance_m": 20.4
   },
   "checks": {
    "boom_end": {
@@ -245,63 +245,63 @@
      1025
     ],
     "model_px": [
-     673.8,
-     1014.0
+     674.9,
+     1009.0
     ],
-    "miss_px": 36.0
+    "miss_px": 36.8
    }
   },
   "vang_fit": {
-   "vang_deg": -3.63,
-   "off_line_px": 7.9,
+   "vang_deg": -2.96,
+   "off_line_px": 13.0,
    "photo_px": [
     708,
     1025
    ],
    "model_px": [
-    673.8,
-    1014.0
+    674.9,
+    1009.0
    ],
-   "boom_length_photo_over_model": 1.085,
+   "boom_length_photo_over_model": 1.083,
    "controls": {
-    "mast_bend": 0.739,
-    "boom_angle": -3.63,
-    "natural_boom_angle": 4.27,
+    "mast_bend": 0.683,
+    "boom_angle": -2.96,
+    "natural_boom_angle": 4.42,
     "sheet": [
      9.0,
      19.0
     ],
-    "vang": -3.6275090308847826,
+    "vang": -2.957433603574781,
     "cunningham": 0.8,
     "outhaul": 0.6
    }
   },
   "controls": {
    "main": {
-    "mast_bend": 0.739,
-    "boom_angle": -3.63,
-    "natural_boom_angle": 4.27,
+    "mast_bend": 0.683,
+    "boom_angle": -2.96,
+    "natural_boom_angle": 4.42,
     "sheet": [
      9.0,
      19.0
     ],
-    "vang": -3.6275090308847826,
+    "vang": -2.957433603574781,
     "cunningham": 0.8,
     "outhaul": 0.6
    }
   },
   "metres_per_px": 0.006,
   "fit": {
-   "rms_px": 5.9,
-   "max_px": 10.0,
+   "rms_px": 6.2,
+   "max_px": 10.5,
    "errors": {
     "masthead": 1.5,
-    "stem_head": 7.4,
-    "transom_top_port": 1.7,
-    "mast_deck": 4.2,
-    "main_tack": 10.0
+    "stem_head": 7.5,
+    "transom_top_port": 2.5,
+    "mast_deck": 4.1,
+    "main_tack": 10.5
    },
-   "rms_pct_of_width": 0.74
+   "rms_pct_of_width": 0.77
   },
   "photo": {
    "file": "sources/ilca7/commons_Laser_Standard_160588_01.jpg",

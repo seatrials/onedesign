@@ -35,7 +35,7 @@ profile:
     leading_edge: [[63,213],[43,278]]
   mast:
     front: [[342,2],[344.5,50],[347,90],[349,120],[350,135]]
-    aft: [[333.5,2],[335,50],[335.5,100],[335.5,150]]
+    aft: [[333.5,2],[335.5,50],[339,100],[341,130]]      # the mast's aft face, not the near-vertical line aft of it that runs on below the deck
   boom: {gooseneck: [338,81], aft_end: [97,83]}
   bowsprit: {tip: [657,145], at_stem: [563,150]}
   coachroof:

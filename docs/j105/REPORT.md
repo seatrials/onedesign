@@ -38,7 +38,7 @@ Hydrostatics (upright, level):
 | `rig.J_drawing` | J measured on the profile drawing (the model places the mast by the published J) | 4.058 | 4.12 | m | check | jboats_specs | ✓ -1.5 % |
 | `rig.BAS_drawing` | boom above the sheer on the profile drawing | 1.614 | 1.553 | m | check | orc_od_2026 | ✓ +3.9 % |
 | `rig.sprit_drawing` | bowsprit end forward of the mast on the drawing (the model places it by TPS) | 5.926 | 5.901 | m | check | orc_od_2026 | ✓ +0.4 % |
-| `rig.fraction` | forestay height / masthead height above the sheer (a fractional rig) | 0.8623 | 0.8-0.92 |  | check | jboats_specs | ✓ |
+| `rig.fraction` | forestay height / masthead height above the sheer (a fractional rig) | 0.8632 | 0.8-0.92 |  | check | jboats_specs | ✓ |
 | `rig.sa100` | 100 % sail area, I J / 2 + P E / 2 | 53.63 | 53.6 | m2 | check | jboats_specs | ✓ +0.1 % |
 | `sails.main.area` | mainsail area (flat) (from the class maxima; ORC measured) | 34.57 | 34.05 | m2 | check | orc_od_2026 | ✓ +1.5 % |
 | `sails.main.leech` | mainsail leech, head point to clew point (ERS) (rule 6.4.2; 13.28 m along the roached leech) | 13.26 | at most 13.26 | m | check | class_rules_2026 | ✓ |
@@ -47,12 +47,12 @@ Hydrostatics (upright, level):
 | `sails.jib.hollow` | jib leech hollow at mid height (inside the straight leech) (rule 6.5.5) | 0.1045 | at least 0 | m | check | class_rules_2026 | ✓ |
 | `sails.spinnaker.class_area` | spinnaker area by the class formula (rule 6.6.2 (ORC rates 89.10)) | 89.1 | at most 89.1335 | m2 | check | class_rules_2026 | ✓ |
 | `sails.spinnaker.leech_3d` | spinnaker leech as built (3D) | 12.14 | 12.14 | m | construction | orc_od_2026 | ✓ -0.0 % |
-| `sails.spinnaker.half_width_3d` | spinnaker half width as built (across the cloth at mid height, as measured flat) (straight across in flight: 6.74 m) | 7.848 | 7.85 | m | fitted | orc_od_2026 | ✓ -0.0 % |
+| `sails.spinnaker.half_width_3d` | spinnaker half width as built (across the cloth at mid height, as measured flat) (straight across in flight: 6.63 m) | 7.848 | 7.85 | m | fitted | orc_od_2026 | ✓ -0.0 % |
 | `sails.spinnaker.foot_3d` | spinnaker foot as built (3D) | 7.85 | 7.85 | m | construction | orc_od_2026 | ✓ -0.0 % |
 | `sails.spinnaker.luff_3d` | spinnaker luff as built (3D) | 15.1 | 15.1 | m | construction | orc_od_2026 | ✓ -0.0 % |
 | `sails.spinnaker.surface` | spinnaker surface area as built (ORC's rated area taken as the cloth's) | 89.12 | 89.1 | m2 | fitted | orc_od_2026 | ✓ +0.0 % |
-| `sails.main.luff_3d` | main luff as built (3D) | 12.65 | 12.65 | m | construction | class_rules_2026 | ✓ +0.0 % |
-| `sails.jib.luff_3d` | jib luff as built (3D) | 12.15 | 12.15 | m | construction | class_rules_2026 | ✓ +0.0 % |
+| `sails.main.luff_3d` | main luff as built (3D) | 12.65 | 12.65 | m | construction | class_rules_2026 | ✓ -0.0 % |
+| `sails.jib.luff_3d` | jib luff as built (3D) | 12.15 | 12.15 | m | construction | class_rules_2026 | ✓ -0.0 % |
 
 Roles: *check*, independent; *fitted*, the model was tuned to it; *construction*, the model is built from it (proves the transcription); *info*, no reference.
 
@@ -70,6 +70,7 @@ Roles: *check*, independent; *fitted*, the model was tuned to it; *construction*
 | `hull.section_fullness` | [[0.0, 3.0], [0.25, 2.6], [0.5, 2.0], [0.8, 1.4], [1.0, 1.0]]  | Relative superellipse exponent of the hull sections against x / LOA (1 = a straight V, 2 = an ellipse, larger = fuller). Only its shape along the boat is an estimate: the whole curve is scaled so that the boat displaces hull.displacement_design at the DWL (the fit is reported). No hull offsets are public; ORC holds them (offset file j105.off). |
 | `keel.section_t_over_c` | 0.097  | The standard keel's offsets are not published. Its fin uses the class shoal keel's fin section (class_shoal_keel_offsets, sections 1-3: half width 64.0 mm on a 1320 mm chord), scaled to each chord. |
 | `keel.bulb_half_width` | 0.12 m | Greatest half width of the bulb. The profile gives its length and depth; its width is not drawn. The class shoal keel's bulb is 0.147 m at its axis. Checked against the lead volume. |
+| `sails.structure` | (see class.yaml)  | For renders only. Paths in (s, t): s foot to head, t luff to leech. The main has four battens whose pockets divide the leech evenly (class rule 6.4.3); their lengths, the cross seams and the draft stripes are judged by eye from a photograph of class sails (j105_photo_upwind_beam.jpg, not redistributed). The jib's seams and the spinnaker's tri-radial layout are typical ones, not a sailmaker's. |
 | `sails.cambers` | {"main": [0.11, 0.45], "jib": [0.1, 0.38], "spinnaker": [0.26, 0.45]}  | Camber / chord and its position from the luff, for every section of each sail. |
 
 Standing rigging (forestay with its furler, backstay, caps and diagonals over two swept spreaders), pulpit, pushpit, stanchions and lifelines are built as wires (`Boat.rigging`; `cfd/rigging.json` and `rigging.stl`, kept out of the solids); their sizes are estimates (rig.standing, deck.lifelines). Crew (five at the 500 kg limit, posed per configuration in class.yaml) are separate bodies (`Boat.crew`): each is watertight, weighs its mass at 1000 kg/m3 and is cut clear of the boat; exported as `cfd/crew/`, `crew.stl`, `crew.json` (masses and centres) and a separate print file, never merged into `boat.stl`. Their places and poses are estimates. Also not modelled: the keel's moulded stub (the fin starts at the canoe body), the cockpit well, toe rails, running rigging, the propeller and its shaft. The canoe body's aft sections are flat across the keel (no deadrise): a limit of the section family.
@@ -92,7 +93,7 @@ Standing rigging (forestay with its furler, backstay, caps and diagonals over tw
 
 - `cfd/`: closed STL solids in metres (each part; sails thickened to 10 mm), `boat.stl` (all of it), `boat_above_dwl.stl`, `hull_below_dwl.stl`
 - `sim/boat.glb`: named parts, sails as open surfaces
-- `print/`: one watertight STL in millimetres at the chosen scale, cut at the DWL to sit on a tunnel floor: upwind [210.1, 67.0, 305.3] mm, watertight True, downwind_a2 [251.1, 133.3, 305.3] mm, watertight True
+- `print/`: one watertight STL in millimetres at the chosen scale, cut at the DWL to sit on a tunnel floor: upwind [210.1, 67.0, 305.1] mm, watertight True, downwind_a2 [248.9, 133.2, 305.1] mm, watertight True
 - `physics_<configuration>.json`: hydrostatics, sail areas and centres of effort, reference points
 
 ## Against the earlier models
@@ -107,7 +108,7 @@ fleet-wind-shadow (`windshadow/classes.py`, `solvers/openfoam/details.py`) and s
 | underwater hull, keel, rudder | modelled: canoe body fitted to 3515 kg, keel from drawing, rudder from class offsets | not modelled (the CFD domain starts at the sea) | lumped coefficients |
 | sheer at the mast above the DWL | 0.92 m | 1.00 m (estimate) | 1.00 m |
 | boom (main tack) above the sheer | 1.553 m (ORC BAS; drawing 1.54) | 1.00 m (estimate) | 1.00 m |
-| masthead above the DWL | 15.27 m | 14.65 m | 14.65 m |
+| masthead above the DWL | 15.25 m | 14.65 m | 14.65 m |
 | mast section | 0.164 x 0.101 m, tapered (ORC) | round, radius 0.06 m | round, radius 0.06 m |
 | jib foot / area | 4.45 m / 24.9 m2 (class max; ORC 25.34) | 3.90 m / 22.84 m2 | 3.90 m / 22.84 m2 |
 | main area | 34.6 m2 (class max; ORC 34.05) | 32.65 m2 | 32.65 m2 |

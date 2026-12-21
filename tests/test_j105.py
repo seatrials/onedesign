@@ -53,3 +53,15 @@ def test_frames_round_trip():
     p = np.array([[1.0, 0.5, 2.0], [9.0, -1.0, -1.5]])
     assert np.allclose(frames.from_fleet_wind_shadow(frames.to_fleet_wind_shadow(p, 10.51, 0.02), 10.51, 0.02), p)
     assert np.allclose(frames.from_sailrl(frames.to_sailrl(p, 4.9), 4.9), p)
+
+
+def test_mast_parallel_to_drawing(boats):
+    """The mast's faces lean as drawn: both keep the same distance from the traced ones, within the pixel (17 mm)."""
+    b = boats[0]
+    for face, side in (("front", 1), ("aft", 0)):
+        d = []
+        for x, z in b.lines.mast[face]:
+            v = b.solids["mast"].section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1]).vertices[:, 0]
+            d.append((v.max() if side else v.min()) - x)
+        assert np.ptp(d) < 0.035, (face, d)
+        assert abs(np.mean(d)) < 0.08

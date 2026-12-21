@@ -146,6 +146,9 @@ MATERIALS = {
     "wire": dict(type="roughconductor", material="Cr", alpha=0.25),
     "line": dict(type="diffuse", diffuse=[0.55, 0.55, 0.5]),
     "fitting": dict(type="roughconductor", material="Al", alpha=0.2),
+    "seam": dict(type="diffuse", diffuse=[0.42, 0.44, 0.47], twosided=True),
+    "batten": dict(type="diffuse", diffuse=[0.22, 0.24, 0.28], twosided=True),
+    "stripe": dict(type="diffuse", diffuse=[0.05, 0.08, 0.20], twosided=True),
     "crew": dict(type="roughplastic", diffuse=[0.05, 0.06, 0.09], alpha=0.3),          # dark sailing kit
     "crew_light": dict(type="roughplastic", diffuse=[0.55, 0.57, 0.6], alpha=0.3),
 }
@@ -227,8 +230,9 @@ def render(meshes: dict, cam: Camera, materials: dict, sun=(40.0, 135.0), spp=64
     return (img * 255).astype(np.uint8)
 
 
-def boat_meshes(boat, kinds: dict | None = None, split_deck: bool = False):
-    """name -> (mesh, material) for a built boat; kinds overrides the material per part."""
+def boat_meshes(boat, kinds: dict | None = None, split_deck: bool = False, structure: bool = True):
+    """name -> (mesh, material) for a built boat; kinds overrides the material per part. structure: draw the sails' seams,
+    battens and stripes, and the wing's joints (sailstructure)."""
     kinds = kinds or {}
     out = {}
     for n, m in boat.solids.items():
@@ -242,6 +246,9 @@ def boat_meshes(boat, kinds: dict | None = None, split_deck: bool = False):
             out[n] = (m, k)
     for n in boat.sails:
         out[f"sail_{n}"] = (boat.sail_mesh(n), kinds.get(n, "kite" if n == "spinnaker" else "sail"))
+    if structure:
+        from . import sailstructure
+        out.update(sailstructure.meshes(boat))
     rig = getattr(boat, "rigging", {}) or {}
     for n, m in boat.rigging_meshes().items() if rig else []:
         out[f"rig_{n}"] = (m, kinds.get(n, rig[n].get("material", "wire")))

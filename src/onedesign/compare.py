@@ -1,7 +1,7 @@
 """Data for the side-by-side comparison page (docs/comparison/): outlines in metres and the key figures, each with
 its kind and source. Run: python -m onedesign.compare  (writes docs/comparison/data.json)
 
-The J/105 is drawn from the built model; the ILCA 7 and F50 (no builders yet) from their traced drawings and class
+The J/105 is drawn from the built model; the ILCA 7 and F50 from their traced drawings and class
 quantities, converted to the class frame (x forward of the transom, z up from the waterline)."""
 
 from __future__ import annotations
@@ -118,13 +118,12 @@ def ilca7():
     ang = np.arccos((a * a + d * d - b * b) / (2 * a * d))
     rot = lambda v, t: np.array([v[0] * np.cos(t) - v[1] * np.sin(t), v[0] * np.sin(t) + v[1] * np.cos(t)])
     clew = tack + rot(up_, ang) * a
-    # leech roach: quadratic through the class's half width (mid luff to mid leech)
+    # the leech's small round, a quadratic through its middle (class diagram); the rest of the class widths is luff round
     mid_l = (tack + head) / 2
     chord = head - clew
     nrm = np.array([chord[1], -chord[0]]) / np.linalg.norm(chord)
     nrm *= np.sign(np.dot(nrm, (clew + head) / 2 - mid_l))
-    straight = np.linalg.norm((clew + head) / 2 - mid_l)
-    roach = max(sail["half_width"] - straight, 0)
+    roach = s.q("sails.main_shape")["leech_round"][1]
     t = np.linspace(0, 1, 30)[:, None]
     ctrl = (clew + head) / 2 + nrm * 2 * roach
     leech = (1 - t) ** 2 * clew + 2 * (1 - t) * t * ctrl + t ** 2 * head
@@ -153,7 +152,7 @@ def ilca7():
     ]
     return dict(id="ilca7", name="ILCA 7", s=s, profile=prof, plan=plan, figures=figs, waterline=0.0, built=False,
                 note="Drawn from the traced Wikimedia side view (hull, foils) and the class rules (spars, MKII sail); "
-                     "plan from the class deck diagram. No builder yet.")
+                     "plan from the class deck diagram. Not drawn from the built model.")
 
 
 def f50():
@@ -170,11 +169,11 @@ def f50():
 
     hull = np.r_[m(P["keel_line"]), m(P["sheer"])[::-1]]
     prof = [_item("drawing", hull, "hull", part="hull")]
-    # appendages, published depths below the hull bottom
+    # appendages, published depths below the hull bottom; board.x and rudder.x are mid-chords
     bx, bc, bd = s.q("board.x"), s.q("board.chord"), s.q("board.depth_below_hull")
-    prof.append(_item("published", [[bx, ride], [bx + bc, ride], [bx + bc, ride - bd], [bx, ride - bd]], "board", part="hull"))
+    prof.append(_item("published", [[bx - bc / 2, ride], [bx + bc / 2, ride], [bx + bc / 2, ride - bd], [bx - bc / 2, ride - bd]], "board", part="hull"))
     rx, rc, rd = s.q("rudder.x"), s.q("rudder.chord"), s.q("rudder.depth_below_hull")
-    prof.append(_item("published", [[rx, ride], [rx + rc, ride], [rx + rc, ride - rd], [rx, ride - rd]], "rudder", part="hull"))
+    prof.append(_item("published", [[rx - rc / 2, ride], [rx + rc / 2, ride], [rx + rc / 2, ride - rd], [rx - rc / 2, ride - rd]], "rudder", part="hull"))
     # wing: traced planform, placed by the (estimated) step position and foot height
     rc_ = R["calibration"]
     kz = s.q("wing.heights")["w24"] / (rc_["wing_foot_px"] - rc_["wing_tip_px"])
@@ -221,9 +220,9 @@ def f50():
              note="foiling: board 1.90 m below a hull riding 1.1-1.24 m up; hull-borne 2.4 m (AC50)"),
         _q(s, "hull.weight_sailing", label="weight sailing (boat, no crew)"),
         _q(s, "crew.max_weight", label="crew (maximum)", note="5-6 sailors"),
-        dict(label="upwind sail area", value=round(106.5 + 29.2, 1), unit="m2", kind="estimate", source=None,
-             note="24 m wing 106.5 (the AC50's, Seahorse) + jib 29.2 (traced)"),
-        dict(label="downwind sail area", value=round(106.5 + 29.2, 1), unit="m2", kind="estimate", source=None, note="the same; no spinnaker"),
+        dict(label="upwind sail area", value=round(106.5 + s.q("jib.area_24"), 1), unit="m2", kind="estimate", source=None,
+             note=f"24 m wing 106.5 (the AC50's, Seahorse) + jib {s.q('jib.area_24')} (measured on a photograph)"),
+        dict(label="downwind sail area", value=round(106.5 + s.q("jib.area_24"), 1), unit="m2", kind="estimate", source=None, note="the same; no spinnaker"),
         dict(label="rig top above the water", value=round(foot_z + 24, 2), unit="m", kind="estimate", source="sailgp_f50_page",
              note="24 m wing on a foot placed by estimate, foiling at 1.17 m"),
         dict(label="ballast", value=0, unit="kg", kind="published", source="wikipedia_f50", note="none"),
@@ -231,7 +230,7 @@ def f50():
     ]
     return dict(id="f50", name="SailGP F50", s=s, profile=prof, plan=plan, figures=figs, waterline=0.0, built=False,
                 note=f"Foiling at {ride:.2f} m. Hull and wing traced from an unofficial Wikimedia sketch (hull and rig "
-                     "calibrated separately); board and rudder depths published; plan shape estimated. No builder yet.")
+                     "calibrated separately); board and rudder depths published; plan shape estimated. Not drawn from the built model.")
 
 
 def fws():

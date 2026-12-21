@@ -74,6 +74,7 @@ def _estimates(spec):
     for q in spec.quantities.values():
         if q.kind == "estimate":
             v = q.value if not isinstance(q.value, (list, dict)) else json.dumps(q.value)
+            v = v if len(str(v)) <= 300 else "(see class.yaml)"
             rows.append(f"| `{q.name}` | {v} {q.unit} | {' '.join(q.note.split())} |")
     return "\n".join(rows)
 

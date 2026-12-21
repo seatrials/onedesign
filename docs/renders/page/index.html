@@ -80,6 +80,10 @@ table{border-collapse:collapse;font-size:14px;margin:8px 0 12px}th,td{text-align
 <tr><td>F50</td><td>Jib head 2.4 m too high</td><td>Jib traced on a sketch at the wrong scale (29 m²)</td><td>Jib measured on the San Francisco photo: luff 9.2, foot 4.6, leech 8.5 m, about 19.5 m². Independent check on the Halifax photo: head within 11 px (about 0.4 m)</td></tr>
 <tr><td>All</td><td>Empty decks beside crewed boats</td><td>No crew modelled</td><td>Crew added as separate objects (<code>Boat.crew</code>): posed bodies weighing the class crew mass, cut clear of the hull, exported on their own and as a second print file</td></tr>
 <tr><td>All</td><td>Bare masts beside rigged boats</td><td>No rigging modelled</td><td>Rigging built as wires (<code>Boat.rigging</code>), exported separately (<code>cfd/rigging.json</code>, <code>rigging.stl</code>) so they stay out of print and CFD solids</td></tr>
+<tr><td>ILCA 7</td><td>Leech bulged outside the real sail</td><td>The class's maximum widths all put into the leech</td><td>Most of the curve moved to the luff, as the class diagram draws it; the luff curve the widths then need is within 4 cm of the diagram's</td></tr>
+<tr><td>F50</td><td>Boards and rudders too far forward</td><td>Mid-chord positions read as trailing edges; rudder position on one photo only</td><td>Foils placed by mid-chord; two photos put the rudders 0.60 to 0.65 m forward of the transom, and the model uses 0.62</td></tr>
+<tr><td>J/105</td><td>None: found on the drawing</td><td>The wrong line taken for the mast's aft face, so the rake was 2.0°</td><td>Rake 3.4°, both faces parallel to the drawn ones</td></tr>
+<tr><td>All</td><td>Blank sails beside panelled ones</td><td>No sail structure drawn</td><td>Seams, battens and draft stripes drawn in the renders only</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -88,9 +92,9 @@ table{border-collapse:collapse;font-size:14px;margin:8px 0 12px}th,td{text-align
 <div class="scroll"><table>
 <thead><tr><th>Photo</th><th>Sheet, foot→head</th><th>Vang</th><th>Mast bend at the top</th><th>Cunningham</th><th>Outhaul</th></tr></thead>
 <tbody>
-<tr><td>J/105 reaching</td><td>main 12°→22°; A2 22°→42°, clew 20° up</td><td>fitted with the camera</td><td>0.45 m (the limit set)</td><td>off</td><td>0.3</td></tr>
-<tr><td>ILCA 7 close-hauled</td><td>9°→19°</td><td>fitted with the camera: boom droops 3.6°</td><td>0.74 m</td><td>0.8</td><td>0.6</td></tr>
-<tr><td>Laser beam-on (non-class sail)</td><td>9°→19°</td><td>boom held level, as in the photo</td><td>0.40 m</td><td>0.5</td><td>0.5</td></tr>
+<tr><td>J/105 reaching</td><td>main 12°→22°; A2 22°→42°, clew 20° up</td><td>fitted with the camera</td><td>0.00 m</td><td>off</td><td>0.3</td></tr>
+<tr><td>ILCA 7 close-hauled</td><td>9°→19°</td><td>fitted with the camera: boom droops 3.0°</td><td>0.68 m</td><td>0.8</td><td>0.6</td></tr>
+<tr><td>Laser beam-on (non-class sail)</td><td>9°→19°</td><td>boom held level, as in the photo</td><td>0.41 m</td><td>0.5</td><td>0.5</td></tr>
 <tr><td>F50 (both)</td><td>jib 10°→15°</td><td>none: a wing has no vang, its twist is the wing trim</td><td>n/a</td><td>jib halyard 0.8</td><td>n/a</td></tr>
 </tbody></table></div>
 <p class="meta">Cunningham and outhaul run from 0 (off) to 1 (hard on). Their effect on sail shape uses rule-of-thumb estimates (draft moved forward, camber reduced, head twisted off) until there is sail-scan data to replace them; see <code>geometry/sails.py</code>.</p>
@@ -99,20 +103,20 @@ table{border-collapse:collapse;font-size:14px;margin:8px 0 12px}th,td{text-align
 <section class="band" id="j105"><div class="in">
 <h2>J/105, reaching under the A2</h2>
 <figure><img src="j105_spin.jpg" alt="J/105 photo, model render from the same camera, and the model outline over the photo" loading="lazy"></figure>
-<p class="meta">Camera fit: 6.8 px rms (1.2 % of the width), 33 m away; heel solved 5°. Photo: Jeff Johnstone (J/Boats), 1995, <a href="https://commons.wikimedia.org/wiki/File:J105spin.jpg">Wikimedia Commons</a>, copyrighted free use.</p>
+<p class="meta">Camera fit: 6.7 px rms (1.2 % of the width), 32 m away; heel solved 4.5°. Photo: Jeff Johnstone (J/Boats), 1995, <a href="https://commons.wikimedia.org/wiki/File:J105spin.jpg">Wikimedia Commons</a>, copyrighted free use.</p>
 <div class="find"><b>Hull, rig and bowsprit fit.</b> With the sheer at ORC's freeboards, the hull's outline follows the photo's topsides. The stem, bowsprit tip and gooseneck land within 2–12 px. Lifelines, stanchions, pulpit and shrouds now show as in the photo.</div>
-<div class="find"><b>Spinnaker clew within 23 px</b> (about 0.5 m) once its height is trimmed. Clew height is trim, not geometry: the sail itself has exactly ORC's measured edges and area.</div>
-<div class="find"><b>Boom still about 17% longer in the photo.</b> J/Boats' own profile drawing puts the model's boom (E 4.45 m) right, ending about 1.5 m forward of the transom. In this 1995 photo, taken in the boat's first year, it nearly reaches the transom. I kept the class rule's E.</div>
+<div class="find"><b>Spinnaker clew within 22 px</b> (about 0.5 m) once its height is trimmed. Clew height is trim, not geometry: the sail itself has exactly ORC's measured edges and area.</div>
+<div class="find"><b>Boom still about 16% longer in the photo.</b> J/Boats' own profile drawing puts the model's boom (E 4.45 m) right, ending about 1.5 m forward of the transom. In this 1995 photo, taken in the boat's first year, it nearly reaches the transom. I kept the class rule's E.</div>
 </div></section>
 
 <section class="band" id="ilca"><div class="in">
 <h2>ILCA 7, close-hauled (standard rig)</h2>
 <figure><img src="ilca7_upwind.jpg" alt="ILCA 7 photo, model render and outline overlay" loading="lazy"></figure>
-<p class="meta">Camera fit: 5.9 px rms (0.7 %). Starboard tack, seen from leeward: the sail is between the camera and the sailor, who sits on the far side deck (seen through the window). Photo: User:Etnoy, <a href="https://commons.wikimedia.org/wiki/File:Laser_Standard_160588_01.jpg">Wikimedia Commons</a>, CC BY-SA 3.0.</p>
+<p class="meta">Camera fit: 6.2 px rms (0.8 %). Starboard tack, seen from leeward: the sail is between the camera and the sailor, who sits on the far side deck (seen through the window). Photo: User:Etnoy, <a href="https://commons.wikimedia.org/wiki/File:Laser_Standard_160588_01.jpg">Wikimedia Commons</a>, CC BY-SA 3.0.</p>
 <figure><img src="ilca7_beam.jpg" alt="Laser beam-on photo, model render and outline overlay" loading="lazy"></figure>
-<p class="meta">Camera fit: 8.3 px rms (0.7 %). This boat flies a coloured, non-class sail. Photo: Ahunt, 2020, <a href="https://commons.wikimedia.org/wiki/File:Laser_sailboat_2495.jpg">Wikimedia Commons</a>, CC0.</p>
-<div class="find"><b>Sail, boom and bent topmast match upwind.</b> With the vang fitted (the boom drooping 3.6°, the mast bent 0.74 m at the top), the cunningham and outhaul on, the model's luff, leech and boom follow the photo's sail. Beam-on, with the boom held level, the model's sail and boom lie almost on the photo's; the vang and mainsheet sit about where the photo's do.</div>
-<div class="find"><b>Sail area: 7.06 m² is nominal.</b> The rule's maximum widths give a flat sail of about 8.7 m². The published 7.06 m² matches the luff-leech-foot triangle (7.00 m²), so it reads as a nominal area, not the cloth's. Recorded in the data.</div>
+<p class="meta">Camera fit: 8.4 px rms (0.7 %). This boat flies a coloured, non-class sail. Photo: Ahunt, 2020, <a href="https://commons.wikimedia.org/wiki/File:Laser_sailboat_2495.jpg">Wikimedia Commons</a>, CC0.</p>
+<div class="find"><b>The leech was too full, and is fixed.</b> The model had put all of the class's maximum width into the leech, so it bulged up to 34 px (0.2 m) outside the real sail from leeward, and up to 69 px (0.4 m) beam-on. The class sail diagram puts most of that curve in the luff. With it there, the leech lies within 11 px (7 cm) of the photo's from leeward, and 19 to 31 px (0.11 to 0.18 m) outside it beam-on, where the boat flies a non-class sail.</div>
+<div class="find"><b>Sail area: 7.06 m² is nominal.</b> With the luff and leech curves the cloth comes to about 8.2 m². The published 7.06 m² matches the luff-leech-foot triangle (7.00 m²), so it reads as a nominal area, not the cloth's. Recorded in the data.</div>
 </div></section>
 
 <section class="band" id="f50"><div class="in">
@@ -129,7 +133,7 @@ table{border-collapse:collapse;font-size:14px;margin:8px 0 12px}th,td{text-align
 <ul>
 <li><b>J/105 immersion</b> is 5.5% below ORC's (16.1 against 17.0 kg/mm): the waterplane's ends are too fine for this section family. ORC's hull offsets (<code>j105.off</code>) or a scan would settle it.</li>
 <li><b>Rig details are estimates.</b> This covers J/105 spreader heights, lengths and sweep, wire sizes, ILCA fitting positions, F50 shroud positions and sizes, and the sail-control shape rules. Each is marked as an estimate in the data, with what would replace it.</li>
-<li><b>Mast bend is large.</b> It is 0.74 m for the ILCA and 0.45 m (the limit set) for the J/105. Each bend shape is a simple height-squared curve, and no bend has been measured.</li>
+<li><b>The ILCA's mast bend is large.</b> It is 0.68 m for the close-hauled ILCA. The J/105 photo needs none, now that the mast's rake is corrected; before, its fit ran to the 0.45 m limit. Each bend shape is a simple height-squared curve, and no bend has been measured.</li>
 <li><b>Crew are simple bodies</b>, with no lifejackets, helmets or clothing bulk; their places and poses are estimates. There is no livery; the sea is a texture, not simulated waves.</li>
 <li>A sixth match against a J/105 stern-quarter photo of unknown licence was run locally (<code>docs/renders/j105_downwind.jpg</code>) and is not shown here.</li>
 </ul>

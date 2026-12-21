@@ -46,12 +46,30 @@ class Planform:
     leech_length: float = 0.0
     area: float = 0.0
     outline: np.ndarray = field(default=None, repr=False)  # flat outline (u along the luff, v aft), for figures
+    leech: callable = None       # leech point (u, v) at s, from the straight luff chord
+    foot_round: float = 0.0      # how far the flat foot hangs below the straight tack to clew line, m
+    luff_round: callable = None  # how far the flat luff lies forward of its chord at s, m (None: the luff is cut straight)
+
+    def on_mast(self, along, sag, camber):
+        """This sail set on a mast whose groove, at each s = 0..1 evenly spaced, is `along` m up the tack-head chord
+        and `sag` m forward of it. The leech stays where it is from the chord; the sections reach forward to the
+        mast. The cloth the luff round holds beyond the mast's own curve goes into the camber: a section's arc is
+        what its chord and camber(s) need, or the cloth's flat width where that is less."""
+        ss = np.linspace(0, 1, len(along))
+        lu, lv = self.leech(ss)
+        chord, beta = np.hypot(lu - along, lv + sag), np.arctan2(lv + sag, lu - along)
+        # (the foot's round is spare cloth too, for the lowest sections: a tenth of the luff, an estimate)
+        cloth = np.hypot(lu - ss * self.luff, lv + self.luff_round(ss)) + self.foot_round * np.clip(1 - ss / 0.1, 0, 1)
+        arc = np.minimum([c * arc_factor(camber(s)) for c, s in zip(chord, ss)], cloth)
+        return Planform(self.luff, lambda s: np.interp(s, ss, arc), lambda s: np.interp(s, ss, beta),
+                        self.leech_length, self.area, self.outline, self.leech, self.foot_round, self.luff_round)
 
 
-def planform_from_leech(luff, clew_uv, leech_uv):
+def planform_from_leech(luff, clew_uv, leech_uv, luff_round=None):
     """A flat sail from its luff length and its leech: a curve from the clew to the aft head point, given as
     points (u, v) in the sail's plane (u along the luff from the tack, v aft of it). Section s joins the luff
-    point at s * luff to the leech point a fraction s of the leech's length up from the clew."""
+    point at s * luff to the leech point a fraction s of the leech's length up from the clew. luff_round(s): the
+    flat luff's curve forward of its chord; widths are then from the chord, the area and outline from the curve."""
     pts = np.vstack([clew_uv, leech_uv])
     seg = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]
     # a smooth leech through the given points, parametrised by length
@@ -68,10 +86,37 @@ def planform_from_leech(luff, clew_uv, leech_uv):
     def beta(s):
         return np.arctan2(lv(s), lu(s) - np.asarray(s) * luff)
 
-    outline = np.vstack([[0, 0], dense, [luff, 0], [0, 0]])
+    front = np.zeros((0, 2))
+    if luff_round is not None:
+        sf = np.linspace(1, 0, 60)[1:-1]
+        front = np.column_stack([sf * luff, -luff_round(sf)])
+    outline = np.vstack([[0, 0], dense, [luff, 0], front, [0, 0]])
     x, y = outline[:, 0], outline[:, 1]
     area = 0.5 * abs(np.dot(x[:-1], y[1:]) - np.dot(x[1:], y[:-1]))
-    return Planform(luff, width, beta, length, area, outline)
+    return Planform(luff, width, beta, length, area, outline, lambda s: (lu(s), lv(s)), 0.0, luff_round)
+
+
+def _to_curve(p, curve):
+    """Shortest distance from a point to a polyline."""
+    a, b = curve[:-1], curve[1:]
+    d = b - a
+    t = np.clip(((p - a) * d).sum(axis=1) / (d * d).sum(axis=1), 0, 1)
+    return float(np.linalg.norm(p - (a + t[:, None] * d), axis=1).min())
+
+
+def luff_round_for(luff, leech_uv, widths, at=(0.25, 0.5, 0.75)):
+    """The luff curve a sail must have for each leech point to lie its measured width from the nearest point of the
+    luff: a function of s, zero at the tack and the head."""
+    from scipy.optimize import fsolve
+    ss = np.linspace(0, 1, 401)
+
+    def curve(r):
+        return PchipInterpolator(np.r_[0, at, 1], np.r_[0, r, 0])
+
+    def miss(r):
+        c = np.column_stack([ss * luff, -curve(r)(ss)])
+        return [_to_curve(np.asarray(p, float), c) - w for p, w in zip(leech_uv, widths)]
+    return curve(fsolve(miss, np.full(len(at), 0.1)))
 
 
 def leech_point(clew, aft_head, width_to_luff, between=None):
@@ -194,6 +239,11 @@ def flown(mast_point, tack_arc, luff, plan, camber, camber_pos, controls: Contro
             out = k0 * (1 - 0.10 * c.cunningham) * (1 - 0.35 * c.outhaul * max(0.0, 1 - s / 0.5))
             return max(out - 0.5 * flat(s, ss, dev) / flat(s, ss, widths), 0.02)
         pos = lambda s: max(p0 - 0.06 * c.cunningham, 0.25)
+        if plan.luff_round is not None:
+            ch = (L[-1] - L[0]) / np.linalg.norm(L[-1] - L[0])
+            fwd = np.array([1.0, 0, 0]) - ch[0] * ch
+            fwd /= np.linalg.norm(fwd)
+            return surface(L, plan.on_mast((L - L[0]) @ ch, (L - L[0]) @ fwd, cam), cam, pos, trim, nchord=nchord, reference="chord")
         return surface(L, plan, cam, pos, trim, nchord=nchord, reference="chord")
 
     def boom_angle(pts):

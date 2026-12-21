@@ -15,7 +15,7 @@ Every number has a unit, a kind and a source. The kinds are published, class rul
 | 10.5 m keelboat, five crew | 4.2 m singlehander | 15 m foiling catamaran, six crew |
 | [rotate the boat in 3D](docs/models/j105_boat.stl) · [its crew](docs/models/j105_crew.stl) | [rotate the boat in 3D](docs/models/ilca7_boat.stl) · [its sailor](docs/models/ilca7_crew.stl) | [rotate the boat in 3D](docs/models/f50_boat.stl) · [its crew](docs/models/f50_crew.stl) |
 
-All images are physically based renders (Mitsuba 3) of the exported geometry, not illustrations. The 3D links open GitHub's model viewer: drag to rotate, scroll to zoom. The boat and its crew are separate files, as they are in every export.
+All images are physically based renders (Mitsuba 3) of the exported geometry, not illustrations. The panel seams, battens and draft stripes are drawn on the sails for the renders only: the ILCA's layout is traced from the class diagram, the J/105's judged from a photo, the F50's partly estimated. They are not in the STLs. The 3D links open GitHub's model viewer: drag to rotate, scroll to zoom. The boat and its crew are separate files, as they are in every export.
 
 <details><summary>Still renders</summary>
 
@@ -31,9 +31,9 @@ For each photo, the camera is solved from landmarks picked in it: masthead, stem
 
 | | photo · model · overlay | camera fit |
 |---|---|---|
-| **J/105** reaching under the A2 | ![](docs/renders/j105_spin.jpg) | 6.8 px (1.2 % of width) |
-| **ILCA 7** close-hauled, beam on | ![](docs/renders/ilca7_beam.jpg) | 8.3 px (0.7 %) |
-| **ILCA 7** close-hauled, from leeward | ![](docs/renders/ilca7_upwind.jpg) | 5.9 px (0.7 %) |
+| **J/105** reaching under the A2 | ![](docs/renders/j105_spin.jpg) | 6.7 px (1.2 % of width) |
+| **ILCA 7** close-hauled, beam on | ![](docs/renders/ilca7_beam.jpg) | 8.4 px (0.7 %) |
+| **ILCA 7** close-hauled, from leeward | ![](docs/renders/ilca7_upwind.jpg) | 6.2 px (0.8 %) |
 | **F50** GBR, San Francisco 2023 | ![](docs/renders/f50_sf2023.jpg) | 13.0 px (0.5 %) |
 | **F50** CAN, Halifax 2024 | ![](docs/renders/f50_halifax.jpg) | 6.1 px (0.4 %) |
 
@@ -50,6 +50,15 @@ The sails are trimmed as in each photo, with sheet, vang, cunningham and outhaul
 - **Vang:** it bends the mast and twists the head.
 - **Cunningham:** it pulls the draft forward and flattens the sail.
 - **Vang setting:** it is fitted so that the model's boom lies along the photo's.
+
+## Checked against drawings
+
+Each model over the drawings of its class. Where a drawing may not be redistributed, the lines traced from it stand in for it. `python -m onedesign.drawings` rebuilds these, and a local page with part-by-part offsets.
+
+| J/105 | ILCA 7 | F50 |
+|:---:|:---:|:---:|
+| ![J/105 profile over the traced J/Boats drawing](docs/drawings/j105_1.png) | ![ILCA 7 profile over the Commons drawing](docs/drawings/ilca7_1.png) | ![F50 side view over the Commons drawing](docs/drawings/f50_1.png) |
+| ![J/105 plan](docs/drawings/j105_2.png) | ![ILCA 7 plan](docs/drawings/ilca7_2.png) | ![F50 wing at the rig's scale](docs/drawings/f50_2.png) |
 
 ## Crew are separate objects
 
@@ -88,7 +97,7 @@ How far across the boat each sailor sits, and their poses, are estimates. Each p
 | hull | J/Boats drawings, sheer set to ORC's measured freeboards; displacement and GM fitted to the ORC certificate | class diagrams and a Wikimedia side view; volume from two published hull studies | photos and published dimensions (no drawings are public) |
 | rig and sails | ORC certificate (I, J, P, E, sail areas and girths) | class rules (luff, leech, foot, widths) | published wing sizes (18, 24, 27.5 m); jib measured on photos |
 | rigging | estimates (spreaders, wire sizes) | estimates (vang, sheet, traveller) | estimates (forestay to the hounds seen in photos) |
-| known gap | waterplane 5.5 % smaller than ORC's: ORC's offsets would settle it | rule maximum widths give 8.7 m² of sail against the 7.06 m² quoted | most of the boat is estimated |
+| known gap | waterplane 5.5 % smaller than ORC's: ORC's offsets would settle it | the class sail diagram is not to scale, so how the sail's curve splits between luff and leech is good to a few cm; the cloth comes to 8.2 m² against the 7.06 m² quoted | most of the boat is estimated |
 
 The per-class report checks the J/105 on 17 independent checks. It passes 16; the only miss is the waterplane: [docs/j105/REPORT.md](docs/j105/REPORT.md).
 

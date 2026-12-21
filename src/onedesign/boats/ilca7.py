@@ -70,34 +70,45 @@ class Lines:
                              curve(spec.q("hull.section_fullness")), deck_camber=spec.q("hull.deck_camber"))
 
 
-def _daggerboard(spec):
-    c, t = spec.q("daggerboard.chord"), spec.q("daggerboard.max_thickness")
-    span = spec.q("daggerboard.span_below_keel_line")
-    sw = math.radians(spec.q("daggerboard.sweep"))
-    x0 = spec.q("daggerboard.x_leading_edge_at_hull")
-    depth = span * math.cos(sw)
+def _blade(x_le, z_tip, z_top, chord, thickness, sweep, radius):
+    """A class foil blade, from horizontal sections: parallel edges, a flat bottom with a sharp trailing corner and the
+    lower leading corner rounded (rules p. 34). x_le(z) is the leading edge; chord is square to the edges, as the
+    rules measure it, so a horizontal section is chord / cos(sweep) long."""
+    c = chord / math.cos(sweep)
+    zs = np.r_[z_tip + radius * (1 - np.cos(np.linspace(0, math.pi / 2, 7))), np.linspace(z_tip + radius, z_top, 9)[1:]]
     secs = []
-    for f in np.r_[np.linspace(1.0, 0.86, 4), np.linspace(0.8, -0.25, 6)]:
-        z = -0.10 - depth * f
-        cc = c * (np.sqrt(max(1 - ((f - 0.86) / 0.14) ** 2, 0.08)) if f > 0.86 else 1.0)
-        x_le = x0 - math.tan(sw) * (depth * f) - (c - cc) * 0.5
-        secs.append((x_le, z, cc, naca_half_widths(t / c, cc)))
+    for z in zs:
+        h = min((z - z_tip) / radius, 1.0)
+        cut = radius * (1 - math.sqrt(max(1 - (1 - h) ** 2, 0.0)))       # how far the rounding sets the edge back
+        cc = c - cut
+        secs.append((float(x_le(z)) - cut, z, cc, naca_half_widths(thickness / c, cc)))
     return fin(secs)
+
+
+def _daggerboard(spec):
+    sw = math.radians(spec.q("daggerboard.sweep"))
+    x0, keel = spec.q("daggerboard.x_leading_edge_at_hull"), -spec.q("hull.draft_canoe")
+    depth = spec.q("daggerboard.span_below_keel_line") * math.cos(sw)
+    return _blade(lambda z: x0 - math.tan(sw) * (keel - z), keel - depth, keel + 0.20, spec.q("daggerboard.chord"),
+                  spec.q("daggerboard.max_thickness"), sw, spec.q("daggerboard.tip_radius"))
+
+
+def rudder_leading_edge(L: Lines):
+    """The traced leading edge (x, z), from where the tip's rounding ends up to the head: the last ten points of
+    lines.yaml profile.rudder (its order: head, trailing edge down, tip, leading edge up)."""
+    return L.m(L.P["rudder"][-10:])
 
 
 def _rudder(spec, L: Lines):
-    c, t = spec.q("rudder.chord"), spec.q("rudder.max_thickness")
-    tip = -spec.q("rudder.tip_depth")
-    pts = L.m(L.P["rudder"])
-    le = pts[-8:]                                   # the leading edge, tip up to the head (drawing)
-    le = le[np.argsort(le[:, 1])]
-    secs = []
-    for z in np.linspace(tip + 0.03, 0.12, 8):
-        x_le = float(np.interp(z, le[:, 1], le[:, 0]))
-        cc = c if z > tip + 0.06 else c * 0.75
-        # the blade's chord runs aft (towards -x) of its leading edge
-        secs.append((x_le, z, cc, naca_half_widths(t / c, cc)))
-    return fin(secs)
+    le = rudder_leading_edge(L)
+    sweep = math.atan2(le[2, 0] - le[0, 0], le[2, 1] - le[0, 1])          # of the blade below the head
+
+    def x_le(z):
+        if z < le[0, 1]:                                                  # straight on to the (rounded) tip
+            return le[0, 0] - math.tan(sweep) * (le[0, 1] - z)
+        return np.interp(z, le[:, 1], le[:, 0])
+    return _blade(x_le, -spec.q("rudder.tip_depth"), 0.12, spec.q("rudder.chord"), spec.q("rudder.max_thickness"),
+                  sweep, spec.q("rudder.tip_radius"))
 
 
 def _fit(spec, lines, extra):
@@ -136,22 +147,31 @@ def build(configuration: str = "upwind", trim: dict | None = None, crew: bool | 
     def mast_at(arc, bend):
         """Point on the mast's centreline `arc` m up from the heel; the top section bends aft (the vang bends an
         ILCA's unstayed mast, the top most), as height squared above the deck."""
-        u = max(arc - spec.q("rig.mast_step_depth"), 0.0) / (length - spec.q("rig.mast_step_depth"))
-        return base + arc * up + bend * u**2 * aft
+        Lm = length - spec.q("rig.mast_step_depth")
+        u = max(arc - spec.q("rig.mast_step_depth"), 0.0) / Lm
+        # the bend does not stretch the mast: the height along it drops by the arc the sideways offset takes up
+        # (integral of (d offset / ds)^2 / 2 for offset = bend u^2)
+        return base + (arc - 2.0 / 3.0 * bend**2 * u**3 / Lm) * up + bend * u**2 * aft
 
     m = spec.q("sails.main")
     luff, foot, leech = m["luff"], m["foot"], m["leech"]
     head = np.array([luff, 0.0])
 
-    def plan_for(straight):
-        clew = sails.clew_from_triangle(luff, foot, straight, 0.0)
-        mid = sails.leech_point(clew, head, m["half_width"])
-        q1 = sails.leech_point(clew, mid, m["quarter_width"], between=(clew, mid))
-        q3 = sails.leech_point(mid, head, m["three_quarter_width"], between=(mid, head))
-        return sails.planform_from_leech(luff, clew, np.array([q1, mid, q3, head]))
-
-    # ERS (which the class rules' terms follow): leech length is the straight head point to clew point distance
-    plan = plan_for(leech)
+    # ERS (which the class rules' terms follow): leech length is the straight head point to clew point distance, the
+    # head point being the front corner of the luff sleeve. The leech is nearly straight, with the class diagram's
+    # small round; the luff's round is what the rule's widths then leave (they run from the leech to the nearest
+    # point of the luff). All are measured from the front of the sleeve, round the mast; the sail itself starts at
+    # the mast's aft side.
+    shape = spec.q("sails.main_shape")
+    clew = sails.clew_from_triangle(luff, foot, leech, 0.0)
+    aft_head = head + [0, shape["head_width"]]
+    along = (aft_head - clew) / np.linalg.norm(aft_head - clew)
+    out = np.array([-along[1], along[0]]) if along[0] > 0 else np.array([along[1], -along[0]])
+    lp = np.array([clew + f * (aft_head - clew) + r * out for f, r in zip((0.25, 0.5, 0.75), shape["leech_round"])])
+    luff_round = sails.luff_round_for(luff, lp, (m["quarter_width"], m["half_width"], m["three_quarter_width"]))
+    sleeve = np.array([0, sec["bottom"]["od"] / 2 + 0.035])
+    plan = sails.planform_from_leech(luff, clew - sleeve, np.vstack([lp, aft_head]) - sleeve, luff_round)
+    plan.foot_round = m["half_foot_to_head"] - float(np.linalg.norm(head - clew / 2))
     tack_arc = spec.q("rig.gooseneck_height_on_mast") + 0.05
     ns = 30
     cfg = spec.configurations[configuration]

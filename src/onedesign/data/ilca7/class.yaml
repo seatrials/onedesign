@@ -455,6 +455,23 @@ quantities:
       (not 90), so the luff-foot-leech triangle is 7.00 m2 before roach.
     alternatives:
       - {value: {luff: 5.130, leech: 5.570, foot: 2.740, half_foot_to_head: 5.380, quarter_width: 2.330, half_width: 1.720, three_quarter_width: 0.965}, source: ilca_rules_diagrams, note: MKI (cross-cut) sail maxima, p. 35}
+  sails.main_shape:
+    value: {head_width: 0.089, leech_round: [0.081, 0.136, 0.141]}
+    unit: m
+    kind: drawing
+    source: ilca_rules_diagrams
+    note: >-
+      Head width, and the leech's distance outside the straight clew to head line at its 1/4, 1/2 and 3/4 points,
+      measured on the MKII diagram (p. 36) with the luff as its scale. The diagram says "not to scale", but its luff,
+      foot and leech agree on one scale within 5 %, and its drawn widths are within 5 % of the rule's. The rest of
+      each rule width is luff round (0.155, 0.217, 0.160 m on the diagram); the builder solves for it. Both ILCA photographs
+      show a nearly straight leech too.
+  sails.structure:
+    value: {main: {traced: sail_panels}}
+    unit: ""
+    kind: drawing
+    source: ilca_rules_diagrams
+    note: MKII panels, patches, window and battens from the diagram on p. 36 (lines.yaml sail_panels). For renders only.
   rig.running:
     value: {vang_mast_height: 0.20, vang_boom_from_mast: 0.55, vang_bundle_diameter: 0.025, traveller_half_span: 0.45,
             traveller_block_height: 0.12, traveller_x: 0.05, sheet_block_on_boom: 1.55, ratchet_x: 1.75, ratchet_height: 0.05,
@@ -475,8 +492,8 @@ quantities:
     note: >-
       "Sail area: ILCA 7 7.06 m2"; magnander_larsson_2023 Table 1 the same. The class does not say how it is
       computed. It matches the luff-leech-foot triangle (7.00 m2 with the leech straight, head point to clew point,
-      as ERS measures it); the rule's maximum widths add a roach that makes the flat sail about 8.7 m2, so 7.06 reads
-      as a nominal (triangle) area, not the cloth's.
+      as ERS measures it); the luff and leech rounds add to that, so 7.06 reads as a nominal (triangle) area, not
+      the cloth's. The builder reports the cloth's area.
   sails.cambers:
     value: {main: [0.10, 0.40]}
     unit: ""
@@ -489,7 +506,10 @@ quantities:
 configurations:
   upwind:
     sails: [main]
-    trim: {main: [9.0, 19.0]}
+    # vang set so the boom is level, as on the Commons drawing and in the beam-on photograph (photos.yaml ilca7_beam);
+    # it bends the mast about 0.39 m at the head, which puts the sail's head within 0.01 m (fore and aft) of the drawing's.
+    # Vang sheeting in a breeze bends it more (photos.yaml ilca7_upwind: boom about 3 deg down, 0.68 m).
+    trim: {main: {sheet: [9.0, 19.0], vang: 0.0, cunningham: 0.5, outhaul: 0.5}}
     heel: 0.0
     # ESTIMATE: hiking from the windward side deck, hips just outboard of the gunwale, feet under the strap,
     # aft of the cockpit's forward end (2.00 m). Mass crew.sailor_weight.

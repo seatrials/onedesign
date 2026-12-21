@@ -175,12 +175,12 @@ quantities:
     source: commons_drawing
     note: Rise of the bottom at the transom above its lowest point (the drawing's flat, slightly rockered bottom).
   hull.draft_hullborne:
-    value: 0.30
+    value: 0.257
     unit: m
     kind: estimate
     note: >-
-      Hull bottom below the water when floating at rest at sailing weight plus crew (2400 + about 440 kg, 1.39 m3 per
-      hull): a 13.5 m waterline, 0.75 m waterline beam and block coefficient 0.5 give 0.28 m. Would be replaced by the
+      Hull bottom below the water when floating at rest: where the model, foils down, displaces its sailing weight
+      plus the six crew it carries (2400 + 483 kg, in 1025 kg/m3 water). Level trim is assumed. Would be replaced by the
       AC Class Rule's load waterline (Measurement Notice MN3 "Length on Load Waterline") or a dock photo.
   hull.weight_sailing:
     value: 2400
@@ -277,7 +277,7 @@ quantities:
       65 cm of foil ... in the water", so 1.25 + 0.65. Derived from a published statement; T-foil era geometry is not
       published.
     alternatives:
-      - {value: 2.40, source: wikipedia_ac50, note: "AC50 maximum draft 2.40 m (boatnews 'Max draught: 2.40 metres'), from the waterline hull-borne; with hull.draft_hullborne 0.30 this is 2.10 m below the hull bottom"}
+      - {value: 2.40, source: wikipedia_ac50, note: "AC50 maximum draft 2.40 m (boatnews 'Max draught: 2.40 metres'), from the waterline hull-borne; with hull.draft_hullborne 0.257 this is 2.14 m below the hull bottom"}
   board.tip_span:
     value: 2.9
     unit: m
@@ -294,12 +294,14 @@ quantities:
       How far the board's elbow sits outboard of the hull's outer side: (hull.beam_overall - hull.beam_platform) / 2,
       reading "8.8 meters (including foils)" as measured over the board elbows.
   rudder.x:
-    value: 0.65
+    value: 0.62
     unit: m
     kind: estimate
     note: >-
-      Mid-chord of the rudder strut forward of the transom, measured on the Sassnitz photo (near rudder at 1003 px,
-      transom at 1035 px, 49.1 px/m). The Commons drawing puts it at 0.16 m (just inside the transom).
+      Mid-chord of the rudder strut forward of the transom: the mean of three measurements on two photos. Sassnitz
+      2025: 0.65 m (near rudder at 1003 px, transom at 1035 px, 49.1 px/m). San Francisco 2023, through the solved
+      camera: 0.60 m for the near hull's (2018 px, transom 2050 px) and 0.61 m for the far hull's (2091 px). The Commons
+      drawing, an unofficial sketch, puts it at 0.16 m (just inside the transom); the photos rule that out.
     alternatives:
       - {value: 0.16, source: commons_drawing, note: drawing}
   rudder.chord:
@@ -472,6 +474,20 @@ quantities:
       above the jib head to the wing's leading edge (the hounds, where the model's shrouds also meet the wing). The
       shrouds reach the hulls' decks about abreast of the wing step; sizes
       (fibre stays) are ESTIMATES. SailGP does not publish a rig plan.
+  wing.structure:
+    value: {joints: [8.49, 16.77], ribs: [1.2, 2.4, 3.6, 4.8, 6.0, 7.2, 9.6, 10.8, 12.0, 13.2, 14.4, 15.6, 18.0, 19.2, 20.4, 21.6, 22.8]}
+    unit: m
+    kind: estimate
+    source: commons_drawing
+    note: >-
+      For renders only. Heights above the foot of the 24 m wing. The joints between its segments are the drawing's flap
+      divisions (lines.yaml flap_divisions_y), which the photos show across the main element too; the ribs' spacing
+      (1.2 m) is an estimate.
+  sails.structure:
+    value: {jib: {seams: [[[0.125,0.00],[0.125,1.00]],[[0.250,0.00],[0.250,1.00]],[[0.375,0.00],[0.375,1.00]],[[0.500,0.00],[0.500,1.00]],[[0.625,0.00],[0.625,1.00]],[[0.750,0.00],[0.750,1.00]],[[0.875,0.00],[0.875,1.00]]]}}
+    unit: ""
+    kind: estimate
+    note: For renders only. Evenly spaced cross seams; no drawing of the jib's panels is public.
   jib.camber:
     value: [0.10, 0.40]
     unit: ""
@@ -558,7 +574,7 @@ configurations:
   hullborne:
     wing: w24
     sails: [wing, jib]
-    draft: 0.30                  # hull bottoms below the water (hull.draft_hullborne)
+    draft: 0.257                 # hull bottoms below the water (hull.draft_hullborne)
     heel: 0.0
     pitch: 0.0
     trim: {wing: [20.0, 26.0], flap: [6.0, 4.0], jib: [16.0, 22.0]}

@@ -124,20 +124,30 @@ def build(configuration: str = "foiling_upwind", trim: dict | None = None, crew:
                           ellipse=[[ch / 2, 0.14]] * 3, heading=[1, 0, 0]))
     bs = spec.q("platform.bowsprit")
     zb = float(lines.top(bs["from_x"])) + bs["z_above_sheer"]
-    parts.append(tube(np.array([[bs["from_x"], 0, zb - 0.15], [(bs["from_x"] + bs["tip_x"]) / 2, 0, zb], [bs["tip_x"], 0, zb]]), 0.07, n=12))
-    # appendages: leeward (+y, port) board down, windward raised by its depth; T-rudders on both hulls
+    # the sprit starts inside the front beam, so the platform is one body
+    xb = spec.q("platform.front_beam_x") + spec.q("platform.front_beam_chord") / 2
+    parts.append(tube(np.array([[xb, 0, float(lines.top(xb)) - 0.15], [(bs["from_x"] + bs["tip_x"]) / 2, 0, zb], [bs["tip_x"], 0, zb]]), 0.07, n=12))
+    # appendages: leeward (+y, port) board down, windward raised; T-rudders on both hulls. board.x and rudder.x are the
+    # struts' mid-chords. A board leaves the hull on its centreplane (board.y_exit) and is canted out to its elbow,
+    # which sits board.elbow_outboard beyond the hull's outer side; raising it slides it up along that line.
     bx, bc, bd = spec.q("board.x"), spec.q("board.chord"), spec.q("board.depth_below_hull")
     span = spec.q("board.tip_span")
+    y_exit = cy + spec.q("board.y_exit")
+    y_elbow = cy + spec.q("hull.width") / 2 + spec.q("board.elbow_outboard")
+    cant = (y_elbow - y_exit) / bd                       # metres outboard per metre down
+    b_le = bx + bc / 2
     for side in (1, -1):
         down = side > 0 or cfg.get("boards") == "both down"
-        z0 = ride if down else ride + bd - 0.3
-        yb = side * (cy + spec.q("board.elbow_outboard"))
-        parts.append(_strut(np.array([bx + bc, yb, z0 + 0.6]), np.array([bx + bc, yb, z0 - bd]), bc, 0.12))
-        parts.append(_span_foil(yb, yb - side * span, bx + bc, z0 - bd + 0.02, bc * 0.9, 0.12))
-        rx, rcd, rd = spec.q("rudder.x"), spec.q("rudder.chord"), spec.q("rudder.depth_below_hull")
-        parts.append(_strut(np.array([rx + rcd, side * cy, ride + 0.4]), np.array([rx + rcd, side * cy, ride - rd]), rcd, 0.12))
+        z_elbow = ride - (bd if down else 0.3)
+        at = lambda z: np.array([b_le, side * (y_exit + cant * (ride - z)), z])
+        parts.append(_strut(at(z_elbow + bd + 0.6), at(z_elbow), bc, 0.12))
+        ye = at(z_elbow)[1]
+        parts.append(_span_foil(ye, ye - side * span, b_le, z_elbow + 0.02, bc * 0.9, 0.12))
+        rcd, rd = spec.q("rudder.chord"), spec.q("rudder.depth_below_hull")
+        r_le = spec.q("rudder.x") + rcd / 2
+        parts.append(_strut(np.array([r_le, side * cy, ride + 0.4]), np.array([r_le, side * cy, ride - rd]), rcd, 0.12))
         es = spec.q("rudder.elevator_span")
-        parts.append(_span_foil(side * cy - es / 2, side * cy + es / 2, rx + rcd + 0.05, ride - rd + 0.03, 0.36, 0.12))
+        parts.append(_span_foil(side * cy - es / 2, side * cy + es / 2, r_le + 0.05, ride - rd + 0.03, 0.36, 0.12))
     platform = union(parts)
 
     step_x = spec.q("wing.step_x")

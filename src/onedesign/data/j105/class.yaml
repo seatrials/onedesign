@@ -258,11 +258,13 @@ quantities:
     source: orc_od_2026
     note: MDL1, MDT1, MDL2, MDT2, TL.
   rig.mast_rake:
-    value: 2.0
+    value: 3.4
     unit: deg
     kind: drawing
     source: jboats_drawings
-    note: Aft. The mast's front and aft faces on the profile lean 3.4 and 1.2 deg; their mean, +-1 deg.
+    note: >-
+      Aft. The mast's front and aft faces on the profile both lean 3.4 deg (+-0.3), so they are parallel, as a mast's are.
+      An earlier 2.0 deg averaged the front face with a different, near-vertical line behind the mast.
   rig.boom_depth:
     value: 0.130
     unit: m
@@ -295,6 +297,24 @@ quantities:
     note: >-
       The ORC class sample's asymmetric (89.10 m2). Within rule 6.6.2: luff 13.6-15.1 m, leech at most 12.14 m,
       half width at least 0.65 foot, area at most 89 m2 by the class formula.
+  sails.structure:
+    value:
+      main:
+        seams: [[[0.091,0.00],[0.136,1.00]],[[0.202,0.00],[0.247,1.00]],[[0.313,0.00],[0.358,1.00]],[[0.424,0.00],[0.469,1.00]],[[0.536,0.00],[0.581,1.00]],[[0.647,0.00],[0.692,1.00]],[[0.758,0.00],[0.803,1.00]],[[0.869,0.00],[0.914,1.00]]]
+        battens: [[[0.184,0.58],[0.200,1.00]],[[0.388,0.55],[0.400,1.00]],[[0.592,0.48],[0.600,1.00]],[[0.796,0.40],[0.800,1.00]]]
+        stripes: [[[0.250,0.00],[0.250,1.00]],[[0.500,0.00],[0.500,1.00]],[[0.750,0.00],[0.750,1.00]]]
+      jib:
+        seams: [[[0.111,0.00],[0.111,1.00]],[[0.222,0.00],[0.222,1.00]],[[0.333,0.00],[0.333,1.00]],[[0.444,0.00],[0.444,1.00]],[[0.556,0.00],[0.556,1.00]],[[0.667,0.00],[0.667,1.00]],[[0.778,0.00],[0.778,1.00]],[[0.889,0.00],[0.889,1.00]]]
+        stripes: [[[0.250,0.00],[0.250,1.00]],[[0.500,0.00],[0.500,1.00]],[[0.750,0.00],[0.750,1.00]]]
+      spinnaker:
+        seams: [[[0.620,0.00],[0.620,1.00]],[[0.380,0.00],[0.380,1.00]],[[1.000,0.20],[0.620,0.20]],[[1.000,0.40],[0.620,0.40]],[[1.000,0.60],[0.620,0.60]],[[1.000,0.80],[0.620,0.80]],[[0.0,0.0],[0.38,0.12]],[[0.0,0.0],[0.38,0.27]],[[0.0,0.0],[0.38,0.42]],[[0.0,1.0],[0.38,0.58]],[[0.0,1.0],[0.38,0.73]],[[0.0,1.0],[0.38,0.88]]]
+    unit: ""
+    kind: estimate
+    note: >-
+      For renders only. Paths in (s, t): s foot to head, t luff to leech. The main has four battens whose pockets divide
+      the leech evenly (class rule 6.4.3); their lengths, the cross seams and the draft stripes are judged by eye from
+      a photograph of class sails (j105_photo_upwind_beam.jpg, not redistributed). The jib's seams and the
+      spinnaker's tri-radial layout are typical ones, not a sailmaker's.
   sails.cambers:
     value: {main: [0.11, 0.45], jib: [0.10, 0.38], spinnaker: [0.26, 0.45]}
     unit: ""
