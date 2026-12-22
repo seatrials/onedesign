@@ -220,6 +220,21 @@ def test_crew_separate_watertight_and_weighed(mod, cfg, n, tmp_path):
     assert not B.build(cfg, crew=False).crew
 
 
+def test_f50_crew_fit_in_the_hull():
+    """Nobody's legs come through the hull's side, and no two of the crew overlap."""
+    import itertools
+    import trimesh
+    b = f50.build("hullborne")
+    crew, cy = b.crew, b.spec.q("hull.centre_y")
+    deck = b.points["transom_starboard"][2]
+    for n, c in crew.items():
+        assert c.mesh.is_watertight and c.mesh.body_count == 1, n
+        low = c.mesh.vertices[c.mesh.vertices[:, 2] < deck - 0.15]
+        assert not len(low) or abs(low[:, 1] + cy).max() < b.spec.q("hull.width") / 2 + 0.03, n
+    for (n, c), (k, d) in itertools.combinations(crew.items(), 2):
+        assert trimesh.boolean.intersection([c.mesh, d.mesh], engine="manifold").volume < 1e-4, (n, k)
+
+
 def test_crew_follows_heel():
     from onedesign.boats import ilca7
     b = ilca7.build("upwind")

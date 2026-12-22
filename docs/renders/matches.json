@@ -315,18 +315,18 @@
   "boat": "f50",
   "configuration": "foiling_upwind",
   "tack": "port",
-  "heel_deg": -1.4,
+  "heel_deg": -1.6,
   "camera": {
    "position": [
-    -19.78,
-    105.44,
-    2.89
+    -19.71,
+    109.37,
+    2.88
    ],
-   "yaw_deg": -72.8,
-   "pitch_deg": 6.3,
+   "yaw_deg": -73.4,
+   "pitch_deg": 6.1,
    "roll_deg": 0.0,
-   "fov_x_deg": 28.4,
-   "distance_m": 107.5
+   "fov_x_deg": 27.54,
+   "distance_m": 111.1
   },
   "checks": {
    "jib_head": {
@@ -336,7 +336,7 @@
     ],
     "model_px": [
      1597.2,
-     1129.5
+     1129.6
     ],
     "miss_px": 19.9
    },
@@ -346,10 +346,10 @@
      1575
     ],
     "model_px": [
-     1455.9,
-     1582.1
+     1456.2,
+     1581.5
     ],
-    "miss_px": 7.1
+    "miss_px": 6.6
    },
    "hounds": {
     "photo_px": [
@@ -357,23 +357,23 @@
      650
     ],
     "model_px": [
-     1745.2,
-     655.6
+     1744.9,
+     656.1
     ],
-    "miss_px": 23.8
+    "miss_px": 23.7
    }
   },
   "vang_fit": null,
   "controls": {},
   "metres_per_px": 0.019,
   "fit": {
-   "rms_px": 13.0,
-   "max_px": 20.4,
+   "rms_px": 12.8,
+   "max_px": 20.0,
    "errors": {
-    "bow_port": 11.9,
-    "transom_port": 5.2,
-    "wing_foot": 20.4,
-    "wing_tip": 9.4
+    "bow_port": 11.7,
+    "transom_port": 4.9,
+    "wing_foot": 20.0,
+    "wing_tip": 9.9
    },
    "rms_pct_of_width": 0.45
   },
@@ -389,18 +389,18 @@
   "boat": "f50",
   "configuration": "foiling_upwind",
   "tack": "starboard",
-  "heel_deg": -1.5,
+  "heel_deg": -2.5,
   "camera": {
    "position": [
-    56.31,
-    24.23,
-    4.6
+    63.48,
+    27.83,
+    4.38
    ],
-   "yaw_deg": -149.4,
-   "pitch_deg": 5.7,
-   "roll_deg": -0.6,
-   "fov_x_deg": 54.5,
-   "distance_m": 59.6
+   "yaw_deg": -150.1,
+   "pitch_deg": 5.3,
+   "roll_deg": -1.4,
+   "fov_x_deg": 48.69,
+   "distance_m": 67.2
   },
   "checks": {
    "jib_head": {
@@ -409,26 +409,26 @@
      521
     ],
     "model_px": [
-     904.2,
-     522.1
+     902.9,
+     526.1
     ],
-    "miss_px": 10.8
+    "miss_px": 13.1
    }
   },
   "vang_fit": null,
   "controls": {},
-  "metres_per_px": 0.0384,
+  "metres_per_px": 0.038,
   "fit": {
-   "rms_px": 6.1,
-   "max_px": 8.2,
+   "rms_px": 5.9,
+   "max_px": 9.0,
    "errors": {
-    "wing_tip": 1.2,
-    "bow_starboard": 6.3,
-    "bow_port": 4.3,
-    "transom_port": 8.2,
-    "jib_tack": 7.9
+    "wing_tip": 0.4,
+    "bow_starboard": 5.5,
+    "bow_port": 3.8,
+    "transom_port": 7.1,
+    "jib_tack": 9.0
    },
-   "rms_pct_of_width": 0.38
+   "rms_pct_of_width": 0.37
   },
   "photo": {
    "file": "sources/f50/commons_ROCKWOOL_CANADA_SAIL_GRAND_PRIX_2024.jpg",

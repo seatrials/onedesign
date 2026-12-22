@@ -37,14 +37,15 @@
 - The AC50 measurement certificates (front pages posted daily May-June 2017) were not archived.
 - **SailGP's F50 class/technical documents** (one-design specification, wing and foil drawings) are not public.
   SailGP's media hub / photoshelter (rights-free images) may hold a clean beam-on or plan photo.
-- No F50 or AC50 plan view, sections or offsets: hull width (0.90 m), plan shape and sections are estimates.
+- No F50 or AC50 plan view, sections or offsets: the hull's width (0.60 m) comes from two photos, its plan shape
+  and sections are estimates.
 
 ## What is still an estimate, and what would replace it
 
 | quantity | value | replace with |
 |---|---|---|
-| hull.width, half_breadth, sections | 0.90 m, tables | AC Class Rule hull IGES / a plan or stern-on dock photo with a known scale |
-| hull.draft_hullborne | 0.257 m | rule MN3 load waterline, or a dock photo |
+| hull.width, half_breadth, sections | 0.60 m (two photos; 0.5 to 0.7 fit), tables | AC Class Rule hull IGES / a plan or stern-on dock photo with a known scale |
+| hull.draft_hullborne | 0.332 m | rule MN3 load waterline, or a dock photo |
 | platform beams, bowsprit | x 7.6 / 1.5 / 13.6 m | a plan photo (drone shot) |
 | wing.step_x, foot height | 7.6 m, 0.5 m | rule App E / wing rotation point drawing |
 | wing.area_24 | 106.5 m2 (the AC50's) | SailGP wing area; 18/29 m areas from a plug assumption |
@@ -78,8 +79,8 @@ sailrl (sailrl/boats/cfd_geometry.py F50_CFD, sailrl/cinema/f50.py) copies these
 | classes.py `bowsprit=1.5 / L_F50` (jib tack 1.5 m ahead of the bows) | tack about 1.4 m aft of the bows (x 13.6) | Sassnitz photo |
 | classes.py `main_foot=5.8, main_head=2.5` ("24 m x mean 4.15 m = 100 m2 (the AC50 wing area)") | root 5.10, tip 2.04 m; 106.5 m2 is the AC50 area | Seahorse; traced planform |
 | classes.py jib "about 30 m2", `hoist=0.72` (sailrl: jib luff 18.20 m, 30.48 m2) | luff 12.1 m, head 11.0 m above the wing foot, 29.2 m2 (AC50 36 m2) | drawing; photos give the head 7.5-8.4 m above the wing foot |
-| classes.py `hull_spacing=7.6` (AC50 beam less one 0.9 m hull) | 7.57 m, from the same assumption | agrees |
-| classes.py `beam=0.90 / L_F50` (hull width) | 0.90 m, still an estimate | no source either way |
+| classes.py `hull_spacing=7.6` (AC50 beam less one 0.9 m hull) | 7.87 m (8.47 less one 0.60 m hull) | the hull's width, from two photos |
+| classes.py `beam=0.90 / L_F50` (hull width) | 0.60 m | two photos, one from each side (`sources/measurements/f50_hull_width.py`) |
 | classes.py `beams=((0.38, 0.6), (0.80, 0.5))` (front beam 5.7 m aft of the bows, aft beam 12.0 m aft) | front beam x 7.6 (7.4 m aft of the bows), aft beam x 1.5 (13.5 m aft) | estimates tied to the wing step |
 | details.py f50_foils `x = 15.0 * 0.38` (boards 5.7 m aft of the bows) | 7.1 m aft of the bows (x 7.9) | drawing and photo agree |
 | details.py f50_foils leeward strut bottom `lo = -2.6` (2.6 m below the sea) | board 1.90 m below the hull bottom, so about 0.7-0.8 m below the sea when foiling | published (0.65 m immersed at 1.25 m) |

@@ -153,21 +153,24 @@ quantities:
     alternatives:
       - {value: 8.48, source: boatnews_2017, note: "'Max width: 8.48 m'"}
   hull.width:
-    value: 0.90
+    value: 0.60
     unit: m
     kind: estimate
+    source: commons_f50_photos
     note: >-
-      Greatest width of one hull. No source; the same as fleet-wind-shadow's estimate, kept because no photo or
-      drawing gives a plan view. Would be replaced by an AC Class Rule hull IGES/offset file or a plan photo.
-      Three end-on photos (2026-12-21) fit a hull about 0.5 to 0.6 m wide better. They show the half width near the
-      transom only, and lean on the board and rudder being on the hull's centreplane. The value has not been changed.
+      Greatest width of one hull, measured on two photos of the Japanese boat, 9 and 10 degrees off the bow, one from
+      each side (f50_hull_width.py, 2026-12-22): 0.62 m, 10 m forward of the transom, where the back edge of the red band
+      round its bows is. Reading errors move it by 0.06 m; each hull alone gives 0.60 and 0.66 m, leaving out the boards
+      0.58 m; 0.5 to 0.7 m all fit about as well. Nothing measures the hull between the transom and the band. The scale
+      is hull.beam_platform's. No published figure was found; an AC Class Rule hull IGES or a photo from directly above
+      or astern would replace this. Up to version 0.2.0 it was 0.90 m, a guess shared with fleet-wind-shadow.
     alternatives:
-      - {value: 0.48, source: commons_f50_photos, note: "f50_hull_width.py, with hull.beam_platform; 0.60 fits nearly as well, 0.90 worse"}
+      - {value: 0.46, source: commons_f50_photos, note: "with the American photo added, which is trimmed, so its zoom is less sure; 0.57 with that zoom free"}
   hull.centre_y:
-    value: 3.785
+    value: 3.935
     unit: m
     kind: estimate
-    note: (hull.beam_platform - hull.width) / 2, so it inherits hull.width's uncertainty.
+    note: (hull.beam_platform - hull.width) / 2, so it inherits hull.width's uncertainty (0.05 m either way).
   hull.depth_midships:
     value: 1.25
     unit: m
@@ -189,7 +192,7 @@ quantities:
     source: commons_drawing
     note: Rise of the bottom at the transom above its lowest point (the drawing's flat, slightly rockered bottom).
   hull.draft_hullborne:
-    value: 0.257
+    value: 0.332
     unit: m
     kind: estimate
     note: >-
@@ -215,12 +218,14 @@ quantities:
       AC50, Amendment 03 (rule 6.13): "Centre of gravity set between 6.1m and 6.4m forward of stern plane". Range;
       use 6.25 for the F50 (an estimate: SailGP has changed systems and wing since).
   hull.half_breadth:
-    value: [[0.0, 0.80], [0.1, 0.92], [0.3, 1.0], [0.6, 1.0], [0.8, 0.90], [0.9, 0.70], [0.96, 0.40], [1.0, 0.05]]
+    value: [[0.0, 0.70], [0.1, 0.84], [0.3, 0.97], [0.5, 1.0], [0.68, 1.0], [0.78, 0.94], [0.9, 0.70], [0.96, 0.40], [1.0, 0.05]]
     unit: ""
     kind: estimate
     note: >-
       Half breadth of one hull as a fraction of hull.width / 2, against x / LOA (0 at the transom, 1 at the stem):
       a near-parallel hull with a square transom and a fine, wave-piercing bow, as seen in photos. No plan view exists.
+      Measured with hull.width at three places: the transom (0.42 m wide, so 0.70) and the band's edges, x / LOA 0.68
+      (1.0) and 0.78 (0.91 to 0.95). The rest is drawn smoothly between them.
   hull.section_shape:
     value: {bottom_flat_fraction: 0.5, bilge_radius_fraction: 0.35, deck_camber: 0.10}
     unit: ""
@@ -291,7 +296,7 @@ quantities:
       65 cm of foil ... in the water", so 1.25 + 0.65. Derived from a published statement; T-foil era geometry is not
       published.
     alternatives:
-      - {value: 2.40, source: wikipedia_ac50, note: "AC50 maximum draft 2.40 m (boatnews 'Max draught: 2.40 metres'), from the waterline hull-borne; with hull.draft_hullborne 0.257 this is 2.14 m below the hull bottom"}
+      - {value: 2.40, source: wikipedia_ac50, note: "AC50 maximum draft 2.40 m (boatnews 'Max draught: 2.40 metres'), from the waterline hull-borne; with hull.draft_hullborne 0.332 this is 2.07 m below the hull bottom"}
   board.tip_span:
     value: 2.9
     unit: m
@@ -572,14 +577,15 @@ configurations:
     # Positions measured on commons_sf2023_3270_41_gbr_beam.jpg (beam-on, camera solved; 49 px/m): crew heads at
     # 3.9, 4.8, 6.0, 7.4 and 8.2 m from the transoms, 0.5-0.8 m above the deck, so the pods' floors are about 0.6 m
     # down; the sixth is placed aft. Six crew (crew.count), 80.5 kg each (483 kg, rockwool_flight_2023; the 438 kg
-    # limit was for five). The hull solid does not model the pods: each body is cut where it meets the hull.
+    # limit was for five). The hull solid does not model the pods: each body is cut where it meets the hull. All face
+    # fore or aft, the two grinders each other: a 0.60 m hull has no room to crouch across it. x is the feet's.
     crew:
-      - {role: driver, pose: crouch, mass: 80.5, x: 3.1, side: windward, off_centre: 0.0, feet: -0.6, facing: 30}
-      - {role: flight_controller, pose: grind, mass: 80.5, x: 3.9, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
-      - {role: wing_trimmer, pose: grind, mass: 80.5, x: 4.8, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
-      - {role: grinder_1, pose: crouch, mass: 80.5, x: 6.0, side: windward, off_centre: 0.0, feet: -0.6, facing: 90}
-      - {role: grinder_2, pose: crouch, mass: 80.5, x: 7.3, side: windward, off_centre: 0.0, feet: -0.6, facing: -90}
-      - {role: strategist, pose: crouch, mass: 80.5, x: 8.2, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
+      - {role: driver, pose: crouch, mass: 80.5, x: 3.1, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: flight_controller, pose: grind, mass: 80.5, x: 3.9, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: wing_trimmer, pose: grind, mass: 80.5, x: 4.8, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: grinder_1, pose: crouch, mass: 80.5, x: 5.55, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: grinder_2, pose: crouch, mass: 80.5, x: 7.85, side: windward, off_centre: 0.0, feet: -0.6, facing: 180}
+      - {role: strategist, pose: crouch, mass: 80.5, x: 8.2, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
   foiling_downwind:
     wing: w24
     sails: [wing, jib]
@@ -591,18 +597,19 @@ configurations:
     # Positions measured on commons_sf2023_3270_41_gbr_beam.jpg (beam-on, camera solved; 49 px/m): crew heads at
     # 3.9, 4.8, 6.0, 7.4 and 8.2 m from the transoms, 0.5-0.8 m above the deck, so the pods' floors are about 0.6 m
     # down; the sixth is placed aft. Six crew (crew.count), 80.5 kg each (483 kg, rockwool_flight_2023; the 438 kg
-    # limit was for five). The hull solid does not model the pods: each body is cut where it meets the hull.
+    # limit was for five). The hull solid does not model the pods: each body is cut where it meets the hull. All face
+    # fore or aft, the two grinders each other: a 0.60 m hull has no room to crouch across it. x is the feet's.
     crew:
-      - {role: driver, pose: crouch, mass: 80.5, x: 3.1, side: windward, off_centre: 0.0, feet: -0.6, facing: 30}
-      - {role: flight_controller, pose: grind, mass: 80.5, x: 3.9, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
-      - {role: wing_trimmer, pose: grind, mass: 80.5, x: 4.8, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
-      - {role: grinder_1, pose: crouch, mass: 80.5, x: 6.0, side: windward, off_centre: 0.0, feet: -0.6, facing: 90}
-      - {role: grinder_2, pose: crouch, mass: 80.5, x: 7.3, side: windward, off_centre: 0.0, feet: -0.6, facing: -90}
-      - {role: strategist, pose: crouch, mass: 80.5, x: 8.2, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
+      - {role: driver, pose: crouch, mass: 80.5, x: 3.1, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: flight_controller, pose: grind, mass: 80.5, x: 3.9, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: wing_trimmer, pose: grind, mass: 80.5, x: 4.8, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: grinder_1, pose: crouch, mass: 80.5, x: 5.55, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: grinder_2, pose: crouch, mass: 80.5, x: 7.85, side: windward, off_centre: 0.0, feet: -0.6, facing: 180}
+      - {role: strategist, pose: crouch, mass: 80.5, x: 8.2, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
   hullborne:
     wing: w24
     sails: [wing, jib]
-    draft: 0.257                 # hull bottoms below the water (hull.draft_hullborne)
+    draft: 0.332                 # hull bottoms below the water (hull.draft_hullborne)
     heel: 0.0
     pitch: 0.0
     trim: {wing: [20.0, 26.0], flap: [6.0, 4.0], jib: [16.0, 22.0]}
@@ -610,11 +617,12 @@ configurations:
     # Positions measured on commons_sf2023_3270_41_gbr_beam.jpg (beam-on, camera solved; 49 px/m): crew heads at
     # 3.9, 4.8, 6.0, 7.4 and 8.2 m from the transoms, 0.5-0.8 m above the deck, so the pods' floors are about 0.6 m
     # down; the sixth is placed aft. Six crew (crew.count), 80.5 kg each (483 kg, rockwool_flight_2023; the 438 kg
-    # limit was for five). The hull solid does not model the pods: each body is cut where it meets the hull.
+    # limit was for five). The hull solid does not model the pods: each body is cut where it meets the hull. All face
+    # fore or aft, the two grinders each other: a 0.60 m hull has no room to crouch across it. x is the feet's.
     crew:
-      - {role: driver, pose: crouch, mass: 80.5, x: 3.1, side: windward, off_centre: 0.0, feet: -0.6, facing: 30}
-      - {role: flight_controller, pose: grind, mass: 80.5, x: 3.9, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
-      - {role: wing_trimmer, pose: grind, mass: 80.5, x: 4.8, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
-      - {role: grinder_1, pose: crouch, mass: 80.5, x: 6.0, side: windward, off_centre: 0.0, feet: -0.6, facing: 90}
-      - {role: grinder_2, pose: crouch, mass: 80.5, x: 7.3, side: windward, off_centre: 0.0, feet: -0.6, facing: -90}
-      - {role: strategist, pose: crouch, mass: 80.5, x: 8.2, side: windward, off_centre: 0.0, feet: -0.6, facing: 20}
+      - {role: driver, pose: crouch, mass: 80.5, x: 3.1, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: flight_controller, pose: grind, mass: 80.5, x: 3.9, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: wing_trimmer, pose: grind, mass: 80.5, x: 4.8, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: grinder_1, pose: crouch, mass: 80.5, x: 5.55, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}
+      - {role: grinder_2, pose: crouch, mass: 80.5, x: 7.85, side: windward, off_centre: 0.0, feet: -0.6, facing: 180}
+      - {role: strategist, pose: crouch, mass: 80.5, x: 8.2, side: windward, off_centre: 0.0, feet: -0.6, facing: 0}

@@ -29,4 +29,4 @@ b=f50.build("hullborne",crew=False); h=b.solids["hull"]; M=2400+6*80.5
 def disp(z): 
     r=hs.at(h,z,1025); return r["displacement"]
 z=brentq(lambda z:disp(z)-M,-.1,.2); r=hs.at(h,z,1025)
-print("mass",M,"draft",b.spec.configurations["hullborne"]["draft"]-z,"now displaces",disp(0)); print({k:v for k,v in r.items() if np.isscalar(v)})
+print("mass",M,"draft",b.spec.configurations["hullborne"]["draft"]+z,"now displaces",disp(0)); print({k:v for k,v in r.items() if np.isscalar(v)})

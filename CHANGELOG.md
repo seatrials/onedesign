@@ -1,12 +1,25 @@
 # Changelog
 
-Each version is a git tag (`v0.3.0`). Pin one, and quote it with any result made from these boats.
+Each version is a git tag (`v0.4.0`). Pin one, and quote it with any result made from these boats.
 
 - **Second number (0.2 to 0.3):** a boat's shape, or a number it is built from, changed. Results made with the older version may not compare.
 - **Third number (0.2.0 to 0.2.1):** documents, pictures, tools or tests only. The boats are the same.
 
 Every STL carries its version, boat and configuration in its header (`head -c 80 boat.stl`), and `physics_*.json` and
 `boat.glb` carry them too. Files without one were made with 0.1.0, or with an unreleased copy between 0.1.0 and 0.2.0.
+
+## 0.4.0, 2026-12-22
+
+The F50 changed shape. Redo anything made with its hulls. The J/105, ILCA 7 and Whaler are the same as in 0.3.0.
+
+### F50
+- Each hull is 0.60 m wide, was 0.90 m, a guess. Measured on two photos of one boat, one from each side; 0.5 to 0.7 m all
+  fit about as well.
+- The transom is 0.42 m wide, was 0.72 m.
+- The hulls' centrelines are 7.87 m apart, was 7.57 m, which keeps the published 8.47 m beam. Boards, rudders and crew
+  move out with them.
+- Hull-borne draft 0.332 m, was 0.257 m: the narrower hulls sit deeper under the same weight.
+- The crew face fore and aft, the two grinders each other: there is no room to crouch across a 0.60 m hull.
 
 ## 0.3.0, 2026-12-22
 

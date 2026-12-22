@@ -163,9 +163,12 @@ def place(role, pose, mass, at, facing, anchor="seat", stature=1.80, basis="") -
     return Member(role, pose if isinstance(pose, str) else "custom", float(mass), m, np.asarray(m.center_mass), basis, joints)
 
 
-def cut(member: Member, boat_solid: trimesh.Trimesh) -> Member:
-    """The member less whatever of the boat's solids (one union) it overlaps (a seat in the deck, legs in a pod)."""
+def cut(member: Member, boat_solid: trimesh.Trimesh, one_piece: bool = False) -> Member:
+    """The member less whatever of the boat's solids (one union) it overlaps (a seat in the deck, legs in a pod).
+    one_piece: keep the largest piece only, for legs inside a narrow hull whose knees would graze its skin."""
     m = trimesh.boolean.difference([member.mesh, boat_solid], engine="manifold")
+    if one_piece and len(m.faces):
+        m = max(m.split(only_watertight=False), key=lambda p: abs(p.volume))
     if len(m.faces) and m.is_watertight:
         member.mesh = m
     return member
@@ -189,14 +192,16 @@ def summary(crew: dict) -> dict:
                                  volume=float(c.mesh.volume)) for n, c in crew.items()})
 
 
-def layout(entries: list, top, half_breadth, solids, centre_y: float = 0.0, stature: float = 1.80) -> dict:
+def layout(entries: list, top, half_breadth, solids, centre_y: float = 0.0, stature: float = 1.80,
+           one_piece: bool = False) -> dict:
     """Crew from a configuration's `crew` list (class.yaml), starboard tack (windward = -y).
 
     Each entry: role, pose, mass, x (m from the stern), side (windward | leeward | centre), then where across:
     `inboard` (m in from the hull's side at x; negative is outboard of it) or `off_centre` (m out from the hull's
     centreline, towards `side`); height: `z` (m above the sheer at x, default 0) for the seat point, or `feet` (m
     above the sheer, usually negative, for a floor in a pod or cockpit); facing (deg: 0 forward, 90 inboard, -90
-    outboard, 180 aft). centre_y: the centreline of the hull the crew are on (a catamaran's windward hull)."""
+    outboard, 180 aft). centre_y: the centreline of the hull the crew are on (a catamaran's windward hull).
+    one_piece: see cut()."""
     from .mesh import union
     boat_solid = union([m for m in solids if m is not None])
     out = {}
@@ -216,5 +221,5 @@ def layout(entries: list, top, half_breadth, solids, centre_y: float = 0.0, stat
             name = f"{name}_{i}"
         m = place(e["role"], e["pose"], float(e["mass"]), [x, y, z], facing, anchor, e.get("stature", stature),
                   e.get("basis", "estimate"))
-        out[name] = cut(m, boat_solid)
+        out[name] = cut(m, boat_solid, one_piece)
     return out

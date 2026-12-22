@@ -209,7 +209,8 @@ def build(configuration: str = "foiling_upwind", trim: dict | None = None, crew:
     entries = crew if isinstance(crew, list) else (cfg.get("crew") if crew else None)
     if entries:
         from ..geometry import crew as crewmod
-        boat.crew = crewmod.layout(entries, lines.top, lines.half_breadth, [platform, w_main, w_flap], centre_y=cy)
+        boat.crew = crewmod.layout(entries, lines.top, lines.half_breadth, [platform, w_main, w_flap], centre_y=cy,
+                                   one_piece=True)
     if heel:
         boat = boat.heeled(heel)   # rotation about x: windward (starboard, -y) hull lifts
         boat.plans = dict(jib=plan)

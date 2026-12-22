@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from onedesign import provenance
@@ -55,7 +56,12 @@ def test_new_photo_readings():
     assert min(z) < spec.load("j105").q("rig.bowsprit_axis")["tip_z"] < max(z) and max(z) - min(z) < 0.2
     for h in joints.values():
         assert spec.load("f50").q("wing.flap_joints") == pytest.approx(h, abs=0.1)
-    assert 0.4 < _script("f50_hull_width").result()["width"] < 0.65
+    f50, r = spec.load("f50"), _script("f50_hull_width").result()
+    width, plan = f50.q("hull.width"), np.array(f50.q("hull.half_breadth"))
+    assert width == pytest.approx(r["back"][1], abs=0.06)
+    for x, w in ((0.0, r["transom"]), r["front"], r["back"]):           # the model's hull where it was measured
+        assert width * np.interp(x / f50.q("hull.loa"), plan[:, 0], plan[:, 1]) == pytest.approx(w, abs=0.06)
+    assert f50.q("hull.centre_y") == pytest.approx((f50.q("hull.beam_platform") - width) / 2)
 
 
 def test_whaler_speeds_are_as_printed():

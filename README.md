@@ -9,7 +9,7 @@ One sourced definition of each one-design boat. Every Seatrials project takes it
 
 Every number has a unit, a kind and a source. The kinds are published, class rule, certificate, official offsets, measured on a drawing, or estimate. Every build is checked against the sources it was not tuned to.
 
-**Version 0.3.0** (2026-12-22). The boats still change as better sources turn up, so pin a version and quote it with your results: [Versions](#versions).
+**Version 0.4.0** (2026-12-22). The boats still change as better sources turn up, so pin a version and quote it with your results: [Versions](#versions).
 
 | J/105 | ILCA 7 (Laser) | SailGP F50 |
 |:---:|:---:|:---:|
@@ -44,8 +44,8 @@ For each photo, the camera is solved from landmarks picked in it: masthead, stem
 | **J/105** reaching under the A2 | ![](docs/renders/j105_spin.jpg) | 6.7 px (1.2 % of width) |
 | **ILCA 7** close-hauled, beam on | ![](docs/renders/ilca7_beam.jpg) | 8.4 px (0.7 %) |
 | **ILCA 7** close-hauled, from leeward | ![](docs/renders/ilca7_upwind.jpg) | 6.2 px (0.8 %) |
-| **F50** GBR, San Francisco 2023 | ![](docs/renders/f50_sf2023.jpg) | 13.0 px (0.5 %) |
-| **F50** CAN, Halifax 2024 | ![](docs/renders/f50_halifax.jpg) | 6.1 px (0.4 %) |
+| **F50** GBR, San Francisco 2023 | ![](docs/renders/f50_sf2023.jpg) | 12.8 px (0.5 %) |
+| **F50** CAN, Halifax 2024 | ![](docs/renders/f50_halifax.jpg) | 5.9 px (0.4 %) |
 
 Photos, all from Wikimedia Commons:
 - J/105: Jeff Johnstone (J/Boats), 1995, copyrighted free use;
@@ -96,7 +96,7 @@ Crew are never merged into the boat's own files:
 Where the crew sit is measured on photographs, using the camera solved for each photo:
 - **J/105 upwind:** the rail crew are bunched 0.4–1.6 m aft of the mast, legs over the side, and the trimmer and helm sit 3.6 and 4.6 m aft of it;
 - **J/105 downwind:** the crew are at 2.1–5.5 m from the stern, as in the spinnaker photo;
-- **F50:** heads are at 3.9–8.2 m from the transoms and 0.5–0.8 m above the deck, which puts the pod floors about 0.6 m down.
+- **F50:** heads are at 3.9–8.2 m from the transoms and 0.5–0.8 m above the deck, which puts the pod floors about 0.6 m down. They face fore and aft, as the hull is only 0.6 m wide.
 
 How far across the boat each sailor sits, and their poses, are estimates. Each photo can set its own crew in `photos.yaml`.
 
@@ -107,7 +107,7 @@ How far across the boat each sailor sits, and their poses, are estimates. Each p
 | hull | J/Boats drawings, sheer set to ORC's measured freeboards; displacement and GM fitted to the ORC certificate | class diagrams and a Wikimedia side view; volume from two published hull studies | photos and published dimensions (no drawings are public) |
 | rig and sails | ORC certificate (I, J, P, E, sail areas and girths); mast rake from the drawings; bowsprit height from photos of three boats and a drawing | class rules (luff, leech, foot, widths) | published wing sizes (18, 24, 27.5 m); four flaps from a published paper, their joints from photos; jib measured on photos |
 | rigging | estimates (spreaders, wire sizes) | estimates (vang, sheet, traveller) | estimates (forestay to the hounds seen in photos) |
-| known gap | waterplane 5.5 % smaller than ORC's: ORC's offsets would settle it | the class sail diagram is not to scale, so how the sail's curve splits between luff and leech is good to a few cm; the cloth comes to 8.2 m² against the 7.06 m² quoted; two photos disagree on how far the mast bends for a given boom angle | most of the boat is estimated; the hull's width (0.9 m) is a guess, and photos suggest 0.5 to 0.6 m |
+| known gap | waterplane 5.5 % smaller than ORC's: ORC's offsets would settle it | the class sail diagram is not to scale, so how the sail's curve splits between luff and leech is good to a few cm; the cloth comes to 8.2 m² against the 7.06 m² quoted; two photos disagree on how far the mast bends for a given boom angle | most of the boat is estimated; the hull's width (0.6 m, within about 0.1 m) is measured on two photos, and nothing shows it between the transom and the bow third |
 
 The per-class report checks the J/105 on 17 independent checks. It passes 16; the only miss is the waterplane: [docs/j105/REPORT.md](docs/j105/REPORT.md).
 
@@ -122,7 +122,7 @@ Documents that may not be redistributed are listed there but not included.
 
 - Do the boats look right to someone who sails them? Check the hull shape, rig proportions, sail shapes and trim.
 - Are the crew positions and poses plausible for each boat and point of sail?
-- Which matters more next: J/105 hull offsets from ORC, the F50's hull width, measured mast bend, or real rigging sizes?
+- Which matters more next: J/105 hull offsets from ORC, an F50 photo from directly above or astern, measured mast bend, or real rigging sizes?
 - Anything you would need from the exports (CFD, print, sim) that isn't there?
 
 ## Use
@@ -146,7 +146,7 @@ Some sources may not be redistributed and are not in the repository. Where one i
 From another project, pin a version and build in code:
 
 ```python
-# pip install "onedesign @ git+https://github.com/seatrials/onedesign@v0.3.0"
+# pip install "onedesign @ git+https://github.com/seatrials/onedesign@v0.4.0"
 from onedesign.boats import j105, ilca7, f50, outrage280
 boat = j105.build("upwind")            # or "downwind_a2"; ilca7: "upwind", "downwind"; f50: "foiling_upwind", "foiling_downwind", "hullborne"; outrage280: "underway"
 boat.hull                              # closed trimesh: canoe body, coachroof, keel, bulb, rudder
@@ -162,7 +162,7 @@ bare = j105.build("upwind", crew=False)
 
 - **What changed:** [CHANGELOG.md](CHANGELOG.md), boat by boat.
 - **What a number means:** the second number goes up when a boat's shape or data changes, so older results may not compare. The third goes up for documents, pictures and tools only.
-- **Get a version:** `git checkout v0.3.0`, or pin it with pip as above. `main` may be ahead of the last version.
+- **Get a version:** `git checkout v0.4.0`, or pin it with pip as above. `main` may be ahead of the last version.
 - **Which version made a file:** every STL has it in its header (`head -c 80 boat.stl`), as do `physics_*.json` and `boat.glb`. `onedesign --version` gives the installed one.
 - **Kept honest by a test:** `tests/test_version.py` fails if a boat's shape changes without a new version.
 - **Checked on GitHub:** every pull request, and every push to `main` or of a version tag, runs the tests on Python 3.10 and 3.12, builds each boat from a clean install, and on a tag checks that it names the version ([ci.yml](.github/workflows/ci.yml)).

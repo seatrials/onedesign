@@ -14,9 +14,9 @@ redistributed (see `../index.yaml`) need your own copy of it.
 | `ilca7_bend_from_laser_1_photo.py` | photo with a known 19 mm lens, cropped | bend 0.82 to 0.95 m, boom 5.4 deg down (weak) | disagrees with the row above: the model's bend is left as it is |
 | `j105_bowsprit_from_two_photos.py` | two photos with a known 95 mm lens | tip x 12.32, z 1.04 m, 0.14 m to port; leaves the hull 0.15 m to starboard | `rig.bowsprit_axis` exit; its height is refined in the next row |
 | `j105_bowsprit_height.py` | four photos, tip on the centreline, against each boat's stem head | 1.09, 1.21 and about 1.14 m; larger drawing 1.19 m | `rig.bowsprit_axis` tip, 1.15 m |
-| `f50_hull_width.py` | three end-on photos with known lenses | hull about 0.48 m wide (0.6 fits nearly as well), with the published beam | `hull.width` alternative |
+| `f50_hull_width.py` | two end-on photos of one boat, from either side, with known lenses (and a third for comparison) | hull 0.62 m wide at its bow band (within about 0.1 m), 0.42 m at the transom, with the published beam | `hull.width`, `hull.half_breadth` |
 | `f50_wing_joints.py` | two photos of the 24 m wing | joints 6.9, 12.7 and 18.4 m above the foot: four flaps | `wing.flap_segments`, `wing.flap_joints` |
-| `f50_rudder_and_draft.py` | San Francisco photo; the model's hydrostatics | rudders 0.60 and 0.61 m; draft 0.257 m | `rudder.x`, `hull.draft_hullborne` |
+| `f50_rudder_and_draft.py` | San Francisco photo; the model's hydrostatics | rudders 0.60 and 0.61 m; draft 0.332 m | `rudder.x`, `hull.draft_hullborne` |
 | `outrage280_from_spec_sheet.py` | the builder's plan view and photograph | outline; sheer 1.03 to 1.17 m, stem, hardtop; eye 2.0 m; fit 2 px rms | `outrage280/lines.yaml` |
 | `tracing/ilca7_svg_hull.py`, `ilca7_svg_lines.py` | Commons side view | keel line, sheer, deck, foils | `ilca7/lines.yaml` |
 | `tracing/ilca7_deck_plan.py` | class hull diagram, p. 33 | half breadths | `ilca7/lines.yaml` |
