@@ -18,12 +18,23 @@ sources:
   jboats_specs:
     title: J/Boats J/105 technical specifications
     url: https://www.jboats.com/j105-tech-specs
+    files: [sources/j105/jboats_tech_specs_page.txt]
     accessed: 2026-12-16
   jboats_drawings:
     title: J/Boats J/105 profile and deck drawings (images on the tech-specs page)
     url: https://www.jboats.com/j105-tech-specs
     files: [sources/j105/jboats_profile.png, sources/j105/jboats_deck.png]
     accessed: 2026-12-16
+  jboats_world_sailing_2020:
+    title: J/Boats to World Sailing, 2020 (J/105 drawing, specification, a 2008 IRC certificate, ORC polars)
+    url: https://www.sailing.org/tools/documents/JBoats-[26004].pdf
+    files: [sources/j105/jboats_world_sailing_2020.pdf, sources/j105/jboats_world_sailing_2020_p55_drawing.jpg, sources/j105/new_documents_2026-12-21.md]
+    accessed: 2026-12-21
+  northsails_tuning:
+    title: North Sails J/105 tuning guide
+    url: https://www.northsails.com/blogs/north-sails-blog/j105-tuning-guide
+    files: [sources/j105/northsails_tuning_guide_page.txt, sources/j105/new_documents_2026-12-21.md]
+    accessed: 2026-12-21
   class_rules_2026:
     title: J/105 Class Association rules, effective 2026-01-01
     url: https://j105.org/wp-content/uploads/2025/12/Class-Rules-2026-final.pdf
@@ -44,6 +55,11 @@ sources:
     url: https://data.orc.org/public/WPub.dll/CC/02920004HP9
     files: [sources/j105/orc_od_2026_02920004HP9.md]
     accessed: 2026-12-16
+  commons_stockholm_photos:
+    title: Wikimedia Commons photographs of a J/105 at Stockholm, Canon EOS 450D at 95 mm, measured
+    url: https://commons.wikimedia.org/wiki/File:Cruiseship_route_from_Stockh_thru_archipelago_010.JPG
+    files: [sources/j105/commons_stockholm_010.jpg, sources/j105/commons_stockholm_011.jpg, sources/measurements/j105_bowsprit_from_two_photos.py, sources/measurements/j105_bowsprit_height.py, sources/j105/new_documents_2026-12-21.md]
+    accessed: 2026-12-21
 
 quantities:
   # ---------------------------------------------------------------- hull
@@ -264,12 +280,32 @@ quantities:
     source: jboats_drawings
     note: >-
       Aft. The mast's front and aft faces on the profile both lean 3.4 deg (+-0.3), so they are parallel, as a mast's are.
-      An earlier 2.0 deg averaged the front face with a different, near-vertical line behind the mast.
+      An earlier 2.0 deg averaged the front face with a different, near-vertical line behind the mast. J/Boats' larger
+      drawing (2020) gives 3.43 deg on both faces (sources/measurements/j105_drawing_rake.py). The headstay length cannot
+      settle it more closely: 13.035 m (North Sails) and 13.05 m (RORC) fit 2.5 or 4.3 deg as rig.I's upper end is
+      taken at the pin or 0.14 m above it. Nor can a photograph with a known lens (j105_rake_from_stockholm_photo.py).
+    alternatives:
+      - {value: 3.43, source: jboats_world_sailing_2020, note: 'both mast faces, larger drawing'}
   rig.boom_depth:
     value: 0.130
     unit: m
     kind: certificate
     source: orc_od_2026
+  rig.bowsprit_axis:
+    value: {tip_y: 0.0, tip_z: 1.15, exit: [10.18, -0.18, 0.99]}
+    unit: m
+    kind: estimate
+    source: commons_stockholm_photos
+    note: >-
+      Height of the extended bowsprit's end, and where its tube comes out of the topsides: to starboard of the stem,
+      below the deck edge, angled in so that the end is on the centreline. The end's distance forward is rig.TPS.
+      Height, +-0.06 m: the mean of three boats in photographs, each measured against its own stem head (1.09, 1.21 and about 1.14),
+      and J/Boats' larger drawing (1.19); sources/measurements/j105_bowsprit_height.py. Exit: the two Stockholm photos
+      (j105_bowsprit_from_two_photos.py), taken at the topsides' half breadth. The fairing over it is not modelled.
+    alternatives:
+      - {value: {tip_z: 1.09}, source: commons_stockholm_photos, note: 'the two photos with a known lens alone; 1.04 where their sight lines cross, 0.14 m off the centreline'}
+      - {value: {tip_z: 1.19}, source: jboats_world_sailing_2020, note: 'larger drawing, axis at the tip; 1.03 at the stem'}
+      - {value: {tip_z: 1.31}, source: jboats_drawings, note: 'smaller drawing; used until 2026-12-21'}
   rig.bowsprit_diameter:
     value: 0.108
     unit: m

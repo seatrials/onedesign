@@ -1,5 +1,8 @@
 # Sources not in the public repository
 
+The full list of every source file, with origin, licence and checksum, is `sources/index.yaml` (readable in
+`docs/PROVENANCE.md`). The table below is the first set, of 2026-12-16; documents added later are in the index only.
+
 These files are third-party documents whose terms do not clearly allow redistribution: class rules, builder's drawings,
 a SailGP illustration, and published papers and theses. The models were built from them and every number taken from
 them is cited in `class.yaml`. To rebuild from the originals, download each one to the path given. The first 16 hex

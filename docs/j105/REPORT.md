@@ -47,7 +47,7 @@ Hydrostatics (upright, level):
 | `sails.jib.hollow` | jib leech hollow at mid height (inside the straight leech) (rule 6.5.5) | 0.1045 | at least 0 | m | check | class_rules_2026 | ✓ |
 | `sails.spinnaker.class_area` | spinnaker area by the class formula (rule 6.6.2 (ORC rates 89.10)) | 89.1 | at most 89.1335 | m2 | check | class_rules_2026 | ✓ |
 | `sails.spinnaker.leech_3d` | spinnaker leech as built (3D) | 12.14 | 12.14 | m | construction | orc_od_2026 | ✓ -0.0 % |
-| `sails.spinnaker.half_width_3d` | spinnaker half width as built (across the cloth at mid height, as measured flat) (straight across in flight: 6.63 m) | 7.848 | 7.85 | m | fitted | orc_od_2026 | ✓ -0.0 % |
+| `sails.spinnaker.half_width_3d` | spinnaker half width as built (across the cloth at mid height, as measured flat) (straight across in flight: 6.52 m) | 7.848 | 7.85 | m | fitted | orc_od_2026 | ✓ -0.0 % |
 | `sails.spinnaker.foot_3d` | spinnaker foot as built (3D) | 7.85 | 7.85 | m | construction | orc_od_2026 | ✓ -0.0 % |
 | `sails.spinnaker.luff_3d` | spinnaker luff as built (3D) | 15.1 | 15.1 | m | construction | orc_od_2026 | ✓ -0.0 % |
 | `sails.spinnaker.surface` | spinnaker surface area as built (ORC's rated area taken as the cloth's) | 89.12 | 89.1 | m2 | fitted | orc_od_2026 | ✓ +0.0 % |
@@ -70,6 +70,7 @@ Roles: *check*, independent; *fitted*, the model was tuned to it; *construction*
 | `hull.section_fullness` | [[0.0, 3.0], [0.25, 2.6], [0.5, 2.0], [0.8, 1.4], [1.0, 1.0]]  | Relative superellipse exponent of the hull sections against x / LOA (1 = a straight V, 2 = an ellipse, larger = fuller). Only its shape along the boat is an estimate: the whole curve is scaled so that the boat displaces hull.displacement_design at the DWL (the fit is reported). No hull offsets are public; ORC holds them (offset file j105.off). |
 | `keel.section_t_over_c` | 0.097  | The standard keel's offsets are not published. Its fin uses the class shoal keel's fin section (class_shoal_keel_offsets, sections 1-3: half width 64.0 mm on a 1320 mm chord), scaled to each chord. |
 | `keel.bulb_half_width` | 0.12 m | Greatest half width of the bulb. The profile gives its length and depth; its width is not drawn. The class shoal keel's bulb is 0.147 m at its axis. Checked against the lead volume. |
+| `rig.bowsprit_axis` | {"tip_y": 0.0, "tip_z": 1.15, "exit": [10.18, -0.18, 0.99]} m | Height of the extended bowsprit's end, and where its tube comes out of the topsides: to starboard of the stem, below the deck edge, angled in so that the end is on the centreline. The end's distance forward is rig.TPS. Height, +-0.06 m: the mean of three boats in photographs, each measured against its own stem head (1.09, 1.21 and about 1.14), and J/Boats' larger drawing (1.19); sources/measurements/j105_bowsprit_height.py. Exit: the two Stockholm photos (j105_bowsprit_from_two_photos.py), taken at the topsides' half breadth. The fairing over it is not modelled. |
 | `sails.structure` | (see class.yaml)  | For renders only. Paths in (s, t): s foot to head, t luff to leech. The main has four battens whose pockets divide the leech evenly (class rule 6.4.3); their lengths, the cross seams and the draft stripes are judged by eye from a photograph of class sails (j105_photo_upwind_beam.jpg, not redistributed). The jib's seams and the spinnaker's tri-radial layout are typical ones, not a sailmaker's. |
 | `sails.cambers` | {"main": [0.11, 0.45], "jib": [0.1, 0.38], "spinnaker": [0.26, 0.45]}  | Camber / chord and its position from the luff, for every section of each sail. |
 
@@ -93,7 +94,7 @@ Standing rigging (forestay with its furler, backstay, caps and diagonals over tw
 
 - `cfd/`: closed STL solids in metres (each part; sails thickened to 10 mm), `boat.stl` (all of it), `boat_above_dwl.stl`, `hull_below_dwl.stl`
 - `sim/boat.glb`: named parts, sails as open surfaces
-- `print/`: one watertight STL in millimetres at the chosen scale, cut at the DWL to sit on a tunnel floor: upwind [210.1, 67.0, 305.1] mm, watertight True, downwind_a2 [248.9, 133.2, 305.1] mm, watertight True
+- `print/`: one watertight STL in millimetres at the chosen scale, cut at the DWL to sit on a tunnel floor: upwind [210.1, 67.0, 305.1] mm, watertight True, downwind_a2 [248.0, 132.7, 305.1] mm, watertight True
 - `physics_<configuration>.json`: hydrostatics, sail areas and centres of effort, reference points
 
 ## Against the earlier models

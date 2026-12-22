@@ -45,6 +45,16 @@ sources:
     url: https://odr.chalmers.se/items/eb4167c0-4e0c-47cb-bf3e-3360c56d8bda
     files: [sources/ilca7/lindstrand_peter_2014_chalmers_msc.pdf]
     accessed: 2026-12-16
+  magnander_2022:
+    title: Magnander (2022), Aerodynamic analysis of the bi-radial MKII sail for the ILCA 7, MSc thesis, Chalmers (mast stiffness and load tests)
+    url: https://zenodo.org/records/7864730
+    files: [sources/ilca7/magnander_2022_msc.pdf, sources/ilca7/mast_bend_tests.md]
+    accessed: 2026-12-21
+  anziam_laser_mast:
+    title: ANZIAM Journal paper on the deflection of a Laser mast (rig trimmed indoors, and finite elements)
+    url: https://journal.austms.org.au/ojs/index.php/ANZIAMJ/article/view/2291/1351
+    files: [sources/ilca7/anziam_laser_mast.pdf, sources/ilca7/mast_bend_tests.md]
+    accessed: 2026-12-21
   day_2017:
     title: Day (2017), Performance prediction for sailing dinghies, Ocean Engineering (accepted manuscript; hull form from Day & Nixon 2014 optical measurement)
     url: https://strathprints.strath.ac.uk/59980/1/Day_OE_2017_Performance_prediction_for_sailing_dinghies.pdf
@@ -508,7 +518,9 @@ configurations:
     sails: [main]
     # vang set so the boom is level, as on the Commons drawing and in the beam-on photograph (photos.yaml ilca7_beam);
     # it bends the mast about 0.39 m at the head, which puts the sail's head within 0.01 m (fore and aft) of the drawing's.
-    # Vang sheeting in a breeze bends it more (photos.yaml ilca7_upwind: boom about 3 deg down, 0.68 m).
+    # Vang sheeting in a breeze bends it more (photos.yaml ilca7_upwind: boom about 3 deg down, 0.68 m). Two photos of real
+    # boats: about 0.75 m with the boom 7.9 deg down, and 0.82 to 0.95 m with it 5.4 deg down in light air
+    # (sources/ilca7/mast_bend_tests.md). They disagree, so the link between bend and droop is not settled.
     trim: {main: {sheet: [9.0, 19.0], vang: 0.0, cunningham: 0.5, outhaul: 0.5}}
     heel: 0.0
     # ESTIMATE: hiking from the windward side deck, hips just outboard of the gunwale, feet under the strap,

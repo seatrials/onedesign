@@ -55,6 +55,18 @@ def test_frames_round_trip():
     assert np.allclose(frames.from_sailrl(frames.to_sailrl(p, 4.9), 4.9), p)
 
 
+def test_bowsprit_leaves_the_starboard_topsides(boats):
+    import trimesh
+    b = next(v for v in boats if "bowsprit" in v.solids)
+    sprit, hull = b.solids["bowsprit"], b.solids["hull"]
+    assert b.points["bowsprit_tip"] == pytest.approx([12.29, 0.0, 1.15], abs=0.03)
+    inside = trimesh.boolean.intersection([sprit, hull])
+    assert sprit.is_watertight and inside.volume > 0
+    assert 10.0 < inside.bounds[1, 0] < 10.4                                            # clear of the hull before the stem
+    ex = b.spec.q("rig.bowsprit_axis")["exit"]
+    assert ex[1] < -0.1 and ex[2] < float(b.monohull.top(ex[0])) - 0.054                # to starboard, under the deck edge
+
+
 def test_mast_parallel_to_drawing(boats):
     """The mast's faces lean as drawn: both keep the same distance from the traced ones, within the pixel (17 mm)."""
     b = boats[0]

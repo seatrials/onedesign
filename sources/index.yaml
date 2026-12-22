@@ -1,0 +1,659 @@
+# Every file under sources/ (measurements/ apart, which is ours): origin, licence, date and checksum.
+# in_repo: false = kept on the project's own machine only; fetch it from its origin and compare the sha256.
+# Checked by `python -m onedesign.provenance` and by tests/test_provenance.py.
+files:
+- path: sources/f50/ac35_noticeboard_ac_class.md
+  origin: http://noticeboard.acracemgt.com/home/ac-class/ac-class-rule-changes
+  by: 'notes made for this project, from: AC35 Noticeboard, AC Class (AC50) rule change log, interpretations and measurement notices (America''s Cup Race Management)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 25b73c3b90a4de4c983c262879c9f9c493ee3e7a67d736172dbcdee513e4c089
+  in_repo: true
+- path: sources/f50/boatnews_2017_ac_class.md
+  origin: https://www.boatnews.com/story/25992/discovery-of-the-ac-class-one-design-of-the-americas-cup
+  by: 'notes made for this project, from: Boatnews, "Discovery of the AC Class, one design of the America''s Cup" (2017-05-26)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 8878de72d137fc1f05dea5b3580281de71cb4aab61c23ecac20509aa1e101e71
+  in_repo: true
+- path: sources/f50/commons_F50_Catamaran.png
+  origin: https://commons.wikimedia.org/wiki/File:F50_Catamaran.png
+  by: Mozzie
+  licence: CC BY-SA 4.0
+  retrieved: '2026-12-16'
+  sha256: b7f7273296187a9bfa25572d4a7a02c81d3ff4a6923e3af9f77200ab6f9f8eb1
+  in_repo: true
+  note: a reduced copy, not the original file
+- path: sources/f50/commons_Germany_SailGP_Sassnitz_2025_03.jpg
+  origin: https://commons.wikimedia.org/wiki/File:Germany_SailGP_Sassnitz_2025_03.JPG
+  by: 'Bearbeitet und Hochgeladen von:  WSee'
+  licence: CC BY 3.0
+  retrieved: '2026-12-16'
+  sha256: a362ac8c8f0ea64a4c7ed5c7e18e4fb3fa2ac313ef18d2cb25aeff3deb190192
+  in_repo: true
+  camera: Canon IXUS 185
+  focal_length_mm: 40.0
+  original_px:
+  - 5152
+  - 3864
+  note: a reduced copy, not the original file
+- path: sources/f50/commons_ROCKWOOL_CANADA_SAIL_GRAND_PRIX_2024.jpg
+  origin: https://commons.wikimedia.org/wiki/File:ROCKWOOL_CANADA_SAIL_GRAND_PRIX_2024.jpg
+  by: Jenhallcanada
+  licence: CC BY-SA 4.0
+  retrieved: '2026-12-16'
+  sha256: 1c3335189efdfb959d927a950ad3a3ecb90b31068768d847d8cebe87a66d7846
+  in_repo: true
+  camera: ILCE-1
+  focal_length_mm: 24.0
+  original_px:
+  - 2400
+  - 1709
+  note: a reduced copy, not the original file
+- path: sources/f50/commons_images.md
+  origin: https://commons.wikimedia.org/wiki/File:F50_Catamaran.png
+  by: 'notes made for this project, from: Wikimedia Commons "F50 Catamaran.png" (user Mozzie, 2019, CC BY-SA 4.0), side-view line drawing, bow right'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 25656ea9cc77f38f4664a3584f7bafad6e6f2d7d1d95fc1281ab90f14174a812
+  in_repo: true
+- path: sources/f50/commons_sf2023_3270_41_gbr_beam.jpg
+  origin: https://commons.wikimedia.org/wiki/File:SailGP_Season_3_Grand_Final_-_San_Francisco_-_May_2023_(3270)_41.jpg
+  by: Gregory Varnum
+  licence: CC BY-SA 4.0
+  retrieved: '2026-12-16'
+  sha256: 7430c5deff38e1fbb32eaa012497d89addb7e1fb08f3ef820fc87b1f0cab74ba
+  in_repo: true
+  camera: X-T20
+  focal_length_mm: 230.0
+  original_px:
+  - 2857
+  - 1905
+- path: sources/f50/rockwool_beneath_the_surface.md
+  origin: https://www.rockwool.com/group/about-us/racing/beneath-the-surface/articles/mastering-the-balancing-act-how-sailgps-flight-controllers-are-changing-the-game/
+  by: 'notes made for this project, from: ROCKWOOL, "Mastering the balancing act" (Denmark SailGP flight controller Rasmus Kostner, 2023), and companion articles'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: ac0877976bdcb8b14287b1209bd61b824f3e9d06ba55bf258d35ba9d1128042f
+  in_repo: true
+- path: sources/f50/rockwool_f50_specs.md
+  origin: https://www.rockwool.com/group/about-us/racing/denmark-sailgp-team/f50
+  by: 'notes made for this project, from: SailGP launch specification list (2018), as republished by ROCKWOOL (Denmark SailGP Team) and Sailweb'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 6a06b2e42a1cabc5e00b49181740d34cf722b7d85f2ee7e7d5e5d03ddd1ca673
+  in_repo: true
+- path: sources/f50/rolex_f50.md
+  origin: https://www.rolex.com/rolex-and-sports/yachting/rolex-sailgp-championship/f50
+  by: 'notes made for this project, from: Rolex, Rolex SailGP Championship "F50" page (archived 2026-01-31)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: ba815f8f177ad9617dd7fa819cfceb9a1e636bb7234aa667aa37ff5104de919a
+  in_repo: true
+- path: sources/f50/sailgp_2021_adjustable_wing.md
+  origin: https://sailgp.com/news/sailgp-new-adjustable-f50-wing/
+  by: 'notes made for this project, from: SailGP, "All about SailGP''s new adjustable F50 wing" (2021-04-19)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 1266c28cc84381b3c05b7e6776690ae9c192def55bbf8945ae50f747925fbca4
+  in_repo: true
+- path: sources/f50/sailgp_2025_t_foils.md
+  origin: https://sailgp.com/news/25/high-speed-t-foils-introduced-sailgp-fleet-auckland
+  by: 'notes made for this project, from: SailGP press release, T-Foils introduced fleetwide (Auckland, 2025-01-14)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: a9abd046bf8d48eb1b91419182512a3e4de7a6af98d52c1f63827c97e74414c0
+  in_repo: true
+- path: sources/f50/sailgp_beginners_guide.md
+  origin: https://sailgp.com/news/24/beginners-guide-f50-foiling-catamaran/
+  by: 'notes made for this project, from: SailGP, "The Beginner''s Guide to the F50"'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: d715192fdfe49c17686ce0be9ebbef0a44f5848b77c5cba9629bb1dc53581d1f
+  in_repo: true
+- path: sources/f50/sailgp_f50_page_render.png
+  origin: https://sailgp.com/general/sailgp-f50/
+  by: SailGP, "SailGP Explained // The F50" (archived 2021-06-03 and 2023-03-30)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: 83972daec58459e3293ccee4b727e5950936d7af18ed9ba6e39ae98c504f6b9c
+  in_repo: false
+- path: sources/f50/sailgp_the_f50_page_2021_2023.md
+  origin: https://sailgp.com/general/sailgp-f50/
+  by: 'notes made for this project, from: SailGP, "SailGP Explained // The F50" (archived 2021-06-03 and 2023-03-30)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 9a3556a9633355894150493aa4b43ceca9cdc964f2ffa20a8325b5b699f25365
+  in_repo: true
+- path: sources/f50/sailworld_2016_ac50_construction_part2.md
+  origin: https://www.sail-world.com/-145270/
+  by: 'notes made for this project, from: Sail-World, "AC50 construction uncovered - Part 2" (Richard Gladwell, 2016-06-05)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: defd366e9578b9ab2d3053e64727a2e8931a2c0863fe9d8099aa0b5f7e16ceae
+  in_repo: true
+- path: sources/f50/seahorse_2017_unclipping_the_wings.md
+  origin: https://www.seahorsemagazine.com/article/march-2017/unclipping-the-wings
+  by: 'notes made for this project, from: Seahorse magazine, "Unclipping the wings" (James Boyd, March 2017), on the one-design AC50 wing'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 7856d5a086e7db920c19383498d256e7be1ea2d862c4e6c7d4a5b92393e12f17
+  in_repo: true
+- path: sources/f50/wikipedia_AC50_wikitext_2026-12-16.txt
+  origin: https://en.wikipedia.org/wiki/AC50
+  by: 'notes made for this project, from: Wikipedia, "AC50" (wikitext, citing AC50 class rule version 1.11)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: b83a8bdc5db61ea27e80783be787811bbd4e416431d66ca2a1f83250e370d5e4
+  in_repo: true
+- path: sources/f50/wikipedia_F50_catamaran_wikitext_2026-12-16.txt
+  origin: https://en.wikipedia.org/wiki/F50_(catamaran)
+  by: 'notes made for this project, from: Wikipedia, "F50 (catamaran)" (wikitext)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 4db7ad6f21b5c8bfe42159263a8938259089db32d8a458041d72a62e613c5cc1
+  in_repo: true
+- path: sources/f50/yachtingworld_2019_f50.md
+  origin: https://www.yachtingworld.com/extraordinary-boats/sailgp-f50-board-sailing-equivalent-formula-1-racecar-122851
+  by: 'notes made for this project, from: Yachting World, "SailGP F50: On board the sailing equivalent of a Formula 1 racecar" (2019-08-20)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 016fae73b77d756934322af26f78b0c73e9e4ae05844a92eecfe24dbf144d9f7
+  in_repo: true
+- path: sources/ilca7/anziam_laser_mast.pdf
+  origin: https://journal.austms.org.au/ojs/index.php/ANZIAMJ/article/view/2291/1351
+  by: ANZIAM Journal
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: d07cc962852e789fbab8a374e322cb5aef0e02a75651491aa7ed709716b13951
+  in_repo: false
+- path: sources/ilca7/anziam_laser_mast.txt
+  origin: text of anziam_laser_mast.pdf
+  by: ANZIAM Journal
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: b652c82f28242dbc78544234d0cd736bec04e693bd7b98a0e956d8418c8813f2
+  in_repo: false
+- path: sources/ilca7/commons_Laser_Standard_160588_01.jpg
+  origin: https://commons.wikimedia.org/wiki/File:Laser_Standard_160588_01.jpg
+  by: User:Etnoy
+  licence: CC BY-SA 3.0
+  retrieved: '2026-12-16'
+  sha256: 85f726a056b188959978eacc79de5fe04ba8efe8dadabec43743374b98e30f20
+  in_repo: true
+  camera: Canon PowerShot G2
+  focal_length_mm: 18.8
+  original_px:
+  - 801
+  - 1209
+- path: sources/ilca7/commons_Laser_sailboat_2495.jpg
+  origin: https://commons.wikimedia.org/wiki/File:Laser_sailboat_2495.jpg
+  by: Ahunt
+  licence: CC0
+  retrieved: '2026-12-16'
+  sha256: c93433b28bb6615ef1405607d12872ee5552bb2a90febe5a01e8312940ea5462
+  in_repo: true
+- path: sources/ilca7/commons_adler_2019_02.jpg
+  origin: https://commons.wikimedia.org/wiki/File:2019-04-07_-_Sailing_in_Adler_-_Photo_02.jpg
+  by: Voltmetro
+  licence: CC BY-SA 4.0
+  retrieved: '2026-12-21'
+  sha256: 08ec36bd7c51b08117ea2bace054af46be4ec1504526bd8b07addf0c84ace92b
+  in_repo: true
+  camera: COOLPIX L830
+  focal_length_mm: 136.0
+  original_px:
+  - 4608
+  - 3456
+- path: sources/ilca7/day_2017_oe_dinghy_performance.pdf
+  origin: https://strathprints.strath.ac.uk/59980/1/Day_OE_2017_Performance_prediction_for_sailing_dinghies.pdf
+  by: Day (2017), Performance prediction for sailing dinghies, Ocean Engineering (accepted manuscript; hull form from Day & Nixon 2014 optical measurement)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: cd68dc47b3fec8a286842345817bb90ceaf14d4c6368a9afebccac2a4e002d41
+  in_repo: false
+- path: sources/ilca7/day_2017_oe_dinghy_performance.txt
+  origin: text extracted from day_2017_oe_dinghy_performance.pdf
+  by: see origin
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: d996d6911059a49213fe0f27233b1781e98dd2b843fc443c002f020d5a932634
+  in_repo: false
+- path: sources/ilca7/forum_mast_step.md
+  origin: https://sailingforums.com/threads/mast-step-dimensions-and-repair.15632/
+  by: 'notes made for this project, from: Owners'' forum reports on the Laser mast step (anecdotal)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 296872e99d602e947595752e5059e51f50b216050d9826101ba18cb43d410e1e
+  in_repo: true
+- path: sources/ilca7/ilca7_photo_beam.jpg
+  origin: copied from sailrl_original_boats/artwork/reference; where it came from was not recorded
+  by: unknown
+  licence: unknown; not redistributed
+  retrieved: '2026-12-16'
+  sha256: 07eaa59c28c672ef7b8b84537526f13d3bbb08f7f6d5c731458cf76dbcad082b
+  in_repo: false
+- path: sources/ilca7/ilca7_photo_bow_quarter.jpg
+  origin: copied from sailrl_original_boats/artwork/reference; where it came from was not recorded
+  by: unknown
+  licence: unknown; not redistributed
+  retrieved: '2026-12-16'
+  sha256: feaca76f47ea5f089536b6597128d9d0e5c9f981e45e79483263471acf693abf
+  in_repo: false
+- path: sources/ilca7/ilca_class_rules_2020_worldsailing.pdf
+  origin: https://sailing.org/tools/documents/2020ILCAClassRules-[26057].pdf
+  by: ILCA Class Rules 2020 (World Sailing copy)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: 1e968bad341f0c81c44e74df536c4301dcabe2720643c08cf3426b67d438f532
+  in_repo: false
+- path: sources/ilca7/ilca_class_rules_2020_worldsailing.txt
+  origin: text extracted from ilca_class_rules_2020_worldsailing.pdf
+  by: see origin
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: eff0207d6ed0759271202c79b6386423a6f5913a27a34e682e94e8905abd61bb
+  in_repo: false
+- path: sources/ilca7/ilca_handbook_2024.pdf
+  origin: https://cdn.hunsail.hu/uploads/2023/12/ilca4_handbook-2024.pdf
+  by: ILCA 2024 Handbook (Constitution and Class Rules, Measurement Diagrams pp. 33-39 valid from 2023-08-21, Measurement ByLaw)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: e9b25f000a0096fd22af5f7fc48a79369a5076bd41240cdfa6811da08295f305
+  in_repo: false
+- path: sources/ilca7/ilca_handbook_2024.txt
+  origin: https://cdn.hunsail.hu/uploads/2023/12/ilca4_handbook-2024.pdf
+  by: ILCA 2024 Handbook (Constitution and Class Rules, Measurement Diagrams pp. 33-39 valid from 2023-08-21, Measurement ByLaw)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: e9c94803c850f9a1178d7c6b3b62b12fd6c16b680f63983b111f0c0e0aa3bfad
+  in_repo: false
+- path: sources/ilca7/ilca_measurement_bylaw-42.png
+  origin: https://cdn.hunsail.hu/uploads/2023/12/ilca4_handbook-2024.pdf
+  by: ILCA Class Rules Measurement Diagrams (pages of ilca_handbook_2024, rendered to PNG)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: 753a89537a52f2c530a8cf0b8ae5e85fc9fb4b10ec3ed29044261249b62326d3
+  in_repo: false
+- path: sources/ilca7/ilca_measurement_bylaw-43.png
+  origin: https://cdn.hunsail.hu/uploads/2023/12/ilca4_handbook-2024.pdf
+  by: ILCA Class Rules Measurement Diagrams (pages of ilca_handbook_2024, rendered to PNG)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: 9dcc08a54e1ba87d092d4a52d7b20aa2382601f12f952c52c3a41616c01b7f47
+  in_repo: false
+- path: sources/ilca7/ilca_rules_diagram_hull_p33.png
+  origin: https://cdn.hunsail.hu/uploads/2023/12/ilca4_handbook-2024.pdf
+  by: ILCA Class Rules Measurement Diagrams (pages of ilca_handbook_2024, rendered to PNG)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: 3b828a4e32f351e8c54f9a7f3508bc82a4eca40d7642ef3ccfed0df468529599
+  in_repo: false
+- path: sources/ilca7/ilca_rules_diagram_mk1_sail_p35.png
+  origin: https://cdn.hunsail.hu/uploads/2023/12/ilca4_handbook-2024.pdf
+  by: ILCA Class Rules Measurement Diagrams (pages of ilca_handbook_2024, rendered to PNG)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: ef045d8d5363996e909922e801216d9b13f2c7ffdab22540b30a9e37ca18da61
+  in_repo: false
+- path: sources/ilca7/ilca_rules_diagram_mk2_sail_p36.png
+  origin: https://cdn.hunsail.hu/uploads/2023/12/ilca4_handbook-2024.pdf
+  by: ILCA Class Rules Measurement Diagrams (pages of ilca_handbook_2024, rendered to PNG)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: dd5a020d998d5de0162643a341632d64117d3e1c9d6f4931aed87cc3de02c086
+  in_repo: false
+- path: sources/ilca7/ilca_rules_diagram_spars_foils_p34.png
+  origin: https://cdn.hunsail.hu/uploads/2023/12/ilca4_handbook-2024.pdf
+  by: ILCA Class Rules Measurement Diagrams (pages of ilca_handbook_2024, rendered to PNG)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: 4bb79af49d09aa6b1b8ec0565cb8460cfbfcb134adc8f5fa0310d19333327034
+  in_repo: false
+- path: sources/ilca7/lindstrand_peter_2014_chalmers_msc.pdf
+  origin: https://odr.chalmers.se/items/eb4167c0-4e0c-47cb-bf3e-3360c56d8bda
+  by: Peter & Lindstrand Levin (2014), CFD prediction of the effect of heel and trim on the resistance of an Olympic dinghy, MSc thesis, Chalmers (3D-scanned Laser
+    hull; hydrostatics from Orca3D)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: 149a04f3caaf30ecaa38b9f85d893669b4bf3ea57139e1d17e9830f6b0dc6f76
+  in_repo: false
+- path: sources/ilca7/lindstrand_peter_2014_chalmers_msc.txt
+  origin: text extracted from lindstrand_peter_2014_chalmers_msc.pdf
+  by: see origin
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: 56348b3719d0be357e844a05f2a6768faae821bbefadf84ee3f0409551c05129
+  in_repo: false
+- path: sources/ilca7/magnander_2022_msc.pdf
+  origin: https://zenodo.org/records/7864730
+  by: Gustaf Magnander, Chalmers
+  licence: CC BY 4.0
+  retrieved: '2026-12-21'
+  sha256: 407f81143ee1a42cc83e890c3a20ecfdca4334e9b8d1d649c1ba08dc26bf6389
+  in_repo: true
+- path: sources/ilca7/magnander_larsson_2023_jst.pdf
+  origin: https://research.chalmers.se/publication/546299/file/546299_Fulltext.pdf
+  by: Magnander & Larsson (2023), Wind-Tunnel Investigation of the ILCA 7 MKII Sail in Downwind Conditions, J. Sailing Technology 8(1) 118-142, doi 10.5957/jst/2023.8.7.118
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: 156b6865a48cdc782b8e0c1de808c220e377e3b14b6bdcff6936458d8173223c
+  in_repo: false
+- path: sources/ilca7/magnander_larsson_2023_jst.txt
+  origin: text extracted from magnander_larsson_2023_jst.pdf
+  by: see origin
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: 77cb9779e80f6692ce1711c1a6c4e214c1c31f5671407fbbfbeaaa78fae56574
+  in_repo: false
+- path: sources/ilca7/mast_bend_tests.md
+  origin: the documents named in the file
+  by: notes made for this project
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-21'
+  sha256: e9cfda5e92d6c95397bcd5ca03b61c916abf779a41487ab5a7461370b4671475
+  in_repo: true
+- path: sources/ilca7/ovington_ilca_boat.md
+  origin: https://ovingtonboats.com/ilca-boat/
+  by: 'notes made for this project, from: Ovington Boats (ILCA builder), ILCA boat specifications'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 3d3c988331d2463fa9e7afb811c28d1e0f233df74148987b175c6cb5fdecd768
+  in_repo: true
+- path: sources/ilca7/ussailing_ilca_profile.md
+  origin: https://www.ussailing.org/one-design-profile/international-laser-class-association-of-north-america/
+  by: 'notes made for this project, from: US Sailing one-design profile, ILCA North America'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 74609fa850d28dedb56342645534128b7f104589251dd6c57ffa3237e2e1b3a3
+  in_repo: true
+- path: sources/ilca7/wikimedia_laser_dinghy.svg
+  origin: https://commons.wikimedia.org/wiki/File:Laser_dinghy.svg
+  by: Wikimedia Commons "Laser dinghy.svg" (Gustavb, 2006; side view, MKI sail; not stated to be to scale)
+  licence: see the Commons page
+  retrieved: '2026-12-16'
+  sha256: 067ce9c07da85cd04abb0ececcfab3c4a328fe29bb45d1e455220358f03934aa
+  in_repo: true
+- path: sources/ilca7/wikimedia_laser_dinghy_svg.md
+  origin: https://commons.wikimedia.org/wiki/File:Laser_dinghy.svg
+  by: 'notes made for this project, from: Wikimedia Commons "Laser dinghy.svg" (Gustavb, 2006; side view, MKI sail; not stated to be to scale)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: cf66bc750caf0219211b84ba670e5cfe785af338b0fe42bd5514cf652b632315
+  in_repo: true
+- path: sources/ilca7/wikipedia_ilca_dinghy.md
+  origin: https://en.wikipedia.org/wiki/ILCA_(dinghy)
+  by: 'notes made for this project, from: Wikipedia, ILCA (dinghy)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: c768426e89207347091a3765a7578cd4f97c7f7ccd7dd67891e8d0bacbee3202
+  in_repo: true
+- path: sources/j105/boat_specs_page.txt
+  origin: https://www.boat-specs.com/sailing/sailboats/j-boats/j-105-standard (text)
+  by: boat-specs.com
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: 2f107096bf8c2e92841d2cc95e55c43b3282598e82137ce70d98ecacb79c3346
+  in_repo: false
+- path: sources/j105/commons_J105spin.jpg
+  origin: https://commons.wikimedia.org/wiki/File:J105spin.jpg
+  by: Jeff Johnstone
+  licence: Copyrighted free use
+  retrieved: '2026-12-16'
+  sha256: 68b7e9a1ce416a4e33163c08262c7029933e715fb2905e541336593975e12595
+  in_repo: true
+- path: sources/j105/commons_stockholm_009.jpg
+  origin: https://commons.wikimedia.org/wiki/File:Cruiseship_route_from_Stockh_thru_archipelago_009.JPG
+  by: Bin im Garten
+  licence: CC BY-SA 3.0
+  retrieved: '2026-12-21'
+  sha256: 594e757ca0c68a1b61066c8a096c324979a0251387ae2df6c921e01fbd89a2b1
+  in_repo: true
+  camera: Canon EOS 450D
+  focal_length_mm: 135.0
+  original_px:
+  - 2848
+  - 4272
+- path: sources/j105/commons_stockholm_010.jpg
+  origin: https://commons.wikimedia.org/wiki/File:Cruiseship_route_from_Stockh_thru_archipelago_010.JPG
+  by: Bin im Garten
+  licence: CC BY-SA 3.0
+  retrieved: '2026-12-21'
+  sha256: efd1e57d16bcea1e7551d39d561b756346275aa894a9f63a03ff03985fbd959e
+  in_repo: true
+  camera: Canon EOS 450D
+  focal_length_mm: 95.0
+  original_px:
+  - 2848
+  - 4272
+- path: sources/j105/j105_class_rules_2026.pdf
+  origin: https://j105.org/wp-content/uploads/2025/12/Class-Rules-2026-final.pdf
+  by: J/105 Class Association rules, effective 2026-01-01
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: c9f9d404dfed78f882855e3c12eaf958654300eefe425c49ce6a47cbf14790bc
+  in_repo: false
+- path: sources/j105/j105_photo_downwind_stern.jpg
+  origin: copied from sailrl_original_boats/artwork/reference; where it came from was not recorded
+  by: unknown
+  licence: unknown; not redistributed
+  retrieved: '2026-12-16'
+  sha256: d0a55572a3394ddc1e7588ca221438a1a286c1143add752a6ca13e4ea0a3b37f
+  in_repo: false
+- path: sources/j105/j105_photo_upwind_beam.jpg
+  origin: copied from sailrl_original_boats/artwork/reference; where it came from was not recorded
+  by: unknown
+  licence: unknown; not redistributed
+  retrieved: '2026-12-16'
+  sha256: 4b6eb4c06c6118b49301c1b4b8b3389b6ee8a8ecf72669e5e9c86500f3de2a13
+  in_repo: false
+- path: sources/j105/jboats_deck.png
+  origin: https://www.jboats.com/j105-tech-specs
+  by: J/Boats J/105 profile and deck drawings (images on the tech-specs page)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: fe3d02b84ed1eeac131a24568910b79e058866b347ea727bf93adbb9bdcc37d8
+  in_repo: false
+- path: sources/j105/jboats_profile.png
+  origin: https://www.jboats.com/j105-tech-specs
+  by: J/Boats J/105 profile and deck drawings (images on the tech-specs page)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: a25cdc2ff4a9051db8973db1f3f317c45da18746e40ec47f5ec1cd6b3e0d12ed
+  in_repo: false
+- path: sources/j105/jboats_tech_specs_page.txt
+  origin: https://www.jboats.com/j105-tech-specs (text)
+  by: J/Boats, Inc.
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: 9f6cba3f70266604185e9408d0f2facc61fdebd0d4acfcb6165dad07abe4f52e
+  in_repo: false
+- path: sources/j105/jboats_world_sailing_2020.pdf
+  origin: https://www.sailing.org/tools/documents/JBoats-[26004].pdf
+  by: J/Boats, Inc.
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: 9d076567e6ec82c84c45366e272ceaa21f6088d23e42279f3c4501480044c278
+  in_repo: false
+- path: sources/j105/jboats_world_sailing_2020_p55_drawing.jpg
+  origin: image on p. 55 of jboats_world_sailing_2020.pdf
+  by: J/Boats, Inc.
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: 9af98aafacd2c6eaeedd3af7806cfbbb84c9b9a7c94fa36dbdd5a4223cbcc04a
+  in_repo: false
+- path: sources/j105/jboats_world_sailing_2020_p60-75.txt
+  origin: text of pp. 60-75 of jboats_world_sailing_2020.pdf
+  by: J/Boats, Inc.
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: 38067353cfaa3e41bee1a932f6105c1db10c5387832531c43100d0f1def6e069
+  in_repo: false
+- path: sources/j105/new_documents_2026-12-21.md
+  origin: the documents named in the file
+  by: notes made for this project
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-21'
+  sha256: f878ce53e704f5eb5833c7718537a90c67fcf90f948d177194a8dbdd1cda50ad
+  in_repo: true
+- path: sources/j105/northsails_tuning_guide_page.txt
+  origin: https://www.northsails.com/blogs/north-sails-blog/j105-tuning-guide (text)
+  by: North Sails
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: bb29794d1ace6dac8a0b93dff7afd2bc86e82a1db87052e59625a0df83f33f56
+  in_repo: false
+- path: sources/j105/orc_od_2026_02920004HP9.md
+  origin: https://data.orc.org/public/WPub.dll/CC/02920004HP9
+  by: 'notes made for this project, from: ORC One Design International Certificate 2026, J-105 class sample (ORC Ref 02920004HP9)'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-16'
+  sha256: 283bea30795fea4e343cd100c7aa6a9c03a6fdd511a16b2ba5859e2dbc8ba0af
+  in_repo: true
+- path: sources/j105/rudder_offsets.pdf
+  origin: https://archive.j105.org/docs/rudder.pdf
+  by: J/105 class official rudder offsets (J/Boats, 2002-05-14)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: fc90d572be7ae755a6f03630d49b65de565f485df94930a9a58760b9fb180ff2
+  in_repo: false
+- path: sources/j105/shoal_keel_offsets.pdf
+  origin: https://archive.j105.org/docs/shoalkeel.pdf
+  by: J/105 class official shoal keel offsets (J/Boats, 2002-05-14)
+  licence: terms do not clearly allow redistribution
+  retrieved: '2026-12-16'
+  sha256: 111d7778f9a487742c14abc40d1368a92eb69ee609535fe89da3e2e2aec2fd50
+  in_repo: false
+- path: sources/j105/uk_sailmakers_trim_guide.pdf
+  origin: https://archive.j105.org/fleet17/TuningGuides/UK-J105-Trim%20Guide.pdf
+  by: UK Sailmakers
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: 59f8534e4949ec9e46b5a55a8ca5c6b4a6734bdc399c25b21596cd6b8db12b7c
+  in_repo: false
+- path: sources/j105/uk_sailmakers_trim_guide.txt
+  origin: text of uk_sailmakers_trim_guide.pdf
+  by: UK Sailmakers
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: 1f104808241e833eb8d27a51cbfe6a2888242c693f310ec97ca8b6774010658c
+  in_repo: false
+- path: sources/commons_candidates_2026-12-21.json
+  origin: https://commons.wikimedia.org (categories J/105, Laser with Standard rigging, SailGP yachts, Paris 2024)
+  by: list made for this project
+  licence: metadata; each photo's own licence is listed
+  retrieved: '2026-12-21'
+  sha256: 9c67ff9a8e5936bbf220e703ddc48d6f6b8c4e5f78917649b4a720ad257cb667
+  in_repo: true
+- path: sources/j105/commons_stockholm_011.jpg
+  origin: https://commons.wikimedia.org/wiki/File:Cruiseship_route_from_Stockh_thru_archipelago_011.JPG
+  by: Bin im Garten
+  licence: CC BY-SA 3.0
+  retrieved: '2026-12-21'
+  sha256: c97ad2409d4dd4b4d5844777b5386e62090bd8b1d7ac1cdae72381dd8b8e89c7
+  in_repo: true
+  camera: Canon EOS 450D
+  focal_length_mm: 95.0
+  original_px:
+  - 2848
+  - 4272
+- path: sources/ilca7/commons_laser_1_e5900.jpg
+  origin: https://commons.wikimedia.org/wiki/File:Laser_(1).JPG
+  by: CaptainHaddock (assumed by Commons)
+  licence: CC BY-SA 3.0
+  retrieved: '2026-12-21'
+  sha256: 8e7c0de0175cb82083d6617d26936b46745d0f8d2ac76ebc7542dcceb53f69c1
+  in_repo: true
+  camera: E5900
+  focal_length_mm: 19.1
+  original_px:
+  - 1836
+  - 2238
+- path: sources/f50/commons_nyc_usa_1_a7r3.jpg
+  origin: https://commons.wikimedia.org/wiki/File:SAILGP_American_Team-1.jpg
+  by: Steven Pisano
+  licence: CC BY 2.0
+  retrieved: '2026-12-21'
+  sha256: 728807d66b6b67b481478ca3e85c4a2236361db721cd01d80fb48776b0eeb515
+  in_repo: true
+  camera: ILCE-7RM3
+  focal_length_mm: 282.0
+  original_px:
+  - 3000
+  - 1958
+- path: sources/f50/commons_nyc_usa_2_a7r3.jpg
+  origin: https://commons.wikimedia.org/wiki/File:SAILGP_American_Team-2.jpg
+  by: Steven Pisano
+  licence: CC BY 2.0
+  retrieved: '2026-12-21'
+  sha256: 54891ad56e0b0771f5a55a216d08de8098fbaf24f8f2254bd7239f51ec678664
+  in_repo: true
+  camera: ILCE-7RM3
+  focal_length_mm: 200.0
+  original_px:
+  - 3000
+  - 2001
+- path: sources/f50/commons_nyc_jpn_1_a7r3.jpg
+  origin: https://commons.wikimedia.org/wiki/File:SAILGP_Japanese_Team-1.jpg
+  by: Steven Pisano
+  licence: CC BY 2.0
+  retrieved: '2026-12-21'
+  sha256: 988a647a60efa939ea531b4d1bc15510e49736353bc971bd57914a5826873714
+  in_repo: true
+  camera: ILCE-7RM3
+  focal_length_mm: 374.0
+  original_px:
+  - 3000
+  - 2001
+- path: sources/f50/commons_nyc_jpn_2_a7r3.jpg
+  origin: https://commons.wikimedia.org/wiki/File:SAILGP_Japanese_Team-2.jpg
+  by: Steven Pisano
+  licence: CC BY 2.0
+  retrieved: '2026-12-21'
+  sha256: 19f2d751fa486d0d6875441f18b75c8eee4a44fce5c568e7c47c36b2947c0d37
+  in_repo: true
+  camera: ILCE-7RM3
+  focal_length_mm: 266.0
+  original_px:
+  - 3000
+  - 2001
+- path: sources/f50/commons_sf2023_3491.jpg
+  origin: https://commons.wikimedia.org/wiki/File:SailGP_Season_3_Grand_Final_-_San_Francisco_-_May_2023_(3491).jpg
+  by: Gregory Varnum
+  licence: CC BY-SA 4.0
+  retrieved: '2026-12-21'
+  sha256: 54f79be0f7ba05356eec6f919468d279f6ff1512bc4a1a47e1c991901faee2ce
+  in_repo: true
+  camera: X-T20
+  focal_length_mm: 230.0
+  original_px:
+  - 5384
+  - 3589
+- path: sources/f50/commons_sf2023_3188.jpg
+  origin: https://commons.wikimedia.org/wiki/File:SailGP_Season_3_Grand_Final_-_San_Francisco_-_May_2023_(3188).jpg
+  by: Gregory Varnum
+  licence: CC BY-SA 4.0
+  retrieved: '2026-12-21'
+  sha256: bbe117793ff282722a6fcbb0abcf5999c6930f88c614ab03eefed7e36d58c6ca
+  in_repo: true
+  camera: X-T20
+  focal_length_mm: 230.0
+  original_px:
+  - 2186
+  - 3279
+- path: sources/f50/tomlinson_turnock_prince_csys.pdf
+  origin: https://eprints.soton.ac.uk/469573/1/CSYS_Paper_Tomlinson_Turnock_Prince.pdf
+  by: Birch-Tomlinson, Turnock, Prince (24th Chesapeake Sailing Yacht Symposium, 2022)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: 576ee006eeacefc3debc71ff8c7712a6eab09c8e9b5327cb8dd2b5bd6d810b2a
+  in_repo: false
+  notes: downloaded by the project's owner
+- path: sources/f50/tomlinson_turnock_prince_csys.txt
+  origin: https://eprints.soton.ac.uk/469573/1/CSYS_Paper_Tomlinson_Turnock_Prince.pdf
+  by: Birch-Tomlinson, Turnock, Prince (24th Chesapeake Sailing Yacht Symposium, 2022)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-21'
+  sha256: 181f3112b78643d56888e232115775f600380b25d6ed6a992fc12de645390191
+  in_repo: false
+  notes: text extracted with pdftotext

@@ -119,7 +119,7 @@ def meshes(boat) -> dict:
         a = np.radians(-boat.heel) if getattr(boat, "heel", 0) else 0.0
         up = np.array([0, -np.sin(a), np.cos(a)])
         foot = np.asarray(boat.points["wing_foot"], float)
-        for kind, hs in (("seam", w["ribs"]), ("batten", w["joints"])):
+        for kind, hs in (("seam", w["ribs"]), ("batten", boat.spec.q("wing.flap_joints"))):
             m = [b for h in hs for part in ("wing", "flap") for b in _band(boat.solids[part], foot + h * up, up,
                                                                            0.03 if kind == "seam" else 0.07, 0.012)]
             out[f"{kind}s_wing"] = (trimesh.util.concatenate(m), MATERIAL[kind])

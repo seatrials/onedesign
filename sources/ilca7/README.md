@@ -17,4 +17,4 @@
 | ilca7_photo_beam.jpg, ilca7_photo_bow_quarter.jpg | photos copied from sailrl_original_boats/artwork/reference (their origin and licence are not recorded there) | sailrl repo |
 
 Not obtained: Pennanen et al. (2016) Procedia Eng. 147 and Day & Nixon (2014) RINA IJSCT (both returned HTTP 403);
-Lindstrand Levin & Larsson (2017) Ocean Eng.; Magnander (2022) MSc thesis; any official hull offsets or lines plan.
+Lindstrand Levin & Larsson (2017) Ocean Eng.; any official hull offsets or lines plan.

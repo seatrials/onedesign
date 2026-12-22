@@ -103,6 +103,11 @@ The per-class report checks the J/105 on 17 independent checks. It passes 16; th
 
 A side-by-side comparison of the three classes with every source is in `docs/comparison/index.html`. Open it in a browser.
 
+Every number, with its source, and every source file, with its origin, licence and checksum, is listed in
+[docs/PROVENANCE.md](docs/PROVENANCE.md). The points picked on drawings and photographs are kept as scripts in
+[sources/measurements](sources/measurements/README.md). `python -m onedesign.provenance` checks that nothing is missing.
+Documents that may not be redistributed are listed there but not included.
+
 ## Feedback wanted
 
 - Do the boats look right to someone who sails them? Check the hull shape, rig proportions, sail shapes and trim.
@@ -158,6 +163,8 @@ bare = j105.build("upwind", crew=False)
 ```
 src/onedesign/data/<class>/   class.yaml (sourced numbers, configurations, crew), lines.yaml (traced drawings)
 sources/<class>/              the sources themselves: PDFs, drawings, transcribed pages, photos
+sources/index.yaml            every source file: origin, licence, date, checksum
+sources/measurements/         the readings taken from drawings and photos, as scripts
 src/onedesign/geometry/       hull lines, foils, sails (with sail controls), rigging, crew, mesh helpers
 src/onedesign/boats/          one builder per class (and checks for the J/105)
 src/onedesign/hydrostatics.py volumes, waterplanes, wetted area, GM

@@ -226,3 +226,25 @@ def test_crew_follows_heel():
     h = b.heeled(10)
     c0, c1 = b.crew["sailor"].centre, h.crew["sailor"].centre
     assert c1[2] > c0[2]          # windward (-y) side rises when heeled to leeward
+
+
+def test_f50_wing_has_four_flaps():
+    """Five control arms, four flaps: the flap's angle breaks at the joints and nowhere else."""
+    kw = dict(crew=False)
+    spec = f50.build("foiling_upwind", **kw).spec
+    joints = spec.q("wing.flap_joints")
+    assert len(joints) + 1 == spec.q("wing.flap_segments") == 4
+    even = f50.build("foiling_upwind", trim=dict(flap=[16.0, 10.0]), **kw)
+    span = spec.q("wing.heights")["w24"]
+    five = f50.build("foiling_upwind", trim=dict(flap=[16.0] + [16.0 - 6.0 * h / span for h in joints] + [10.0]), **kw)
+    assert np.allclose(even.solids["flap"].vertices, five.solids["flap"].vertices, atol=1e-6)   # five in line = two
+    bent = f50.build("foiling_upwind", trim=dict(flap=[16.0, 16.0, 16.0, 16.0, 0.0]), **kw)
+    flat = f50.build("foiling_upwind", trim=dict(flap=[16.0, 16.0]), **kw)
+    a = np.radians(-even.heel) if getattr(even, "heel", 0) else 0.0
+    up = np.array([0, -np.sin(a), np.cos(a)])
+    d = np.linalg.norm(bent.solids["flap"].vertices - flat.solids["flap"].vertices, axis=1)
+    h = (flat.solids["flap"].vertices - flat.points["wing_foot"]) @ up
+    assert d[h < joints[-1] + 0.01].max() < 1e-6 < d[h > joints[-1] + 1.0].max()                # only the top flap moved
+    assert bent.solids["flap"].is_watertight
+    with pytest.raises(ValueError):
+        f50.build("foiling_upwind", trim=dict(flap=[1.0, 2.0, 3.0]), **kw)

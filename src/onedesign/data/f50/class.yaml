@@ -94,6 +94,16 @@ sources:
     url: https://www.yachtingworld.com/extraordinary-boats/sailgp-f50-board-sailing-equivalent-formula-1-racecar-122851
     files: [sources/f50/yachtingworld_2019_f50.md]
     accessed: 2026-12-16
+  tomlinson_2022:
+    title: Birch-Tomlinson, Turnock and Prince (2022), Wingsail Profile Optimisation Using Computationally Efficient Methods, CSYS (F50 24 m wing)
+    url: https://eprints.soton.ac.uk/469573/1/CSYS_Paper_Tomlinson_Turnock_Prince.pdf
+    files: [sources/f50/tomlinson_turnock_prince_csys.pdf]
+    accessed: 2026-12-21
+  commons_f50_photos:
+    title: Wikimedia Commons photographs of F50s with lens data (New York 2019, San Francisco 2023), measured
+    url: https://commons.wikimedia.org/wiki/Category:SailGP_yachts
+    files: [sources/f50/commons_nyc_usa_1_a7r3.jpg, sources/f50/commons_nyc_jpn_1_a7r3.jpg, sources/f50/commons_nyc_jpn_2_a7r3.jpg, sources/f50/commons_sf2023_3491.jpg, sources/f50/commons_sf2023_3188.jpg, sources/f50/commons_images.md, sources/measurements/f50_hull_width.py, sources/measurements/f50_wing_joints.py]
+    accessed: 2026-12-21
   commons_drawing:
     title: Wikimedia Commons "F50 Catamaran.png" (user Mozzie, 2019, CC BY-SA 4.0), side-view line drawing, bow right
     url: https://commons.wikimedia.org/wiki/File:F50_Catamaran.png
@@ -149,6 +159,10 @@ quantities:
     note: >-
       Greatest width of one hull. No source; the same as fleet-wind-shadow's estimate, kept because no photo or
       drawing gives a plan view. Would be replaced by an AC Class Rule hull IGES/offset file or a plan photo.
+      Three end-on photos (2026-12-21) fit a hull about 0.5 to 0.6 m wide better. They show the half width near the
+      transom only, and lean on the board and rudder being on the hull's centreplane. The value has not been changed.
+    alternatives:
+      - {value: 0.48, source: commons_f50_photos, note: "f50_hull_width.py, with hull.beam_platform; 0.60 fits nearly as well, 0.90 worse"}
   hull.centre_y:
     value: 3.785
     unit: m
@@ -373,6 +387,7 @@ quantities:
       scaling gives 5.38 m. On the Sassnitz photo the wing's foot spans 4.1 m, foreshortened by the wing's angle.
     alternatives:
       - {value: 5.38, source: commons_drawing, note: isotropic scale}
+      - {value: 4.9, source: tomlinson_2022, note: "'maximum chord length of 4.9 m', the largest anywhere on the wing"}
   wing.tip_chord:
     value: 2.04
     unit: m
@@ -388,15 +403,28 @@ quantities:
       Chord of the main (front) element over the wing chord: 0.476 at the foot, 0.480 mid-span, 0.452 at the tip on the
       drawing; 0.47 on the Sassnitz photo (main 96 px, flap 107 px). Two elements chordwise ("two-element wingsail",
       wikipedia_f50).
+    alternatives:
+      - {value: 0.5, source: tomlinson_2022, note: "'an equal chord distribution between the leading and trailing elements'; the flap turns about 90 % of the main element's chord"}
   wing.flap_segments:
-    value: 3
+    value: 4
     unit: ""
-    kind: drawing
-    source: commons_drawing
+    kind: published
+    source: tomlinson_2022
     note: >-
-      The flap is split spanwise into three segments, twisted separately; division lines on the drawing at 8.5 m and
-      16.8 m above the foot (24 m wing). Agrees with the AC50 ("the three flap elements that form the trailing edge",
-      seahorse_2017).
+      The 24 m wing's flap is split spanwise into four: "5 hydraulic control arms that control 4 trailing edge flaps",
+      and two photos of 2023 show the same. Five arms for four flaps is read as one at the foot, one at each joint and
+      one at the tip, so the flap's angle is continuous across the joints and changes evenly between them: a
+      configuration's trim.flap is either [foot, tip] or the five arms' angles, foot to tip.
+    alternatives:
+      - {value: 3, source: commons_drawing, note: "division lines 8.5 and 16.8 m above the foot; like the AC50, 'the three flap elements that form the trailing edge' (seahorse_2017)"}
+  wing.flap_joints:
+    value: [6.9, 12.7, 18.4]
+    unit: m
+    kind: estimate
+    source: commons_f50_photos
+    note: >-
+      Heights above the foot of the 24 m wing of the joints between its four flaps, read on two photos of different
+      boats that agree within 0.1 m (sources/measurements/f50_wing_joints.py). A dimensioned drawing would replace them.
   wing.slot_max:
     value: 0.060
     unit: m
@@ -475,14 +503,13 @@ quantities:
       shrouds reach the hulls' decks about abreast of the wing step; sizes
       (fibre stays) are ESTIMATES. SailGP does not publish a rig plan.
   wing.structure:
-    value: {joints: [8.49, 16.77], ribs: [1.2, 2.4, 3.6, 4.8, 6.0, 7.2, 9.6, 10.8, 12.0, 13.2, 14.4, 15.6, 18.0, 19.2, 20.4, 21.6, 22.8]}
+    value: {ribs: [1.2, 2.4, 3.6, 4.8, 6.0, 8.4, 9.6, 10.8, 12.0, 14.4, 15.6, 16.8, 19.2, 20.4, 21.6, 22.8]}
     unit: m
     kind: estimate
     source: commons_drawing
     note: >-
-      For renders only. Heights above the foot of the 24 m wing. The joints between its segments are the drawing's flap
-      divisions (lines.yaml flap_divisions_y), which the photos show across the main element too; the ribs' spacing
-      (1.2 m) is an estimate.
+      For renders only. Heights of the ribs above the foot of the 24 m wing; their spacing (1.2 m) is an estimate, less
+      those next to a joint. The joints (wing.flap_joints) are drawn too, across the main element as the photos show.
   sails.structure:
     value: {jib: {seams: [[[0.125,0.00],[0.125,1.00]],[[0.250,0.00],[0.250,1.00]],[[0.375,0.00],[0.375,1.00]],[[0.500,0.00],[0.500,1.00]],[[0.625,0.00],[0.625,1.00]],[[0.750,0.00],[0.750,1.00]],[[0.875,0.00],[0.875,1.00]]]}}
     unit: ""
@@ -531,7 +558,8 @@ quantities:
     note: "'Crew weight limit: 438 kilograms' (5 crew, 2018). Not re-published for six crew; ROCKWOOL writes '483 kg of crew bodyweight' (2023)."
 
 # Standard ways of sailing the boat (estimates except where noted). trim: the angle of each element's chord from the
-# centreline at its foot and at its head, deg (wing: the main element; flap: flap deflection from the main element).
+# centreline at its foot and at its head, deg (wing: the main element; flap: flap deflection from the main element, or
+# five angles, one for each control arm, foot to tip: wing.flap_segments).
 configurations:
   foiling_upwind:
     wing: w24

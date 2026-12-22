@@ -89,5 +89,5 @@ sailrl (sailrl/boats/cfd_geometry.py F50_CFD, sailrl/cinema/f50.py) copies these
 | classes.py comment "beam 8.8 m including foils (F50); AC50 beam 8.47 m, wing area 100 m2, mast height 23.6 m" | AC50 wing 106.5 m2 (Seahorse); Wikipedia's infobox gives 100 m2 without a rule citation | Seahorse quotes the rule figures |
 | sailrl cinema `crew: 5` | 6 since 2023 (Wikipedia), 5 at launch | |
 
-Things fleet-wind-shadow did not model that the sources add: wing main element / flap split at 0.48 chord with three
+Things fleet-wind-shadow did not model that the sources add: wing main element / flap split at 0.48 chord with four
 flap segments; slot <= 60 mm; modular wing heights; sailing weight 2400 kg and LCG 6.1-6.4 m forward of the transom.

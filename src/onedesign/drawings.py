@@ -168,6 +168,7 @@ def _j105(out):
         *_point("bowsprit tip, extended", b.points["bowsprit_tip"][[0, 2]], xz([P["bowsprit"]["tip"]])[0], "ORC rig dimensions",
                 "not shown in the figure: the model's sprit is retracted upwind"),
     ]
+    rows[-1].update(basis="photographs and the larger drawing", why="photographs of three boats and J/Boats' larger drawing all put it 0.1 to 0.2 m below this one")
     _comp(out, "J/105", "Profile over the J/Boats profile drawing", P["image"], lay,
           "Scaled from LOA. Sails sheeted to the centreline. The image stops just above the boom, so it says nothing "
           "about the upper rig. The dashed line is the model's design waterline.", rows)

@@ -7,7 +7,7 @@ Sources by part:
                 section (estimate: the standard keel's offsets are not published); bulb width: estimate
   rudder        the class official rudder offsets, placed by the profile drawing
   rig           mast placed by J (published) and raked as drawn; section from the ORC certificate; boom height
-                BAS (ORC); bowsprit end at TPS (ORC) and the drawn height
+                BAS (ORC); bowsprit end at TPS (ORC), its height and the tube's line from photos
   sails         main and jib: class rule maxima (= the ORC class sample's measurements); spinnaker: the ORC
                 class sample's; cambers and trims: estimates
 """
@@ -512,11 +512,14 @@ def build(configuration: str = "upwind", k: float | None = None, fit: bool = Tru
                 ellipse=[[bd / 2, 0.04]] * 3, heading=[0, 0, 1])
 
     x_mf = rig.x_mast_front_sheer
-    sprit_tip = np.array([x_mf + spec.q("rig.TPS"), 0, float(L.sprit["tip"][1])])
+    ax = spec.q("rig.bowsprit_axis")
+    sprit_tip = np.array([x_mf + spec.q("rig.TPS"), ax["tip_y"], ax["tip_z"]])
     solids = {"hull": hull, "mast": mast, "boom": boom}
     if "spinnaker" in cfg["sails"]:
         sails_out["spinnaker"], plans["spinnaker"] = _sail_spinnaker(spec, rig, sprit_tip, trims["spinnaker"], cam["spinnaker"])
-        sprit_root = np.array([L.loa - 1.6, 0, float(lines.top(L.loa - 1.6)) + 0.05])
+        # out of the starboard topsides; carried on aft inside the bow so that it overlaps the hull
+        sprit_exit = np.array(ax["exit"], float)
+        sprit_root = sprit_exit + (sprit_exit - sprit_tip) * 1.2 / (sprit_tip[0] - sprit_exit[0])
         solids["bowsprit"] = tube(np.vstack([sprit_root, 0.5 * (sprit_root + sprit_tip), sprit_tip]),
                                   spec.q("rig.bowsprit_diameter") / 2, n=12)
 

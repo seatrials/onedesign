@@ -4,18 +4,18 @@
   "boat": "j105",
   "configuration": "downwind_a2",
   "tack": "starboard",
-  "heel_deg": 4.5,
+  "heel_deg": 5.5,
   "camera": {
    "position": [
-    5.09,
-    -32.21,
-    1.28
+    5.58,
+    -32.43,
+    1.25
    ],
-   "yaw_deg": 88.1,
+   "yaw_deg": 88.9,
    "pitch_deg": 2.2,
-   "roll_deg": 0.0,
-   "fov_x_deg": 22.76,
-   "distance_m": 31.5
+   "roll_deg": -0.1,
+   "fov_x_deg": 22.66,
+   "distance_m": 31.8
   },
   "checks": {
    "boom_end": {
@@ -24,10 +24,10 @@
      204
     ],
     "model_px": [
-     86.6,
-     194.7
+     87.3,
+     193.1
     ],
-    "miss_px": 32.0
+    "miss_px": 33.2
    },
    "spinnaker_clew": {
     "photo_px": [
@@ -35,24 +35,24 @@
      128
     ],
     "model_px": [
-     296.5,
-     129.2
+     290.5,
+     129.9
     ],
-    "miss_px": 21.6
+    "miss_px": 15.6
    }
   },
   "vang_fit": {
    "vang_deg": 9.98,
-   "off_line_px": 7.9,
+   "off_line_px": 9.5,
    "photo_px": [
     56,
     204
    ],
    "model_px": [
-    86.6,
-    194.7
+    87.3,
+    193.1
    ],
-   "boom_length_photo_over_model": 1.157,
+   "boom_length_photo_over_model": 1.162,
    "controls": {
     "mast_bend": 0.0,
     "boom_angle": -1.29,
@@ -80,18 +80,18 @@
     "outhaul": 0.3
    }
   },
-  "metres_per_px": 0.022,
+  "metres_per_px": 0.0222,
   "fit": {
    "rms_px": 6.7,
-   "max_px": 11.4,
+   "max_px": 10.8,
    "errors": {
-    "transom_top_stbd": 3.2,
-    "stem_head": 8.8,
-    "bow_wl": 11.4,
-    "bowsprit_tip": 1.8,
-    "main_tack": 2.4
+    "transom_top_stbd": 3.6,
+    "stem_head": 8.5,
+    "bow_wl": 10.8,
+    "bowsprit_tip": 3.3,
+    "main_tack": 3.3
    },
-   "rms_pct_of_width": 1.17
+   "rms_pct_of_width": 1.16
   },
   "photo": {
    "file": "sources/j105/commons_J105spin.jpg",
@@ -108,15 +108,15 @@
   "heel_deg": -7.9,
   "camera": {
    "position": [
-    -61.3,
-    -53.73,
-    1.45
+    -60.38,
+    -53.02,
+    1.41
    ],
-   "yaw_deg": 33.4,
+   "yaw_deg": 33.3,
    "pitch_deg": 3.3,
    "roll_deg": 0.1,
-   "fov_x_deg": 22.94,
-   "distance_m": 86.8
+   "fov_x_deg": 23.29,
+   "distance_m": 85.7
   },
   "checks": {},
   "vang_fit": null,
@@ -136,16 +136,16 @@
   },
   "metres_per_px": 0.0392,
   "fit": {
-   "rms_px": 4.9,
-   "max_px": 9.1,
+   "rms_px": 4.4,
+   "max_px": 8.2,
    "errors": {
-    "masthead": 0.5,
-    "transom_top_port": 1.6,
-    "stem_head": 3.3,
-    "bowsprit_tip": 5.0,
-    "mast_coachroof": 9.1
+    "masthead": 0.4,
+    "transom_top_port": 2.1,
+    "stem_head": 4.2,
+    "bowsprit_tip": 2.3,
+    "mast_coachroof": 8.2
    },
-   "rms_pct_of_width": 0.55
+   "rms_pct_of_width": 0.48
   },
   "photo": {
    "file": "sources/j105/j105_photo_downwind_stern.jpg",

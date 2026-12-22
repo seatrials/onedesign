@@ -81,7 +81,10 @@ def _wing(spec, li, step_x, foot_z, trim, flap, n=26):
     zt, xt = line("trailing_edge")
     zh, xh = line("element_split")
     tc = spec.q("wing.section_t_over_c")
+    # sections evenly up the span, with one at each joint between flaps, where the flap's twist may change
     zs = np.linspace(foot_z + 0.02, foot_z + spec.q("wing.heights")["w24"] - 0.02, n)
+    for h in spec.q("wing.flap_joints"):
+        zs[np.argmin(np.abs(zs - foot_z - h))] = foot_z + h
     gap = 0.03
     mains, flaps = [], []
     for z in zs:
@@ -104,6 +107,17 @@ def _wing(spec, li, step_x, foot_z, trim, flap, n=26):
         mains.append(np.column_stack([mx, my, np.full(len(mx), z)]))
         flaps.append(np.column_stack([fx, fy, np.full(len(fx), z)]))
     return loft(np.array(mains)), loft(np.array(flaps)), dict(le_foot=np.array([xl[0], 0, zl[0]]), tip=np.array([xl[-1], 0, zl[-1]]))
+
+
+def _flap_angle(spec, angles):
+    """The flap's angle at a fraction s of the span: [foot, tip], or one angle for each control arm (at the foot,
+    at each joint and at the tip), changing evenly between them."""
+    at = np.r_[0.0, np.asarray(spec.q("wing.flap_joints")) / spec.q("wing.heights")["w24"], 1.0]
+    if len(angles) == 2:
+        at = at[[0, -1]]
+    if len(angles) != len(at):
+        raise ValueError(f"trim.flap: give 2 angles (foot, tip) or {len(at)} (one for each control arm), not {len(angles)}")
+    return lambda s: float(np.interp(s, at, angles))
 
 
 def build(configuration: str = "foiling_upwind", trim: dict | None = None, crew: bool | list = True) -> Boat:
@@ -154,7 +168,7 @@ def build(configuration: str = "foiling_upwind", trim: dict | None = None, crew:
     foot_z = float(lines.top(step_x)) + spec.q("wing.foot_above_sheer")
     trims = {**cfg["trim"], **(trim or {})}
     tw, tf = trims["wing"], trims["flap"]
-    w_main, w_flap, wp = _wing(spec, li, step_x, foot_z, lambda s: tw[0] + (tw[1] - tw[0]) * s, lambda s: tf[0] + (tf[1] - tf[0]) * s)
+    w_main, w_flap, wp = _wing(spec, li, step_x, foot_z, lambda s: tw[0] + (tw[1] - tw[0]) * s, _flap_angle(spec, tf))
 
     J = spec.q("jib.dims_24")
     tack = np.array([step_x + J["tack_ahead_of_wing_le"], 0, zb + 0.05])

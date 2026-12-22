@@ -67,7 +67,8 @@ rig:
     element_split: [[162,6],[162,30],[161,45],[159.5,60],[158.5,75],[157.5,90],[157,105],[156,120],[155,135],
                     [154,150],[154,165],[153.5,180],[153,195],[153,240],[152,270],[152,315],[153,330],[154,345],
                     [155,360],[155.5,375],[156,390],[157,405],[158,420],[159,435],[160,450],[161,474]]
-    # spanwise divisions of the flap into three segments (lines across the wing)
+    # spanwise divisions of the flap into three segments (lines across the wing); not used: the 24 m wing has four
+    # (class.yaml wing.flap_segments, wing.flap_joints)
     flap_divisions_y: [147, 308.5]
     tip_y: 6          # flat tip from x 139 to 181
     foot_y: 474       # flat foot from x 106 to 211
