@@ -1,0 +1,39 @@
+# 280 Outrage lines, 2026-12-22, read from the two pictures in the builder's 2020 specification sheet. Kind: drawing.
+# plan: pixels of the sheet's plan view (869 x 341), bow to the right, port up.
+# profile: there is no side drawing. These points are read from the sheet's photograph by sight lines from a solved camera
+#   (sources/measurements/outrage280_from_spec_sheet.py reproduces them), in the class frame: [x m, z m]. The fit's
+#   rms is 2 px (about 2 cm); leaving out any one landmark moves the heights by up to about 0.05 m, 0.1 m at the stem.
+schema: onedesign/lines/1
+source: bw_spec_2020
+
+plan:
+  image: sources/outrage280/bw_280_outrage_2020_spec_sheet.pdf
+  calibration: {x_stern_px: 89.5, x_bow_px: 839, length: hull.loa, centre_y_px: 167.8}
+  # [x px, port edge y px, starboard edge y px], the hull's outline at the rail
+  outline: [[96, 51.5, 285.5], [108, 48.5, 288.0], [150, 45.5, 290.5], [200, 43.5, 292.5], [300, 42.5, 293.5], [400, 42.5, 293.5], [500, 42.5, 293.0], [550, 43.0, 292.5], [600, 45.5, 290.5], [650, 51.5, 284.5], [700, 61.5, 275.0], [750, 79.5, 256.0], [775, 92.5, 243.5], [800, 113.5, 223.0], [820, 133.8, 202.0], [830, 147.0, 189.5], [836, 157.5, 178.5]]
+  # the cockpit's inner edge (the coaming), port side: [x px, half breadth px]
+  cockpit: [[184, 92], [350, 94], [400, 95], [425, 99], [500, 97], [550, 93], [600, 85], [650, 72], [665, 70]]
+  # the seat across the bow, its inside edge on the hull: [x px, half breadth px]
+  bow_seat: [[665, 70], [680, 80], [715, 72], [730, 56], [735, 50]]
+  motorwell: {x: [89.5, 133], half_breadth: 64}
+  console: {x: [400, 500], half_breadth: 49}
+  seat_forward: [[505, 46], [560, 47], [610, 41], [630, 34], [639, 24]]     # the lounge ahead of the console
+  leaning_post: {x: [283, 365], half_breadth: 52}
+  wheel: [400, 145]
+  engine_cowls: {x: [21, 99], y: [135, 202], width: 51}
+
+profile:
+  image: sources/outrage280/bw_280_outrage_2020_spec_sheet.pdf
+  # the top of the gunwale and foredeck
+  deck: [[1.20, 1.03], [4.00, 1.15], [6.00, 1.17], [7.40, 1.17], [8.53, 1.03]]
+  # the rub rail, where the topsides end
+  rail: [[1.05, 0.70], [1.54, 0.77], [2.50, 0.89], [3.44, 0.94], [4.39, 1.00], [5.32, 1.02], [6.25, 1.05], [6.72, 1.06], [7.18, 1.06], [7.65, 1.08], [8.13, 1.07], [8.50, 1.04]]
+  # the stem, seen against the sea: the keel's fair run up to the bow
+  stem: [[6.88, -0.44], [7.13, -0.30], [7.38, -0.15], [7.63, 0.04], [7.88, 0.27], [8.13, 0.57], [8.50, 0.95]]
+  platform_z: 0.68      # top of the swim platform at the transom
+  hardtop: {front_x: 5.11, aft_x: 2.45, half_breadth: 0.96}
+  radar_x: 4.27
+  windscreen: {foot: [4.76, 1.52], top: [4.44, 2.20]}
+  seat_back_top_z: 1.73
+  cowl_top_z: 1.18
+  helmsman_eye: [3.34, 2.01]     # standing at the wheel, 0.3 m to port

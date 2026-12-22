@@ -1,6 +1,6 @@
 # Changelog
 
-Each version is a git tag (`v0.2.0`). Pin one, and quote it with any result made from these boats.
+Each version is a git tag (`v0.3.0`). Pin one, and quote it with any result made from these boats.
 
 - **Second number (0.2 to 0.3):** a boat's shape, or a number it is built from, changed. Results made with the older version may not compare.
 - **Third number (0.2.0 to 0.2.1):** documents, pictures, tools or tests only. The boats are the same.
@@ -8,10 +8,16 @@ Each version is a git tag (`v0.2.0`). Pin one, and quote it with any result made
 Every STL carries its version, boat and configuration in its header (`head -c 80 boat.stl`), and `physics_*.json` and
 `boat.glb` carry them too. Files without one were made with 0.1.0, or with an unreleased copy between 0.1.0 and 0.2.0.
 
-## Unreleased
+## 0.3.0, 2026-12-22
 
-- New: Boston Whaler 280 Outrage (`outrage280`), a powered boat, for the navigation sim (pelorus). Particulars, speed
-  against rpm and handling only; no geometry yet. The other boats are unchanged.
+The J/105, ILCA 7 and F50 are unchanged: results made with 0.2.0 still compare.
+
+- New: Boston Whaler 280 Outrage (`outrage280`), a powered boat, for the navigation sim (pelorus) and for sailrl:
+  particulars, speed against rpm, handling, weights and balance, and its shape (hull, console, hardtop, seats, outboards,
+  a helmsman). The outline is traced from the builder's plan view and the heights are read from the builder's photograph;
+  the bottom is a deep V at the published deadrise, and its chine is an estimate.
+- `helm.eye_height` of the Whaler is 2.0 m, read from that photograph (an unreleased copy had 2.2, an estimate). Its side
+  areas for wind and leeway are now measured on the shape: 11.0 m2 above the water (was a guess of 14), 4.3 below.
 
 ## 0.2.0, 2026-12-21
 

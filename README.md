@@ -9,7 +9,7 @@ One sourced definition of each one-design boat. Every Seatrials project takes it
 
 Every number has a unit, a kind and a source. The kinds are published, class rule, certificate, official offsets, measured on a drawing, or estimate. Every build is checked against the sources it was not tuned to.
 
-**Version 0.2.0** (2026-12-21). The boats still change as better sources turn up, so pin a version and quote it with your results: [Versions](#versions).
+**Version 0.3.0** (2026-12-22). The boats still change as better sources turn up, so pin a version and quote it with your results: [Versions](#versions).
 
 | J/105 | ILCA 7 (Laser) | SailGP F50 |
 |:---:|:---:|:---:|
@@ -17,8 +17,13 @@ Every number has a unit, a kind and a source. The kinds are published, class rul
 | 10.5 m keelboat, five crew | 4.2 m singlehander | 15 m foiling catamaran, six crew |
 | [rotate the boat in 3D](docs/models/j105_boat.stl) · [its crew](docs/models/j105_crew.stl) | [rotate the boat in 3D](docs/models/ilca7_boat.stl) · [its sailor](docs/models/ilca7_crew.stl) | [rotate the boat in 3D](docs/models/f50_boat.stl) · [its crew](docs/models/f50_crew.stl) |
 
-The **Boston Whaler 280 Outrage** (`outrage280`), an 8.5 m centre console with twin outboards, is here as numbers only:
-particulars, speed against rpm and handling, for the navigation sim (pelorus). It has no geometry yet.
+And a powered boat, the **Boston Whaler 280 Outrage** (`outrage280`), an 8.5 m centre console with twin outboards, for the
+navigation sim (pelorus) and sailrl's engine-driven test boat. It has speed against rpm and handling as well as a shape.
+
+| Boston Whaler 280 Outrage | with its helmsman lifted out |
+|:---:|:---:|
+| ![280 Outrage afloat](docs/gallery/outrage280_sailing.png) | ![helmsman lifted out](docs/gallery/outrage280_parts.png) |
+| [rotate the boat in 3D](docs/models/outrage280_boat.stl) · [its helmsman](docs/models/outrage280_crew.stl) | the camera of the builder's photograph, solved from 15 deck fittings (2 px rms), gives the sheer, stem and hardtop; the outline is the builder's plan view; the chine is an estimate |
 
 All images are physically based renders (Mitsuba 3) of the exported geometry, not illustrations. The panel seams, battens and draft stripes are drawn on the sails for the renders only: the ILCA's layout is traced from the class diagram, the J/105's judged from a photo, the F50's partly estimated. They are not in the STLs. The 3D links open GitHub's model viewer: drag to rotate, scroll to zoom. The boat and its crew are separate files, as they are in every export.
 
@@ -134,16 +139,16 @@ python3.12 -m venv .venv && .venv/bin/pip install -e '.[figures,render,test]'
 .venv/bin/python -m pytest -q
 ```
 
-`onedesign build` and `check` cover the J/105 only so far. The ILCA 7 and F50 are built in Python, as below; their STLs are in [docs/models](docs/models).
+`onedesign build` and `check` cover the J/105 only so far. The ILCA 7, F50 and 280 Outrage are built in Python, as below; their STLs are in [docs/models](docs/models).
 
 Some sources may not be redistributed and are not in the repository. Where one is missing, the overlays use the lines traced from it, and a photo comparison that needs it is skipped.
 
 From another project, pin a version and build in code:
 
 ```python
-# pip install "onedesign @ git+https://github.com/seatrials/onedesign@v0.2.0"
-from onedesign.boats import j105, ilca7, f50
-boat = j105.build("upwind")            # or "downwind_a2"; ilca7: "upwind", "downwind"; f50: "foiling_upwind", "foiling_downwind", "hullborne"
+# pip install "onedesign @ git+https://github.com/seatrials/onedesign@v0.3.0"
+from onedesign.boats import j105, ilca7, f50, outrage280
+boat = j105.build("upwind")            # or "downwind_a2"; ilca7: "upwind", "downwind"; f50: "foiling_upwind", "foiling_downwind", "hullborne"; outrage280: "underway"
 boat.hull                              # closed trimesh: canoe body, coachroof, keel, bulb, rudder
 boat.sails["main"]                     # (n_luff, n_chord, 3) surface points
 boat.rigging["forestay"]               # polyline + diameter
@@ -157,7 +162,7 @@ bare = j105.build("upwind", crew=False)
 
 - **What changed:** [CHANGELOG.md](CHANGELOG.md), boat by boat.
 - **What a number means:** the second number goes up when a boat's shape or data changes, so older results may not compare. The third goes up for documents, pictures and tools only.
-- **Get a version:** `git checkout v0.2.0`, or pin it with pip as above. `main` may be ahead of the last version.
+- **Get a version:** `git checkout v0.3.0`, or pin it with pip as above. `main` may be ahead of the last version.
 - **Which version made a file:** every STL has it in its header (`head -c 80 boat.stl`), as do `physics_*.json` and `boat.glb`. `onedesign --version` gives the installed one.
 - **Kept honest by a test:** `tests/test_version.py` fails if a boat's shape changes without a new version.
 

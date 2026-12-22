@@ -234,20 +234,38 @@ as scripts that hold the points picked and reproduce the result.
 
 ## Boston Whaler 280 Outrage
 
-18 quantities: 9 published, 9 estimate.
+38 quantities: 17 estimate, 16 published, 5 drawing.
 
 | quantity | value | kind | source | note, other values |
 |---|---|---|---|---|
 | `hull.loa` | 8.53 m | published | boattest | 28 ft 0 in. |
-| `hull.beam` | 2.85 m | published | boattest | 9 ft 4 in. |
+| `hull.beam` | 2.85 m | published | boattest | 9 ft 4 in. **Other values:** 2.84 (bw_spec_2020) |
 | `hull.draft` | 0.56 m | published | boattest | 22 in, the hull alone with the engines up. Under way use hull.draft_engines_down. |
 | `hull.draft_engines_down` | 0.95 m | estimate |  | What touches first under way, the outboards' skegs. About 0.4 m below the hull for 300 hp outboards; the builder's figure would replace it. |
 | `hull.deadrise` | 23 deg | published | boattest | At the transom. |
 | `hull.weight_dry` | 3802 kg | published | boattest | 8,383 lb. |
 | `hull.weight_tested` | 4416 kg | published | boattest | 9,736 lb, as she ran for performance.speed_at_rpm (three aboard, half fuel, full water). |
-| `hull.lateral_area_above` | 14 m2 | estimate |  | Side area above the water at rest, for windage. About LOA x 1.3 m of topsides plus 3 m2 of console, T-top and people; a side drawing would replace it. |
-| `hull.lateral_area_below` | 4.3 m2 | estimate |  | Side area under water at rest, for leeway. About LOA x 0.45 m plus the outboards' legs; a side drawing would replace it. Less on the plane. |
-| `helm.eye_height` | 2.2 m | estimate |  | Eye of a standing helmsman above the water. Cockpit sole about 0.5 m above it plus 1.7 m; a photograph with a known scale would replace it. |
+| `hull.weight_loaded` | 4065 kg | published | bw_spec_2020 | 8,961 lb with engines, fuel and water. The model draws 0.51 m at this weight and 0.56 m at 4,900 kg; the sheet does not say at which load it gives the draft. |
+| `hull.weight_no_engines` | 2812 kg | published | bw_spec_2020 | 6,200 lb, dry. |
+| `hull.maximum_load` | 1701 kg | published | bw_spec_2020 | 3,750 lb, the maximum weight capacity (people and gear). |
+| `hull.interior_freeboard` | 0.71 m | published | bw_spec_2020 | 28 in, cockpit sole to the top of the gunwale. A hatch on the sole seen in the builder's photograph agrees to 0.08 m. |
+| `hull.transom_height` | 0.64 m | published | bw_spec_2020 | 25 in, keel to the engines' mounting edge (the bottom of the motorwell). |
+| `hull.bridge_clearance` | 2.6 m | published | bw_spec_2020 | 8 ft 6.5 in, waterline to the top of the hardtop. |
+| `hull.bridge_clearance_radar` | 3.04 m | published | bw_spec_2020 | 9 ft 11.5 in, waterline to the top of the radar. Sets the height of the camera solved for lines.yaml. |
+| `hull.chine_rise` | see class.yaml | estimate |  | How far the chine climbs towards the bow, against x / LOA, above its height aft (which hull.deadrise and hull.chine_breadth give). By eye, from deep-V centre consoles; the deadrise sharpens forward with it. The hull's lines or a scan would replace it. |
+| `hull.chine_breadth` | see class.yaml | estimate |  | The chine's half breadth against x / LOA, as a share of half the beam. By eye, from deep-V centre consoles. The weight she carries hardly depends on it (0.7 to 0.97 moves the displacement by 3 %), her stiffness does. The hull's lines would replace it. |
+| `hull.deck_camber` | 0.03 m | estimate |  | Crown of the foredeck, by eye. |
+| `hull.lateral_area_above` | 11.0 m2 | drawing | bw_spec_2020 | Side area above the water at rest, for windage, engines included and people left out. The built model's silhouette (derived.lateral_area_above). Was an estimate, 14. |
+| `hull.lateral_area_below` | 4.3 m2 | drawing | bw_spec_2020 | Side area under water at rest, for leeway, engines down. The built model's silhouette (derived.lateral_area_below), which confirms the earlier estimate. Less on the plane. |
+| `helm.eye_height` | 2.0 m | drawing | bw_spec_2020 | Eye of a standing helmsman above the water, read from the builder's photograph (lines.yaml profile.helmsman_eye). The sole is 0.32 m above the water. Was an estimate, 2.2. |
+| `balance.cg_height` | 0.35 m | estimate |  | Centre of gravity above the DWL, loaded. About at the cockpit sole, with the hull, tanks and lounge below it and the engines, console, hardtop and people above. An inclining test would replace it. Fore and aft it is not estimated; the build puts it over the centre of buoyancy, where a boat that floats level has it. |
+| `balance.roll_radius` | 1.0 m | estimate |  | Radius of gyration in roll, 0.35 of the beam, the usual figure for small craft. A roll test would replace it. |
+| `balance.yaw_radius` | 2.13 m | estimate |  | Radius of gyration in yaw and pitch, 0.25 of the length, the usual figure. With 600 kg of engines at the stern it may be more. |
+| `deck.sole_height` | 0.32 m | drawing | bw_spec_2020 | Cockpit sole above the DWL. The gunwale's height (lines.yaml) less hull.interior_freeboard. |
+| `deck.furniture` | see class.yaml | estimate |  | Heights above the sole of the lounge, bow seat and leaning post, and thicknesses, by eye from the builder's photograph. Their places and widths are traced (lines.yaml plan). |
+| `deck.radar` | {"diameter": 0.61, "height": 0.24} m | drawing | bw_spec_2020 | The dome in the builder's photograph is 66 px wide, 0.61 m (a 24 in dome). |
+| `engine.lower_unit` | see class.yaml | estimate |  | Each outboard's leg below its cowl. The anti-ventilation plate just below the keel, the usual setting; the shaft 0.16 m under it. The propellers are 14 5/8 in (0.37 m), as BoatTEST ran her. The skeg reaches hull.draft_engines_down. The engine maker's drawing would replace it. |
+| `crew.weight` | 80 kg | estimate |  | One helmsman, standing at the wheel. |
 | `engine.power` | 447 kW | published | boattest | Two 300 hp Mercury Verados, the engines tested. Twin 225 and 250 hp were also sold. |
 | `performance.speed_at_rpm` | see class.yaml | published | boattest | 2.3 to 49.6 knots, converted at 0.51444 m/s. Calm sea, wind under 5 mph. The hump between 2500 and 3000 rpm is the boat climbing onto the plane. |
 | `performance.time_0_30mph` | 8.5 s | published | boattest | From rest to 13.4 m/s at full throttle; 8.8 s in the text of the same page. |
@@ -255,6 +273,8 @@ as scripts that hold the points picked and reproduce the result.
 | `handling.turn_radius` | 15 m | estimate |  | Tightest radius at low speed, wheel hard over. Under two lengths, a guess for twin outboards; a GPS track of a circle would replace it. |
 | `handling.turn_acceleration` | 4.0 m/s2 | estimate |  | Sideways acceleration that limits turns at speed, wheel hard over (0.4 g, a hard but ordinary turn), so the radius at 25 knots is about 40 m. Logged turns would replace it. |
 | `handling.wheel_time` | 1.5 s | estimate |  | Wheel from amidships to hard over. |
+| `handling.running_trim` | see class.yaml | estimate |  | Bow-up trim against speed in calm water. Highest while she climbs onto the plane (performance.speed_at_rpm shows where), a few degrees once planing, as deep-V hulls run. Video with a level horizon would replace it. |
+| `handling.bank_share` | 0.8 | estimate |  | How far she leans into a turn on the plane, as a share of the angle at which the turn would not be felt sideways (atan of sideways acceleration over gravity). Deep-V planing hulls bank nearly that much; below planing speed she hardly leans. |
 | `handling.sea_speed_loss` | 0.25 1/m | estimate |  | Share of calm-water speed lost per metre of significant height into a head sea, a quarter of that running before it. A guess from how a skipper slows down, not a resistance calculation; a rough-water trial would replace it. |
 
 ### Boston Whaler 280 Outrage: sources
@@ -262,10 +282,11 @@ as scripts that hold the points picked and reproduce the result.
 | key | what | where | files |
 |---|---|---|---|
 | boattest | BoatTEST, "Boston Whaler 280 Outrage (2019-)" | https://boattest.com/boats/boston-whaler/280-outrage-2019.md | `sources/outrage280/boattest_280_outrage_2019.md` |
+| bw_spec_2020 | Boston Whaler, "2020 model year 280 Outrage" (specification sheet) | https://bostonwhaler.co.uk/pdfs/Outrage/280-OUTRAGE-2020-SPEC-SHEET-2.pdf | `sources/outrage280/bw_280_outrage_2020_spec_sheet.pdf`, `sources/outrage280/bw_280_outrage_2020_spec_sheet.md`, `sources/measurements/outrage280_from_spec_sheet.py` |
 
 ## Every source file
 
-83 files, 38 of them not in the public repository.
+85 files, 39 of them not in the public repository.
 
 | file | from | by | licence | retrieved | in the repository | sha256 (first 16) |
 |---|---|---|---|---|---|---|
@@ -352,3 +373,5 @@ as scripts that hold the points picked and reproduce the result.
 | `sources/f50/tomlinson_turnock_prince_csys.pdf` | https://eprints.soton.ac.uk/469573/1/CSYS_Paper_Tomlinson_Turnock_Prince.pdf | Birch-Tomlinson, Turnock, Prince (24th Chesapeake Sailing Yacht Symposium, 2022) | not stated; not redistributed | 2026-12-21 | no | `576ee006eeacefc3` |
 | `sources/f50/tomlinson_turnock_prince_csys.txt` | https://eprints.soton.ac.uk/469573/1/CSYS_Paper_Tomlinson_Turnock_Prince.pdf | Birch-Tomlinson, Turnock, Prince (24th Chesapeake Sailing Yacht Symposium, 2022) | not stated; not redistributed | 2026-12-21 | no | `181f3112b78643d5` |
 | `sources/outrage280/boattest_280_outrage_2019.md` | https://boattest.com/boats/boston-whaler/280-outrage-2019.md | notes made for this project, from: BoatTEST, "Boston Whaler 280 Outrage (2019-)" | facts and short quotations; source text belongs to its owner | 2026-12-21 | yes | `4f9ded28b8c99b71` |
+| `sources/outrage280/bw_280_outrage_2020_spec_sheet.pdf` | https://bostonwhaler.co.uk/pdfs/Outrage/280-OUTRAGE-2020-SPEC-SHEET-2.pdf | Boston Whaler, "2020 model year 280 Outrage" | not stated; not redistributed | 2026-12-22 | no | `bcc0640cb4dfe323` |
+| `sources/outrage280/bw_280_outrage_2020_spec_sheet.md` | https://bostonwhaler.co.uk/pdfs/Outrage/280-OUTRAGE-2020-SPEC-SHEET-2.pdf | notes made for this project, from: Boston Whaler, "2020 model year 280 Outrage" | facts and short quotations; source text belongs to its owner | 2026-12-22 | yes | `81c7b2eeb24c50be` |

@@ -43,8 +43,8 @@ Kinds:
 - **drawing**: measured by us on a to-scale drawing (`lines.yaml` holds the traced points).
 - **estimate**: no source; our choice. Every estimate says why it is what it is and what would replace it.
 
-A boat may have `class.yaml` alone: particulars without geometry (`outrage280`). `onedesign.spec.load` reads it like any
-other; there is nothing to build or export until it has lines and a module in `boats/`.
+A boat may have `class.yaml` alone: particulars without geometry. `onedesign.spec.load` reads it like any other; there is
+nothing to build or export until it has lines and a module in `boats/`.
 
 When sources disagree, keep the one the model uses in `value` and the rest in `alternatives`, each with its
 source; never silently average.
