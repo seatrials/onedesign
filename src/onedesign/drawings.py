@@ -121,6 +121,10 @@ def _point(part, model_xz, drawn_xz, basis, why=""):
 
 def _size(path):
     p = REPO / path
+    if not p.exists():             # not redistributable: the size recorded with the lines traced from it
+        from . import spec as specmod
+        return next(b["size_px"] for i in ("j105", "ilca7", "f50") for b in specmod.load(i).lines_raw.values()
+                    if isinstance(b, dict) and b.get("image") == path)
     if p.suffix == ".svg":
         import re
         t = p.read_text()[:2000]

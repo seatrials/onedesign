@@ -1,0 +1,39 @@
+# Changelog
+
+Each version is a git tag (`v0.2.0`). Pin one, and quote it with any result made from these boats.
+
+- **Second number (0.2 to 0.3):** a boat's shape, or a number it is built from, changed. Results made with the older version may not compare.
+- **Third number (0.2.0 to 0.2.1):** documents, pictures, tools or tests only. The boats are the same.
+
+Every STL carries its version, boat and configuration in its header (`head -c 80 boat.stl`), and `physics_*.json` and
+`boat.glb` carry them too. Files without one were made with 0.1.0, or with an unreleased copy between 0.1.0 and 0.2.0.
+
+## 0.2.0, 2026-12-21
+
+All three boats changed shape. Redo anything made with 0.1.0.
+
+### J/105
+- Mast rake 3.4°, was 2.0°: the wrong line of the drawing had been taken for the mast's aft face.
+- Bowsprit end 1.15 m above the waterline, was 1.31 m. Its tube leaves the starboard topsides, not the deck.
+
+### ILCA 7
+- Rudder and daggerboard have the class chords, and the rudder follows the drawn leading edge.
+- Most of the sail's extra width moved from the leech to the luff, as on the class diagram.
+- Upwind trim holds the boom level.
+
+### F50
+- The wing's flap is in four parts, was three. `trim.flap` takes two angles (foot, tip) or five, one for each control arm.
+- Boards and rudders placed by mid-chord and the boards canted; rudders 0.62 m forward of the transom.
+- Bowsprit joined to the platform. Hull-borne draft 0.257 m.
+
+### Everything else
+- Every source file and number is indexed with its origin, licence and checksum (`docs/PROVENANCE.md`), and the readings
+  taken from drawings and photos are kept as scripts (`sources/measurements/`).
+- Renders show the sails' seams and battens. Overlays on the class drawings are in `docs/drawings/`.
+- Exports carry their version. `onedesign --version` prints it.
+- `onedesign.photomatch` and `onedesign.drawings` run without the documents that may not be redistributed.
+
+## 0.1.0, 2026-12-16
+
+First public models of the J/105, ILCA 7 and F50, with rigging, separate crew, photo comparisons, and exports for CFD,
+sims and 3D printing.

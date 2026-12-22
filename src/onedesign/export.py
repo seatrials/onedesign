@@ -16,15 +16,31 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
+from . import __version__
 from .checks import jsonable
 from .geometry import sails as sl
 from .geometry.crew import summary as crew_summary
 from .geometry.mesh import thicken, union
 
 
-def _write(mesh: trimesh.Trimesh, path: Path):
+def stamp(path: Path, boat):
+    """Write the version, class and configuration into a binary STL's 80-byte header, which readers ignore, so that a
+    file copied elsewhere still says what it is: head -c 80 boat.stl"""
+    label = f"onedesign {__version__} {boat.spec.id} {boat.configuration}".encode("ascii")[:80]
+    with open(path, "r+b") as f:
+        f.write(label.ljust(80, b"\0"))
+
+
+def version_of(path: Path) -> str:
+    """The label stamp() wrote."""
+    with open(path, "rb") as f:
+        return f.read(80).rstrip(b"\0").decode("ascii", "replace")
+
+
+def _put(mesh: trimesh.Trimesh, path: Path, boat):
     path.parent.mkdir(parents=True, exist_ok=True)
     mesh.export(path)
+    stamp(path, boat)
 
 
 def cfd(boat, out: Path, sail_thickness: float = 0.01):
@@ -36,25 +52,25 @@ def cfd(boat, out: Path, sail_thickness: float = 0.01):
     for name in boat.sails:
         parts[f"sail_{name}"] = boat.sail_mesh(name, sail_thickness)
     for name, m in parts.items():
-        _write(m, out / f"{name}.stl")
+        _put(m, out / f"{name}.stl", boat)
     whole = union(list(parts.values()))
-    _write(whole, out / "boat.stl")
+    _put(whole, out / "boat.stl", boat)
     if getattr(boat, "rigging", None):
         import json
         rig = {n: dict(kind=r.get("kind", ""), diameter_m=r["d"], path_m=np.round(np.asarray(r["path"], float), 4).tolist(),
                        length_m=round(float(np.sum(np.linalg.norm(np.diff(np.asarray(r["path"], float), axis=0), axis=1))), 3),
                        basis=r.get("basis", "")) for n, r in boat.rigging.items()}
         (out / "rigging.json").write_text(json.dumps(rig, indent=1))
-        _write(union(list(boat.rigging_meshes().values())), out / "rigging.stl")
+        _put(union(list(boat.rigging_meshes().values())), out / "rigging.stl", boat)
     if getattr(boat, "crew", None):
         for n, c in boat.crew.items():
-            _write(c.mesh, out / "crew" / f"{n}.stl")
-        _write(union(list(boat.crew_meshes().values())), out / "crew.stl")
+            _put(c.mesh, out / "crew" / f"{n}.stl", boat)
+        _put(union(list(boat.crew_meshes().values())), out / "crew.stl", boat)
         (out / "crew.json").write_text(json.dumps(jsonable(crew_summary(boat.crew)), indent=1))
     above = whole.slice_plane([0, 0, 0], [0, 0, 1], cap=True)
     below = boat.hull.slice_plane([0, 0, 0], [0, 0, -1], cap=True)
-    _write(above, out / "boat_above_dwl.stl")
-    _write(below, out / "hull_below_dwl.stl")
+    _put(above, out / "boat_above_dwl.stl", boat)
+    _put(below, out / "hull_below_dwl.stl", boat)
     return dict(parts=sorted(parts), whole_watertight=bool(whole.is_watertight), sail_thickness=sail_thickness,
                 crew=sorted(getattr(boat, "crew", {}) or {}))
 
@@ -62,7 +78,7 @@ def cfd(boat, out: Path, sail_thickness: float = 0.01):
 def sim(boat, out: Path):
     """A glTF binary with one named node per part (sails as open, two-sided surfaces)."""
     out = Path(out)
-    scene = trimesh.Scene()
+    scene = trimesh.Scene(metadata=dict(onedesign=__version__, class_id=boat.spec.id, configuration=boat.configuration))
     colours = dict(hull=[235, 235, 230, 255], mast=[60, 60, 65, 255], boom=[60, 60, 65, 255], bowsprit=[30, 30, 30, 255])
     for name, m in boat.solids.items():
         mm = m.copy()
@@ -113,8 +129,8 @@ def printable(boat, out: Path, scale: float = 50.0, min_wall_mm: float = 1.2, mi
         whole = whole.slice_plane([0, 0, 0], [0, 0, 1], cap=True)
     whole.apply_scale(k)
     path = out / f"{boat.spec.id}_{boat.configuration}_1to{int(scale)}{'_on_dwl' if base else ''}.stl"
-    _write(whole, path)
-    info = dict(file=path.name, scale=f"1:{scale:g}", units="mm", watertight=bool(whole.is_watertight),
+    _put(whole, path, boat)
+    info = dict(onedesign=__version__, file=path.name, scale=f"1:{scale:g}", units="mm", watertight=bool(whole.is_watertight),
                 extents_mm=[round(float(e), 1) for e in whole.extents], min_wall_mm=min_wall_mm, min_spar_mm=min_spar_mm)
     if getattr(boat, "crew", None):
         # the crew print on their own, at the same scale and in place, so they can be glued on or left off
@@ -123,7 +139,7 @@ def printable(boat, out: Path, scale: float = 50.0, min_wall_mm: float = 1.2, mi
             crew = crew.slice_plane([0, 0, 0], [0, 0, 1], cap=True)
         crew.apply_scale(k)
         cpath = out / f"{boat.spec.id}_{boat.configuration}_1to{int(scale)}_crew.stl"
-        _write(crew, cpath)
+        _put(crew, cpath, boat)
         info["crew_file"] = cpath.name
         info["crew_watertight"] = bool(crew.is_watertight)
     return info
@@ -143,7 +159,7 @@ def physics(boat, stats: dict, out: Path):
         s[name] = dict(surface_area=area, flat_area=getattr(plan, "area", None), centre_of_effort=ce,
                        edges=sl.edge_lengths(pts))
     data = dict(
-        class_id=spec.id, name=spec.name, configuration=boat.configuration,
+        onedesign=__version__, class_id=spec.id, name=spec.name, configuration=boat.configuration,
         frame=spec.raw["frame"],
         hydrostatics=dict(design=stats.get("dwl"), lightship_orc=stats.get("lightship")),
         sails=s, points=boat.points, derived=boat.derived,

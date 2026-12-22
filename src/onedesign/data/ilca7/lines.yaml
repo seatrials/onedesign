@@ -75,6 +75,7 @@ profile:
 
 deck:
   image: sources/ilca7/ilca_rules_diagram_hull_p33.png
+  size_px: [1749, 2481]
   source: ilca_rules_diagrams
   # Bow UP: the length runs along the image's y axis. The class diagram is not drawn to one scale: lengthwise it is
   # scaled from LOA (stem tip y 568 to transom stroke y 2000.5: 1432.5 px = hull.loa, 2.953 mm/px) and athwartships from

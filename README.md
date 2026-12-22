@@ -9,6 +9,8 @@ One sourced definition of each one-design boat. Every Seatrials project takes it
 
 Every number has a unit, a kind and a source. The kinds are published, class rule, certificate, official offsets, measured on a drawing, or estimate. Every build is checked against the sources it was not tuned to.
 
+**Version 0.2.0** (2026-12-21). The boats still change as better sources turn up, so pin a version and quote it with your results: [Versions](#versions).
+
 | J/105 | ILCA 7 (Laser) | SailGP F50 |
 |:---:|:---:|:---:|
 | ![J/105 turning, upwind with five crew](docs/gallery/j105_turntable.gif) | ![ILCA 7 turning, upwind, hiking](docs/gallery/ilca7_turntable.gif) | ![F50 turning, foiling upwind](docs/gallery/f50_turntable.gif) |
@@ -27,7 +29,7 @@ All images are physically based renders (Mitsuba 3) of the exported geometry, no
 
 ## Checked against photographs
 
-For each photo, the camera is solved from landmarks picked in it: masthead, stem, transom corners and gooseneck. The camera fit also solves for the boat's heel. The model is then rendered from that camera and its outline drawn over the photo (magenta). The boom is checked as well, but the solve never uses it. The fit is the rms distance between the model's landmarks and the photo's.
+For each photo, the camera is solved from landmarks picked in it: masthead, stem, transom corners and gooseneck. The camera fit also solves for the boat's heel. In two of the photos, the J/105 and the ILCA from leeward, it also solves for the vang, using the direction of the photo's boom. The model is then rendered from that camera and its outline drawn over the photo (magenta). The fit is the rms distance between the model's landmarks and the photo's.
 
 | | photo · model · overlay | camera fit |
 |---|---|---|
@@ -49,7 +51,7 @@ Links are in [docs/renders/photos.yaml](docs/renders/photos.yaml).
 The sails are trimmed as in each photo, with sheet, vang, cunningham and outhaul set:
 - **Vang:** it bends the mast and twists the head.
 - **Cunningham:** it pulls the draft forward and flattens the sail.
-- **Vang setting:** it is fitted so that the model's boom lies along the photo's.
+- **Vang setting:** in those two photos it is fitted so that the model's boom lies along the photo's. The boom's length is left as a check.
 
 ## Checked against drawings
 
@@ -95,9 +97,9 @@ How far across the boat each sailor sits, and their poses, are estimates. Each p
 | | J/105 | ILCA 7 | F50 |
 |---|---|---|---|
 | hull | J/Boats drawings, sheer set to ORC's measured freeboards; displacement and GM fitted to the ORC certificate | class diagrams and a Wikimedia side view; volume from two published hull studies | photos and published dimensions (no drawings are public) |
-| rig and sails | ORC certificate (I, J, P, E, sail areas and girths) | class rules (luff, leech, foot, widths) | published wing sizes (18, 24, 27.5 m); jib measured on photos |
+| rig and sails | ORC certificate (I, J, P, E, sail areas and girths); mast rake from the drawings; bowsprit height from photos of three boats and a drawing | class rules (luff, leech, foot, widths) | published wing sizes (18, 24, 27.5 m); four flaps from a published paper, their joints from photos; jib measured on photos |
 | rigging | estimates (spreaders, wire sizes) | estimates (vang, sheet, traveller) | estimates (forestay to the hounds seen in photos) |
-| known gap | waterplane 5.5 % smaller than ORC's: ORC's offsets would settle it | the class sail diagram is not to scale, so how the sail's curve splits between luff and leech is good to a few cm; the cloth comes to 8.2 m² against the 7.06 m² quoted | most of the boat is estimated |
+| known gap | waterplane 5.5 % smaller than ORC's: ORC's offsets would settle it | the class sail diagram is not to scale, so how the sail's curve splits between luff and leech is good to a few cm; the cloth comes to 8.2 m² against the 7.06 m² quoted; two photos disagree on how far the mast bends for a given boom angle | most of the boat is estimated; the hull's width (0.9 m) is a guess, and photos suggest 0.5 to 0.6 m |
 
 The per-class report checks the J/105 on 17 independent checks. It passes 16; the only miss is the waterplane: [docs/j105/REPORT.md](docs/j105/REPORT.md).
 
@@ -112,7 +114,7 @@ Documents that may not be redistributed are listed there but not included.
 
 - Do the boats look right to someone who sails them? Check the hull shape, rig proportions, sail shapes and trim.
 - Are the crew positions and poses plausible for each boat and point of sail?
-- Which matters more next: J/105 hull offsets from ORC, measured mast bend, or real rigging sizes?
+- Which matters more next: J/105 hull offsets from ORC, the F50's hull width, measured mast bend, or real rigging sizes?
 - Anything you would need from the exports (CFD, print, sim) that isn't there?
 
 ## Use
@@ -124,15 +126,21 @@ python3.12 -m venv .venv && .venv/bin/pip install -e '.[figures,render,test]'
 .venv/bin/onedesign build j105 --scale 50   # exports to out/j105/, figures and docs/j105/REPORT.md
 .venv/bin/python -m onedesign.photomatch    # re-solve and re-render the photo comparisons (Mitsuba)
 .venv/bin/python -m onedesign.gallery       # the renders above
+.venv/bin/python -m onedesign.drawings      # the overlays on the class drawings
+.venv/bin/python -m onedesign.compare       # the side-by-side comparison
 .venv/bin/python -m pytest -q
 ```
 
-From another project, pin a release and build in code:
+`onedesign build` and `check` cover the J/105 only so far. The ILCA 7 and F50 are built in Python, as below; their STLs are in [docs/models](docs/models).
+
+Some sources may not be redistributed and are not in the repository. Where one is missing, the overlays use the lines traced from it, and a photo comparison that needs it is skipped.
+
+From another project, pin a version and build in code:
 
 ```python
-# pip install "onedesign @ git+https://github.com/seatrials/onedesign@v0.1.0"
+# pip install "onedesign @ git+https://github.com/seatrials/onedesign@v0.2.0"
 from onedesign.boats import j105, ilca7, f50
-boat = j105.build("upwind")            # or "downwind_a2"; ilca7: "upwind", "downwind"; f50: "foiling_upwind", ...
+boat = j105.build("upwind")            # or "downwind_a2"; ilca7: "upwind", "downwind"; f50: "foiling_upwind", "foiling_downwind", "hullborne"
 boat.hull                              # closed trimesh: canoe body, coachroof, keel, bulb, rudder
 boat.sails["main"]                     # (n_luff, n_chord, 3) surface points
 boat.rigging["forestay"]               # polyline + diameter
@@ -142,7 +150,15 @@ heeled = boat.heeled(20)               # rotated about the x axis (crew and rigg
 bare = j105.build("upwind", crew=False)
 ```
 
-## What `build` writes, per configuration
+## Versions
+
+- **What changed:** [CHANGELOG.md](CHANGELOG.md), boat by boat.
+- **What a number means:** the second number goes up when a boat's shape or data changes, so older results may not compare. The third goes up for documents, pictures and tools only.
+- **Get a version:** `git checkout v0.2.0`, or pin it with pip as above. `main` may be ahead of the last version.
+- **Which version made a file:** every STL has it in its header (`head -c 80 boat.stl`), as do `physics_*.json` and `boat.glb`. `onedesign --version` gives the installed one.
+- **Kept honest by a test:** `tests/test_version.py` fails if a boat's shape changes without a new version.
+
+## What `onedesign build j105` writes, per configuration
 
 - `cfd/`:
   - closed STL solids in metres, one per part, with the sails thickened;
@@ -170,9 +186,15 @@ src/onedesign/boats/          one builder per class (and checks for the J/105)
 src/onedesign/hydrostatics.py volumes, waterplanes, wetted area, GM
 src/onedesign/render.py       Mitsuba scenes, cameras solved from photo landmarks
 src/onedesign/photomatch.py   the photo comparisons (docs/renders/photos.yaml)
+src/onedesign/drawings.py     the models over the class drawings (docs/drawings/)
 src/onedesign/compare.py      the side-by-side page (docs/comparison/)
+src/onedesign/gallery.py      the renders, turntables and STLs above
+src/onedesign/sailstructure.py seams, battens and wing joints, for the renders only
+src/onedesign/provenance.py   checks that every source and number is accounted for (docs/PROVENANCE.md)
+src/onedesign/export.py       the CFD, sim and print files
 src/onedesign/frames.py       conversions to fleet-wind-shadow's and sailrl's frames
 docs/SCHEMA.md                the data schema and the frame
+CHANGELOG.md                  what each version changed
 ```
 
 Frame (all classes):

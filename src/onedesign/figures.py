@@ -21,11 +21,12 @@ def _faces_2d(mesh, ax_i, ax_j):
     return v[mesh.faces]
 
 
-def _drawing(block: dict, ax):
-    """The traced drawing as the background: the image itself when it is in the checkout (it is not in the public
-    repository: J/Boats' copyright, see sources/MANIFEST.md), else the lines traced from it (lines.yaml), in grey."""
+def _drawing(block: dict, ax, private=False):
+    """The background: the lines traced from the drawing (lines.yaml), in grey; or, for a private copy, the drawing
+    itself if it is on this machine. J/Boats' drawings may not be redistributed (sources/MANIFEST.md), and the figures
+    in docs/ are public, so private=True is only for files outside the repository (out/)."""
     f = REPO / block["image"]
-    if f.exists():
+    if private and f.exists():
         img = np.asarray(Image.open(f).convert("RGB"))
         ax.imshow(img, extent=[0, img.shape[1], img.shape[0], 0])
         return img.shape[1], img.shape[0], "drawing"
@@ -42,17 +43,21 @@ def _drawing(block: dict, ax):
             for vv in v.values():
                 walk(vv)
     for k, v in block.items():
-        if k not in ("image", "calibration", "size_px"):
+        if k in ("half_breadth", "coachroof") and "centreline_px" in block["calibration"]:   # a plan: from the centreline
+            P, c = np.asarray(v, float), block["calibration"]["centreline_px"]
+            for side in (1, -1):
+                ax.plot(P[:, 0], c + side * P[:, 1], color="0.35", lw=1.0)
+        elif k not in ("image", "calibration", "size_px"):
             walk(v)
     return W, H, "traced lines"
 
 
-def profile_overlay(boat, path, title=None):
+def profile_overlay(boat, path, title=None, private=False):
     """The model's side view (filled, red) over the profile drawing, in the drawing's pixels."""
     L = boat.lines
     D = L.prof
     fig, ax = plt.subplots(figsize=(13, 7.5), dpi=130)
-    W, H, bg = _drawing(boat.spec.lines_raw["profile"], ax)
+    W, H, bg = _drawing(boat.spec.lines_raw["profile"], ax, private)
     for name, m in boat.solids.items():
         f = _faces_2d(m, 0, 2)
         f = np.stack([D.px(f[..., 0]), D.py(f[..., 1])], axis=-1)
@@ -72,12 +77,12 @@ def profile_overlay(boat, path, title=None):
     plt.close(fig)
 
 
-def plan_overlay(boat, path):
+def plan_overlay(boat, path, private=False):
     """The model's outline from above (red) over the deck drawing."""
     L = boat.lines
     cal = boat.spec.lines_raw["deck"]["calibration"]
     fig, ax = plt.subplots(figsize=(13, 7), dpi=130)
-    W, H, bg = _drawing(boat.spec.lines_raw["deck"], ax)
+    W, H, bg = _drawing(boat.spec.lines_raw["deck"], ax, private)
     hull = boat.hull
     above = hull.slice_plane([0, 0, 0.3], [0, 0, 1], cap=False)
     f = above.vertices[above.faces][..., :2]

@@ -269,6 +269,9 @@ def main(argv=None):
     if rf.exists():
         results = json.loads(rf.read_text())
     for n in names:
+        if not (REPO / items[n]["file"]).exists():
+            print(f"{n}: skipped, {items[n]['file']} is not in this copy (it may not be redistributed; docs/PROVENANCE.md)")
+            continue
         r = match(n, items[n])
         results[n] = r
         print(n, r["tack"], r["heel_deg"], r["fit"], r["camera"])

@@ -15,6 +15,7 @@ import numpy as np
 from PIL import Image
 
 from . import render as R
+from .export import stamp
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "docs" / "gallery"
@@ -141,8 +142,9 @@ def models(cid):
     out = REPO / "docs" / "models"
     out.mkdir(parents=True, exist_ok=True)
     parts = list(boat.solids.values()) + [boat.sail_mesh(n, 0.02) for n in boat.sails]
-    union(parts).export(out / f"{cid}_boat.stl")
-    union(list(boat.crew_meshes().values())).export(out / f"{cid}_crew.stl")
+    for name, m in (("boat", union(parts)), ("crew", union(list(boat.crew_meshes().values())))):
+        m.export(out / f"{cid}_{name}.stl")
+        stamp(out / f"{cid}_{name}.stl", boat)
 
 
 if __name__ == "__main__":
