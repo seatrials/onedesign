@@ -462,7 +462,6 @@ def build(configuration: str = "upwind", k: float | None = None, fit: bool = Tru
           crew: bool | list = True) -> Boat:
     """trim: per-sail [foot, head] angles replacing the configuration's (e.g. to match a photograph); crew: place
     the configuration's crew (Boat.crew, kept apart from the solids)."""
-    from .. import hydrostatics as hs
 
     spec = specmod.load("j105")
     L = J105Lines(spec)

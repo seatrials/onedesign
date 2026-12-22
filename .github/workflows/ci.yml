@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# This repository is public: keep every job on GitHub's own runners, never on a self-hosted one, which would run
+# code from anyone's pull request.
+jobs:
+  # undefined names and unused imports. sources/measurements is left out: those scripts record how a reading was made
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check --select F,E9 --ignore F841 src tests
+
+  # shapes against tests/shapes.json, dimensions against the sources, and a source for every number
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e '.[figures,test]'
+      - run: python -m pytest -q --durations=5
+
+  # as another project gets it: installed without the repository or the extras, every boat builds; a tag names its version
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install .
+      - name: Build every boat from the installed package
+        working-directory: ${{ runner.temp }}
+        run: |
+          python - <<'EOF'
+          import onedesign
+          from onedesign.boats import f50, ilca7, j105, outrage280
+          assert "site-packages" in onedesign.__file__, onedesign.__file__
+          for mod, cfg in ((j105, "upwind"), (ilca7, "upwind"), (f50, "foiling_upwind"), (outrage280, "underway")):
+              boat = mod.build(cfg)
+              assert boat.solids and all(m.volume > 0 for m in boat.solids.values()), mod.__name__
+              print(mod.__name__, cfg, len(boat.solids), "solids")
+          EOF
+      - name: The tag is the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "v$(python -c 'import onedesign; print(onedesign.__version__)')" = "$GITHUB_REF_NAME"

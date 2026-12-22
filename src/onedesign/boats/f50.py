@@ -16,7 +16,6 @@ from ..boat import Boat
 from ..geometry import sails
 from ..geometry.hull import MonohullLines, build_hull, curve
 from ..geometry.mesh import loft, tube, union
-from .ilca7 import naca_half_widths
 
 
 def _foil_loop(chord, t_over_c, n=40):
