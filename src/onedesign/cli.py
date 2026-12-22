@@ -202,7 +202,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "list":
         for cid in specmod.available():
-            print(cid, "(build, check and export)" if cid in BUILDERS else "(in Python only: onedesign.boats)")
+            print(cid, "(build, check and export)" if cid in BUILDERS else "(in Python only: onedesign.boats)"
+                  if specmod.load(cid).lines_raw else "(particulars only, no geometry)")
     elif a.cmd == "check":
         _, _, checks, _ = run_checks(a.class_id)
         print(markdown(checks))

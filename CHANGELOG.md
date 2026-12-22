@@ -8,6 +8,11 @@ Each version is a git tag (`v0.2.0`). Pin one, and quote it with any result made
 Every STL carries its version, boat and configuration in its header (`head -c 80 boat.stl`), and `physics_*.json` and
 `boat.glb` carry them too. Files without one were made with 0.1.0, or with an unreleased copy between 0.1.0 and 0.2.0.
 
+## Unreleased
+
+- New: Boston Whaler 280 Outrage (`outrage280`), a powered boat, for the navigation sim (pelorus). Particulars, speed
+  against rpm and handling only; no geometry yet. The other boats are unchanged.
+
 ## 0.2.0, 2026-12-21
 
 All three boats changed shape. Redo anything made with 0.1.0.

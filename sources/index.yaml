@@ -657,3 +657,10 @@ files:
   sha256: 181f3112b78643d56888e232115775f600380b25d6ed6a992fc12de645390191
   in_repo: false
   notes: text extracted with pdftotext
+- path: sources/outrage280/boattest_280_outrage_2019.md
+  origin: https://boattest.com/boats/boston-whaler/280-outrage-2019.md
+  by: 'notes made for this project, from: BoatTEST, "Boston Whaler 280 Outrage (2019-)"'
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-21'
+  sha256: 4f9ded28b8c99b7150909b2f39a9babb1d0fbacf39946a9a6d5a6ecf314fa8a5
+  in_repo: true

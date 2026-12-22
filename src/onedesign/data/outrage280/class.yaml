@@ -1,0 +1,130 @@
+# Boston Whaler 280 Outrage: particulars and handling only. There is no hull geometry yet (no lines.yaml, no
+# boats/outrage280.py). It is here for the navigation sim (pelorus), which needs a powered boat whose throttle, speed
+# and draft are real. A production boat rather than a racing class: every hull is the same, there are no class rules.
+# Schema: docs/SCHEMA.md. Units SI (m, kg, m/s). Frame: x forward of the aftmost point of the hull, y to port, z up
+# from the design waterline (DWL).
+schema: onedesign/class/1
+id: outrage280
+name: Boston Whaler 280 Outrage
+builder: Boston Whaler (Edgewater, FL)
+rig: none; twin outboards, centre console, 23 degree deep-V planing hull
+
+frame:
+  x: metres forward of the aftmost point of the hull (outboards excluded)
+  y: metres to port
+  z: metres up from the design waterline (DWL)
+  dwl: the waterline at which the hull's draft is the published 0.56 m; see hull.draft
+
+sources:
+  boattest:
+    title: BoatTEST, "Boston Whaler 280 Outrage (2019-)"
+    url: https://boattest.com/boats/boston-whaler/280-outrage-2019.md
+    files: [sources/outrage280/boattest_280_outrage_2019.md]
+    accessed: 2026-12-21
+
+quantities:
+  # ---------------------------------------------------------------- hull
+  hull.loa:
+    value: 8.53
+    unit: m
+    kind: published
+    source: boattest
+    note: 28 ft 0 in.
+  hull.beam:
+    value: 2.85
+    unit: m
+    kind: published
+    source: boattest
+    note: 9 ft 4 in.
+  hull.draft:
+    value: 0.56
+    unit: m
+    kind: published
+    source: boattest
+    note: 22 in, the hull alone with the engines up. Under way use hull.draft_engines_down.
+  hull.draft_engines_down:
+    value: 0.95
+    unit: m
+    kind: estimate
+    note: What touches first under way, the outboards' skegs. About 0.4 m below the hull for 300 hp outboards; the builder's figure would replace it.
+  hull.deadrise:
+    value: 23
+    unit: deg
+    kind: published
+    source: boattest
+    note: At the transom.
+  hull.weight_dry:
+    value: 3802
+    unit: kg
+    kind: published
+    source: boattest
+    note: 8,383 lb.
+  hull.weight_tested:
+    value: 4416
+    unit: kg
+    kind: published
+    source: boattest
+    note: 9,736 lb, as she ran for performance.speed_at_rpm (three aboard, half fuel, full water).
+  hull.lateral_area_above:
+    value: 14
+    unit: m2
+    kind: estimate
+    note: Side area above the water at rest, for windage. About LOA x 1.3 m of topsides plus 3 m2 of console, T-top and people; a side drawing would replace it.
+  hull.lateral_area_below:
+    value: 4.3
+    unit: m2
+    kind: estimate
+    note: Side area under water at rest, for leeway. About LOA x 0.45 m plus the outboards' legs; a side drawing would replace it. Less on the plane.
+  helm.eye_height:
+    value: 2.2
+    unit: m
+    kind: estimate
+    note: Eye of a standing helmsman above the water. Cockpit sole about 0.5 m above it plus 1.7 m; a photograph with a known scale would replace it.
+
+  # ---------------------------------------------------------------- engines and speed
+  engine.power:
+    value: 447
+    unit: kW
+    kind: published
+    source: boattest
+    note: Two 300 hp Mercury Verados, the engines tested. Twin 225 and 250 hp were also sold.
+  performance.speed_at_rpm:
+    value: [[600, 1.18], [1000, 2.42], [1500, 3.50], [2000, 4.01], [2500, 5.09], [2750, 6.89], [3000, 8.95], [3250, 11.21],
+            [3500, 13.12], [4000, 15.95], [4500, 18.47], [5000, 20.83], [5500, 23.15], [6000, 24.80], [6300, 25.52]]
+    unit: rpm, m/s
+    kind: published
+    source: boattest
+    note: 2.3 to 49.6 knots, converted at 0.51444 m/s. Calm sea, wind under 5 mph. The hump between 2500 and 3000 rpm is the boat climbing onto the plane.
+  performance.time_0_30mph:
+    value: 8.5
+    unit: s
+    kind: published
+    source: boattest
+    note: From rest to 13.4 m/s at full throttle; 8.8 s in the text of the same page.
+
+  # ---------------------------------------------------------------- handling
+  handling.speed_time_constant:
+    value: 11
+    unit: s
+    kind: estimate
+    note: How fast speed follows the throttle, as one exponential lag. It is the lag that reaches 13.4 m/s of 25.5 in performance.time_0_30mph (11.4 s).
+  handling.turn_radius:
+    value: 15
+    unit: m
+    kind: estimate
+    note: Tightest radius at low speed, wheel hard over. Under two lengths, a guess for twin outboards; a GPS track of a circle would replace it.
+  handling.turn_acceleration:
+    value: 4.0
+    unit: m/s2
+    kind: estimate
+    note: Sideways acceleration that limits turns at speed, wheel hard over (0.4 g, a hard but ordinary turn), so the radius at 25 knots is about 40 m. Logged turns would replace it.
+  handling.wheel_time:
+    value: 1.5
+    unit: s
+    kind: estimate
+    note: Wheel from amidships to hard over.
+  handling.sea_speed_loss:
+    value: 0.25
+    unit: 1/m
+    kind: estimate
+    note: Share of calm-water speed lost per metre of significant height into a head sea, a quarter of that running before it. A guess from how a skipper slows down, not a resistance calculation; a rough-water trial would replace it.

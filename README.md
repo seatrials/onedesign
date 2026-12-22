@@ -17,6 +17,9 @@ Every number has a unit, a kind and a source. The kinds are published, class rul
 | 10.5 m keelboat, five crew | 4.2 m singlehander | 15 m foiling catamaran, six crew |
 | [rotate the boat in 3D](docs/models/j105_boat.stl) · [its crew](docs/models/j105_crew.stl) | [rotate the boat in 3D](docs/models/ilca7_boat.stl) · [its sailor](docs/models/ilca7_crew.stl) | [rotate the boat in 3D](docs/models/f50_boat.stl) · [its crew](docs/models/f50_crew.stl) |
 
+The **Boston Whaler 280 Outrage** (`outrage280`), an 8.5 m centre console with twin outboards, is here as numbers only:
+particulars, speed against rpm and handling, for the navigation sim (pelorus). It has no geometry yet.
+
 All images are physically based renders (Mitsuba 3) of the exported geometry, not illustrations. The panel seams, battens and draft stripes are drawn on the sails for the renders only: the ILCA's layout is traced from the class diagram, the J/105's judged from a photo, the F50's partly estimated. They are not in the STLs. The 3D links open GitHub's model viewer: drag to rotate, scroll to zoom. The boat and its crew are separate files, as they are in every export.
 
 <details><summary>Still renders</summary>
