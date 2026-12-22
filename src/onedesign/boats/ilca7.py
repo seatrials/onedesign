@@ -9,7 +9,6 @@ from __future__ import annotations
 import math
 
 import numpy as np
-import yaml
 from scipy.optimize import brentq
 
 from .. import spec as specmod

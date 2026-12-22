@@ -165,6 +165,7 @@ bare = j105.build("upwind", crew=False)
 - **Get a version:** `git checkout v0.3.0`, or pin it with pip as above. `main` may be ahead of the last version.
 - **Which version made a file:** every STL has it in its header (`head -c 80 boat.stl`), as do `physics_*.json` and `boat.glb`. `onedesign --version` gives the installed one.
 - **Kept honest by a test:** `tests/test_version.py` fails if a boat's shape changes without a new version.
+- **Checked on GitHub:** every pull request, and every push to `main` or of a version tag, runs the tests on Python 3.10 and 3.12, builds each boat from a clean install, and on a tag checks that it names the version ([ci.yml](.github/workflows/ci.yml)).
 
 ## What `onedesign build j105` writes, per configuration
 
