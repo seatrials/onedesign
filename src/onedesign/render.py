@@ -143,6 +143,7 @@ MATERIALS = {
     "kite": dict(type="diffuse", diffuse=[0.75, 0.12, 0.45], twosided=True),
     "deck": dict(type="roughplastic", diffuse=[0.82, 0.82, 0.80], alpha=0.25),
     "topsides": dict(type="roughplastic", diffuse=[0.86, 0.86, 0.84], alpha=0.06),
+    "glass": dict(type="roughplastic", diffuse=[0.10, 0.14, 0.15], alpha=0.03),
     "wire": dict(type="roughconductor", material="Cr", alpha=0.25),
     "line": dict(type="diffuse", diffuse=[0.55, 0.55, 0.5]),
     "fitting": dict(type="roughconductor", material="Al", alpha=0.2),
@@ -152,6 +153,10 @@ MATERIALS = {
     "crew": dict(type="roughplastic", diffuse=[0.05, 0.06, 0.09], alpha=0.3),          # dark sailing kit
     "crew_light": dict(type="roughplastic", diffuse=[0.55, 0.57, 0.6], alpha=0.3),
 }
+
+
+PARTS = {"hull": "hull", "wing": "wing", "flap": "wing", "console": "hull", "seat": "deck", "lounge": "deck", "hardtop": "hull", "radar": "hull",
+         "windscreen": "glass", "engine_port": "hull_dark", "engine_starboard": "hull_dark"}      # any other solid is a spar
 
 
 def wave_normalmap(path, n=1024, seed=3):
@@ -236,7 +241,7 @@ def boat_meshes(boat, kinds: dict | None = None, split_deck: bool = False, struc
     kinds = kinds or {}
     out = {}
     for n, m in boat.solids.items():
-        k = kinds.get(n, "hull" if n == "hull" else "wing" if n in ("wing", "flap") else "spar")
+        k = kinds.get(n, PARTS.get(n, "spar"))
         if n == "hull" and split_deck:
             # deck: faces looking up; topsides and bottom: the rest (each can take its own colour)
             up = m.face_normals[:, 2] > 0.55

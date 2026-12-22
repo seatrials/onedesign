@@ -58,10 +58,9 @@ def test_new_photo_readings():
     assert 0.4 < _script("f50_hull_width").result()["width"] < 0.65
 
 
-def test_a_boat_can_be_particulars_only():
+def test_whaler_speeds_are_as_printed():
     from onedesign import spec
     b = spec.load("outrage280")
-    assert "outrage280" in spec.available() and not b.lines_raw
     rpm, speed = zip(*b.q("performance.speed_at_rpm"))
     knots = (2.3, 4.7, 6.8, 7.8, 9.9, 13.4, 17.4, 21.8, 25.5, 31.0, 35.9, 40.5, 45.0, 48.2, 49.6)     # as printed
     assert list(speed) == pytest.approx([k * 0.51444 for k in knots], abs=0.006) and list(rpm) == sorted(rpm)

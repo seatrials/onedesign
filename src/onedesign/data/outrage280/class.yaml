@@ -1,6 +1,7 @@
-# Boston Whaler 280 Outrage: particulars and handling only. There is no hull geometry yet (no lines.yaml, no
-# boats/outrage280.py). It is here for the navigation sim (pelorus), which needs a powered boat whose throttle, speed
-# and draft are real. A production boat rather than a racing class: every hull is the same, there are no class rules.
+# Boston Whaler 280 Outrage: particulars, handling and shape. The powered boat of the navigation sim (pelorus) and of
+# sailrl. A production boat rather than a racing class: every hull is the same, there are no class rules. No lines are
+# public: the outline is traced from the builder's plan view, the heights are read from the builder's photograph
+# (lines.yaml), and the bottom is a deep V at the published deadrise. Its draft at the published weights checks it.
 # Schema: docs/SCHEMA.md. Units SI (m, kg, m/s). Frame: x forward of the aftmost point of the hull, y to port, z up
 # from the design waterline (DWL).
 schema: onedesign/class/1
@@ -21,6 +22,12 @@ sources:
     url: https://boattest.com/boats/boston-whaler/280-outrage-2019.md
     files: [sources/outrage280/boattest_280_outrage_2019.md]
     accessed: 2026-12-21
+  bw_spec_2020:
+    title: Boston Whaler, "2020 model year 280 Outrage" (specification sheet)
+    url: https://bostonwhaler.co.uk/pdfs/Outrage/280-OUTRAGE-2020-SPEC-SHEET-2.pdf
+    files: [sources/outrage280/bw_280_outrage_2020_spec_sheet.pdf, sources/outrage280/bw_280_outrage_2020_spec_sheet.md,
+            sources/measurements/outrage280_from_spec_sheet.py]
+    accessed: 2026-12-22
 
 quantities:
   # ---------------------------------------------------------------- hull
@@ -36,6 +43,8 @@ quantities:
     kind: published
     source: boattest
     note: 9 ft 4 in.
+    alternatives:
+      - {value: 2.84, source: bw_spec_2020, note: the same 9 ft 4 in, converted by the builder}
   hull.draft:
     value: 0.56
     unit: m
@@ -65,21 +74,127 @@ quantities:
     kind: published
     source: boattest
     note: 9,736 lb, as she ran for performance.speed_at_rpm (three aboard, half fuel, full water).
-  hull.lateral_area_above:
-    value: 14
-    unit: m2
+  hull.weight_loaded:
+    value: 4065
+    unit: kg
+    kind: published
+    source: bw_spec_2020
+    note: 8,961 lb with engines, fuel and water. The model draws 0.51 m at this weight and 0.56 m at 4,900 kg; the sheet does not say at which load it gives the draft.
+  hull.weight_no_engines:
+    value: 2812
+    unit: kg
+    kind: published
+    source: bw_spec_2020
+    note: 6,200 lb, dry.
+  hull.maximum_load:
+    value: 1701
+    unit: kg
+    kind: published
+    source: bw_spec_2020
+    note: 3,750 lb, the maximum weight capacity (people and gear).
+  hull.interior_freeboard:
+    value: 0.71
+    unit: m
+    kind: published
+    source: bw_spec_2020
+    note: 28 in, cockpit sole to the top of the gunwale. A hatch on the sole seen in the builder's photograph agrees to 0.08 m.
+  hull.transom_height:
+    value: 0.64
+    unit: m
+    kind: published
+    source: bw_spec_2020
+    note: 25 in, keel to the engines' mounting edge (the bottom of the motorwell).
+  hull.bridge_clearance:
+    value: 2.60
+    unit: m
+    kind: published
+    source: bw_spec_2020
+    note: 8 ft 6.5 in, waterline to the top of the hardtop.
+  hull.bridge_clearance_radar:
+    value: 3.04
+    unit: m
+    kind: published
+    source: bw_spec_2020
+    note: 9 ft 11.5 in, waterline to the top of the radar. Sets the height of the camera solved for lines.yaml.
+  hull.chine_rise:
+    value: [[0.0, 0.0], [0.5, 0.0], [0.62, 0.03], [0.74, 0.13], [0.84, 0.32], [0.92, 0.58], [0.97, 0.80], [1.0, 0.94]]
+    unit: m
     kind: estimate
-    note: Side area above the water at rest, for windage. About LOA x 1.3 m of topsides plus 3 m2 of console, T-top and people; a side drawing would replace it.
+    note: How far the chine climbs towards the bow, against x / LOA, above its height aft (which hull.deadrise and hull.chine_breadth give). By eye, from deep-V centre consoles; the deadrise sharpens forward with it. The hull's lines or a scan would replace it.
+  hull.chine_breadth:
+    value: [[0.0, 0.84], [0.55, 0.84], [0.7, 0.78], [0.82, 0.62], [0.92, 0.38], [1.0, 0.08]]
+    unit: ""
+    kind: estimate
+    note: The chine's half breadth against x / LOA, as a share of half the beam. By eye, from deep-V centre consoles. The weight she carries hardly depends on it (0.7 to 0.97 moves the displacement by 3 %), her stiffness does. The hull's lines would replace it.
+  hull.deck_camber:
+    value: 0.03
+    unit: m
+    kind: estimate
+    note: Crown of the foredeck, by eye.
+  hull.lateral_area_above:
+    value: 11.0
+    unit: m2
+    kind: drawing
+    source: bw_spec_2020
+    note: Side area above the water at rest, for windage, engines included and people left out. The built model's silhouette (derived.lateral_area_above). Was an estimate, 14.
   hull.lateral_area_below:
     value: 4.3
     unit: m2
-    kind: estimate
-    note: Side area under water at rest, for leeway. About LOA x 0.45 m plus the outboards' legs; a side drawing would replace it. Less on the plane.
+    kind: drawing
+    source: bw_spec_2020
+    note: Side area under water at rest, for leeway, engines down. The built model's silhouette (derived.lateral_area_below), which confirms the earlier estimate. Less on the plane.
   helm.eye_height:
-    value: 2.2
+    value: 2.0
+    unit: m
+    kind: drawing
+    source: bw_spec_2020
+    note: Eye of a standing helmsman above the water, read from the builder's photograph (lines.yaml profile.helmsman_eye). The sole is 0.32 m above the water. Was an estimate, 2.2.
+
+  # ---------------------------------------------------------------- weights and balance
+  balance.cg_height:
+    value: 0.35
     unit: m
     kind: estimate
-    note: Eye of a standing helmsman above the water. Cockpit sole about 0.5 m above it plus 1.7 m; a photograph with a known scale would replace it.
+    note: Centre of gravity above the DWL, loaded. About at the cockpit sole, with the hull, tanks and lounge below it and the engines, console, hardtop and people above. An inclining test would replace it. Fore and aft it is not estimated; the build puts it over the centre of buoyancy, where a boat that floats level has it.
+  balance.roll_radius:
+    value: 1.0
+    unit: m
+    kind: estimate
+    note: Radius of gyration in roll, 0.35 of the beam, the usual figure for small craft. A roll test would replace it.
+  balance.yaw_radius:
+    value: 2.13
+    unit: m
+    kind: estimate
+    note: Radius of gyration in yaw and pitch, 0.25 of the length, the usual figure. With 600 kg of engines at the stern it may be more.
+
+  # ---------------------------------------------------------------- deck and engines
+  deck.sole_height:
+    value: 0.32
+    unit: m
+    kind: drawing
+    source: bw_spec_2020
+    note: Cockpit sole above the DWL. The gunwale's height (lines.yaml) less hull.interior_freeboard.
+  deck.furniture:
+    value: {lounge_height: 0.45, lounge_back: 0.95, bow_seat_height: 0.45, leaning_post_height: 0.95, windscreen_thickness: 0.04, hardtop_thickness: 0.12, leg_diameter: 0.05}
+    unit: m
+    kind: estimate
+    note: Heights above the sole of the lounge, bow seat and leaning post, and thicknesses, by eye from the builder's photograph. Their places and widths are traced (lines.yaml plan).
+  deck.radar:
+    value: {diameter: 0.61, height: 0.24}
+    unit: m
+    kind: drawing
+    source: bw_spec_2020
+    note: The dome in the builder's photograph is 66 px wide, 0.61 m (a 24 in dome).
+  engine.lower_unit:
+    value: {x: -0.33, leg_chord: 0.30, leg_thickness: 0.09, plate_z: -0.58, shaft_z: -0.74, propeller_diameter: 0.37, gearcase_diameter: 0.13, gearcase_length: 0.75}
+    unit: m
+    kind: estimate
+    note: Each outboard's leg below its cowl. The anti-ventilation plate just below the keel, the usual setting; the shaft 0.16 m under it. The propellers are 14 5/8 in (0.37 m), as BoatTEST ran her. The skeg reaches hull.draft_engines_down. The engine maker's drawing would replace it.
+  crew.weight:
+    value: 80
+    unit: kg
+    kind: estimate
+    note: One helmsman, standing at the wheel.
 
   # ---------------------------------------------------------------- engines and speed
   engine.power:
@@ -123,8 +238,26 @@ quantities:
     unit: s
     kind: estimate
     note: Wheel from amidships to hard over.
+  handling.running_trim:
+    value: [[0.0, 0.0], [3.5, 1.0], [5.5, 4.5], [7.0, 5.5], [9.0, 5.0], [13.0, 4.0], [20.0, 3.0], [26.0, 2.5]]
+    unit: m/s, deg
+    kind: estimate
+    note: Bow-up trim against speed in calm water. Highest while she climbs onto the plane (performance.speed_at_rpm shows where), a few degrees once planing, as deep-V hulls run. Video with a level horizon would replace it.
+  handling.bank_share:
+    value: 0.8
+    unit: ""
+    kind: estimate
+    note: How far she leans into a turn on the plane, as a share of the angle at which the turn would not be felt sideways (atan of sideways acceleration over gravity). Deep-V planing hulls bank nearly that much; below planing speed she hardly leans.
   handling.sea_speed_loss:
     value: 0.25
     unit: 1/m
     kind: estimate
     note: Share of calm-water speed lost per metre of significant height into a head sea, a quarter of that running before it. A guess from how a skipper slows down, not a resistance calculation; a rough-water trial would replace it.
+
+configurations:
+  underway:
+    sails: []
+    # standing at the wheel (traced on the plan), 0.3 m to port, as in the builder's photograph
+    crew:
+      - {role: helm, pose: stand, mass: 80, x: 3.30, side: centre, off_centre: 0.30, feet: 0.0, facing: 0}
+    note: Afloat at rest, level, engines down. On the plane she trims bow up and rises; that is not modelled here.

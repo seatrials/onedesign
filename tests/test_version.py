@@ -11,12 +11,13 @@ import numpy as np
 
 import onedesign
 from onedesign import export, figures
-from onedesign.boats import f50, ilca7, j105
+from onedesign.boats import f50, ilca7, j105, outrage280
 
 REPO = Path(__file__).resolve().parents[1]
 RECORD = Path(__file__).with_name("shapes.json")
 BOATS = {"j105": (j105, ("upwind", "downwind_a2")), "ilca7": (ilca7, ("upwind", "downwind")),
-         "f50": (f50, ("foiling_upwind", "foiling_downwind", "hullborne"))}
+         "f50": (f50, ("foiling_upwind", "foiling_downwind", "hullborne")),
+         "outrage280": (outrage280, ("underway",))}
 
 
 def shapes():
@@ -49,7 +50,7 @@ def test_changelog_leads_with_this_version():
 
 def test_committed_models_carry_a_version():
     files = sorted((REPO / "docs" / "models").glob("*.stl"))
-    assert len(files) == 6
+    assert len(files) == 8
     made_with = json.loads(RECORD.read_text())["version"]            # the last version to change a shape
     for p in files:
         name, v, cid, _ = export.version_of(p).split()
