@@ -69,7 +69,7 @@ as scripts that hold the points picked and reproduce the result.
 
 ## ILCA 7 (Laser)
 
-53 quantities: 19 rule, 11 estimate, 9 drawing, 7 published, 7 certificate.
+54 quantities: 19 rule, 11 estimate, 9 drawing, 8 published, 7 certificate.
 
 | quantity | value | kind | source | note, other values |
 |---|---|---|---|---|
@@ -81,6 +81,7 @@ as scripts that hold the points picked and reproduce the result.
 | `boat.weight_rigged` | 79.5 kg | certificate | day_2017 | Measured on one boat: "The total weight of the boat without the sail was found to be 79.5 kg" (hull, foils, mast, boom). peter_lindstrand_2014 gives 80 kg for "the dinghy with its appendages, rig and equipment". **Other values:** 80 (peter_lindstrand_2014) |
 | `boat.cg_rigged` | {"x": 2.0, "z": 0.4} m | estimate |  | day_2017 measured the CG of the boat without sail "12cm above the deck at the forward end of the cockpit". The forward end of the cockpit is placed 2.00 m forward of the transom on the class deck diagram (lines.yaml, deck.cockpit) and the deck there is about 0.28 m above the DWL (lines.yaml profile), so z = 0.28 + 0.12. Only the placing on our frame is ours. |
 | `crew.sailor_weight` | 80 kg | estimate |  | The sailor assumed for the sailing displacement. 80 kg is the nominal sailor of both hull studies (peter_lindstrand_2014 nominal case; day_2017 baseline 80 kg / 1.83 m, citing Goodison's 78-83 kg optimum) and sits in the published ideal ranges (wikipedia, citing Davidson: 80-84 kg ideal, 70-95 kg; ovington: 70-90 kg). The class sets no crew weight limit. |
+| `crew.hiking_reach_max` | 0.95 m | published | day_2017 | Furthest the sailor's centre of mass gets from the boat's centreline, fully hiked, upright boat. Day (2017) limits it to 95 % of the standing height of the centre of mass, itself 55 % of the sailor's height, with the feet on the centreline under the strap: 0.95 x 0.55 x 1.829 m = 0.956 m for the 80 kg sailor. schutz_2011 measured 0.79 +- 0.10 m on force plates (Table 2; a Laser, 3 sailors of 1.71 m) as the mean over upright and laid-back postures (hip at 90 and 180 deg), so the laid-back ones are further out. The drawn sailor (configurations.upwind) sits at 0.85 m: a posture held for a leg, not this limit. |
 | `crew.clothing_max` | 9 kg | rule | ilca_handbook_2024 | Rule 6(a), maximum total weight of the competitor's clothing and equipment (RRS 50.1(b)). Not in the displacement. |
 | `hull.displacement_design` | 160 kg | estimate |  | Sailing displacement defining the DWL: boat.weight_rigged (80 kg, rounded) + crew.sailor_weight (80 kg). Chosen to be the condition at which both measured hulls' hydrostatics are published (peter_lindstrand_2014 "Nominal", day_2017 "Level Trim 160 kg"), so the DWL is sourced for this weight. Sail (about 2 kg) and clothing excluded, as in those studies. |
 | `hull.volume_design` | 0.16 m3 | certificate | peter_lindstrand_2014 | Table A.2 "Nominal" (fresh water, 1000 kg/m3). Light 0.150 and heavy 0.170 m3 rows in hull.hydrostatics_table. |
@@ -139,6 +140,7 @@ as scripts that hold the points picked and reproduce the result.
 | magnander_2022 | Magnander (2022), Aerodynamic analysis of the bi-radial MKII sail for the ILCA 7, MSc thesis, Chalmers (mast stiffness and load tests) | https://zenodo.org/records/7864730 | `sources/ilca7/magnander_2022_msc.pdf`, `sources/ilca7/mast_bend_tests.md` |
 | anziam_laser_mast | ANZIAM Journal paper on the deflection of a Laser mast (rig trimmed indoors, and finite elements) | https://journal.austms.org.au/ojs/index.php/ANZIAMJ/article/view/2291/1351 | `sources/ilca7/anziam_laser_mast.pdf`, `sources/ilca7/mast_bend_tests.md` |
 | day_2017 | Day (2017), Performance prediction for sailing dinghies, Ocean Engineering (accepted manuscript; hull form from Day & Nixon 2014 optical measurement) | https://strathprints.strath.ac.uk/59980/1/Day_OE_2017_Performance_prediction_for_sailing_dinghies.pdf | `sources/ilca7/day_2017_oe_dinghy_performance.pdf` |
+| schutz_2011 | Schutz et al. (2011), A dynamometric method for the evaluation of hiking in Laser boats, Biomechanics in Sports 29, Portuguese J. Sport Sciences 11 (Suppl. 2) 931-934 | https://ojs.ub.uni-konstanz.de/cpa/article/view/4987/4629 |  |
 | wikimedia_svg | Wikimedia Commons "Laser dinghy.svg" (Gustavb, 2006; side view, MKI sail; not stated to be to scale) | https://commons.wikimedia.org/wiki/File:Laser_dinghy.svg | `sources/ilca7/wikimedia_laser_dinghy.svg`, `sources/ilca7/wikimedia_laser_dinghy_svg.md` |
 | wikipedia | Wikipedia, ILCA (dinghy) | https://en.wikipedia.org/wiki/ILCA_(dinghy) | `sources/ilca7/wikipedia_ilca_dinghy.md` |
 | ovington | Ovington Boats (ILCA builder), ILCA boat specifications | https://ovingtonboats.com/ilca-boat/ | `sources/ilca7/ovington_ilca_boat.md` |

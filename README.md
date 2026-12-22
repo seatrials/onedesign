@@ -146,7 +146,7 @@ Some sources may not be redistributed and are not in the repository. Where one i
 From another project, pin a version and build in code:
 
 ```python
-# pip install "onedesign @ git+https://github.com/seatrials/onedesign@v0.4.0"
+# pip install "onedesign @ git+https://github.com/seatrials/onedesign@v0.4.1"
 from onedesign.boats import j105, ilca7, f50, outrage280
 boat = j105.build("upwind")            # or "downwind_a2"; ilca7: "upwind", "downwind"; f50: "foiling_upwind", "foiling_downwind", "hullborne"; outrage280: "underway"
 boat.hull                              # closed trimesh: canoe body, coachroof, keel, bulb, rudder
@@ -162,7 +162,7 @@ bare = j105.build("upwind", crew=False)
 
 - **What changed:** [CHANGELOG.md](CHANGELOG.md), boat by boat.
 - **What a number means:** the second number goes up when a boat's shape or data changes, so older results may not compare. The third goes up for documents, pictures and tools only.
-- **Get a version:** `git checkout v0.4.0`, or pin it with pip as above. `main` may be ahead of the last version.
+- **Get a version:** `git checkout v0.4.1`, or pin it with pip as above. `main` may be ahead of the last version.
 - **Which version made a file:** every STL has it in its header (`head -c 80 boat.stl`), as do `physics_*.json` and `boat.glb`. `onedesign --version` gives the installed one.
 - **Kept honest by a test:** `tests/test_version.py` fails if a boat's shape changes without a new version.
 - **Checked on GitHub:** every pull request, and every push to `main` or of a version tag, runs the tests on Python 3.10 and 3.12, builds each boat from a clean install, and on a tag checks that it names the version ([ci.yml](.github/workflows/ci.yml)).

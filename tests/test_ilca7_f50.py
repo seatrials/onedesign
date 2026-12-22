@@ -263,3 +263,12 @@ def test_f50_wing_has_four_flaps():
     assert bent.solids["flap"].is_watertight
     with pytest.raises(ValueError):
         f50.build("foiling_upwind", trim=dict(flap=[1.0, 2.0, 3.0]), **kw)
+
+
+def test_ilca7_hiking_reach():
+    """The limit is Day's (2017) rule for the 1.829 m, 80 kg sailor; the drawn posture is inside it."""
+    b = ilca7.build("upwind")
+    reach = b.spec.q("crew.hiking_reach_max")
+    assert abs(reach - 0.95 * 0.55 * 1.829) < 0.01
+    (sailor,) = b.crew.values()
+    assert 0.8 * reach < -sailor.centre[1] < reach
