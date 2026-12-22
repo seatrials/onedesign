@@ -1,12 +1,20 @@
 # Changelog
 
-Each version is a git tag (`v0.4.0`). Pin one, and quote it with any result made from these boats.
+Each version is a git tag (`v0.4.1`). Pin one, and quote it with any result made from these boats.
 
 - **Second number (0.2 to 0.3):** a boat's shape, or a number it is built from, changed. Results made with the older version may not compare.
 - **Third number (0.2.0 to 0.2.1):** documents, pictures, tools or tests only. The boats are the same.
 
 Every STL carries its version, boat and configuration in its header (`head -c 80 boat.stl`), and `physics_*.json` and
 `boat.glb` carry them too. Files without one were made with 0.1.0, or with an unreleased copy between 0.1.0 and 0.2.0.
+
+## 0.4.1, 2026-12-22
+
+No boat changes shape: results made with 0.4.0 still compare.
+
+- New number for the ILCA 7: `crew.hiking_reach_max`, 0.95 m, how far from the centreline a fully hiked sailor's centre of
+  mass gets (Day 2017, checked against force-plate measurements by Schutz et al. 2011). The drawn sailor's 0.85 m is a
+  posture, not the limit: a simulator should use this number for the limit.
 
 ## 0.4.0, 2026-12-22
 

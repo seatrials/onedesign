@@ -60,6 +60,10 @@ sources:
     url: https://strathprints.strath.ac.uk/59980/1/Day_OE_2017_Performance_prediction_for_sailing_dinghies.pdf
     files: [sources/ilca7/day_2017_oe_dinghy_performance.pdf]
     accessed: 2026-12-16
+  schutz_2011:
+    title: Schutz et al. (2011), A dynamometric method for the evaluation of hiking in Laser boats, Biomechanics in Sports 29, Portuguese J. Sport Sciences 11 (Suppl. 2) 931-934
+    url: https://ojs.ub.uni-konstanz.de/cpa/article/view/4987/4629
+    accessed: 2026-12-22
   wikimedia_svg:
     title: Wikimedia Commons "Laser dinghy.svg" (Gustavb, 2006; side view, MKI sail; not stated to be to scale)
     url: https://commons.wikimedia.org/wiki/File:Laser_dinghy.svg
@@ -157,6 +161,18 @@ quantities:
       (peter_lindstrand_2014 nominal case; day_2017 baseline 80 kg / 1.83 m, citing Goodison's 78-83 kg optimum) and
       sits in the published ideal ranges (wikipedia, citing Davidson: 80-84 kg ideal, 70-95 kg; ovington: 70-90 kg).
       The class sets no crew weight limit.
+  crew.hiking_reach_max:
+    value: 0.95
+    unit: m
+    kind: published
+    source: day_2017
+    note: >-
+      Furthest the sailor's centre of mass gets from the boat's centreline, fully hiked, upright boat. Day (2017) limits it to
+      95 % of the standing height of the centre of mass, itself 55 % of the sailor's height, with the feet on the
+      centreline under the strap: 0.95 x 0.55 x 1.829 m = 0.956 m for the 80 kg sailor. schutz_2011 measured 0.79 +- 0.10 m
+      on force plates (Table 2; a Laser, 3 sailors of 1.71 m) as the mean over upright and laid-back postures (hip at
+      90 and 180 deg), so the laid-back ones are further out. The drawn sailor (configurations.upwind) sits at 0.85 m: a
+      posture held for a leg, not this limit.
   crew.clothing_max:
     value: 9
     unit: kg
