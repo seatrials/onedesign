@@ -232,9 +232,40 @@ as scripts that hold the points picked and reproduce the result.
 | commons_sf2023_photo | Gregory Varnum, "SailGP Season 3 Grand Final - San Francisco - May 2023 (3270) 41", Wikimedia Commons, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:SailGP_Season_3_Grand_Final_-_San_Francisco_-_May_2023_(3270)_41.jpg | `sources/f50/commons_sf2023_3270_41_gbr_beam.jpg`, `docs/renders/photos.yaml`, `docs/renders/matches.json` |
 | commons_photos | Wikimedia Commons photos of F50s (Sassnitz 2025 near beam-on; San Francisco 2023; Halifax 2024) | https://commons.wikimedia.org/wiki/Category:SailGP_yachts | `sources/f50/commons_Germany_SailGP_Sassnitz_2025_03.jpg`, `sources/f50/commons_sf2023_3270_41_gbr_beam.jpg`, `sources/f50/commons_ROCKWOOL_CANADA_SAIL_GRAND_PRIX_2024.jpg`, `sources/f50/commons_images.md` |
 
+## Boston Whaler 280 Outrage
+
+18 quantities: 9 published, 9 estimate.
+
+| quantity | value | kind | source | note, other values |
+|---|---|---|---|---|
+| `hull.loa` | 8.53 m | published | boattest | 28 ft 0 in. |
+| `hull.beam` | 2.85 m | published | boattest | 9 ft 4 in. |
+| `hull.draft` | 0.56 m | published | boattest | 22 in, the hull alone with the engines up. Under way use hull.draft_engines_down. |
+| `hull.draft_engines_down` | 0.95 m | estimate |  | What touches first under way, the outboards' skegs. About 0.4 m below the hull for 300 hp outboards; the builder's figure would replace it. |
+| `hull.deadrise` | 23 deg | published | boattest | At the transom. |
+| `hull.weight_dry` | 3802 kg | published | boattest | 8,383 lb. |
+| `hull.weight_tested` | 4416 kg | published | boattest | 9,736 lb, as she ran for performance.speed_at_rpm (three aboard, half fuel, full water). |
+| `hull.lateral_area_above` | 14 m2 | estimate |  | Side area above the water at rest, for windage. About LOA x 1.3 m of topsides plus 3 m2 of console, T-top and people; a side drawing would replace it. |
+| `hull.lateral_area_below` | 4.3 m2 | estimate |  | Side area under water at rest, for leeway. About LOA x 0.45 m plus the outboards' legs; a side drawing would replace it. Less on the plane. |
+| `helm.eye_height` | 2.2 m | estimate |  | Eye of a standing helmsman above the water. Cockpit sole about 0.5 m above it plus 1.7 m; a photograph with a known scale would replace it. |
+| `engine.power` | 447 kW | published | boattest | Two 300 hp Mercury Verados, the engines tested. Twin 225 and 250 hp were also sold. |
+| `performance.speed_at_rpm` | see class.yaml | published | boattest | 2.3 to 49.6 knots, converted at 0.51444 m/s. Calm sea, wind under 5 mph. The hump between 2500 and 3000 rpm is the boat climbing onto the plane. |
+| `performance.time_0_30mph` | 8.5 s | published | boattest | From rest to 13.4 m/s at full throttle; 8.8 s in the text of the same page. |
+| `handling.speed_time_constant` | 11 s | estimate |  | How fast speed follows the throttle, as one exponential lag. It is the lag that reaches 13.4 m/s of 25.5 in performance.time_0_30mph (11.4 s). |
+| `handling.turn_radius` | 15 m | estimate |  | Tightest radius at low speed, wheel hard over. Under two lengths, a guess for twin outboards; a GPS track of a circle would replace it. |
+| `handling.turn_acceleration` | 4.0 m/s2 | estimate |  | Sideways acceleration that limits turns at speed, wheel hard over (0.4 g, a hard but ordinary turn), so the radius at 25 knots is about 40 m. Logged turns would replace it. |
+| `handling.wheel_time` | 1.5 s | estimate |  | Wheel from amidships to hard over. |
+| `handling.sea_speed_loss` | 0.25 1/m | estimate |  | Share of calm-water speed lost per metre of significant height into a head sea, a quarter of that running before it. A guess from how a skipper slows down, not a resistance calculation; a rough-water trial would replace it. |
+
+### Boston Whaler 280 Outrage: sources
+
+| key | what | where | files |
+|---|---|---|---|
+| boattest | BoatTEST, "Boston Whaler 280 Outrage (2019-)" | https://boattest.com/boats/boston-whaler/280-outrage-2019.md | `sources/outrage280/boattest_280_outrage_2019.md` |
+
 ## Every source file
 
-82 files, 38 of them not in the public repository.
+83 files, 38 of them not in the public repository.
 
 | file | from | by | licence | retrieved | in the repository | sha256 (first 16) |
 |---|---|---|---|---|---|---|
@@ -320,3 +351,4 @@ as scripts that hold the points picked and reproduce the result.
 | `sources/f50/commons_sf2023_3188.jpg` | https://commons.wikimedia.org/wiki/File:SailGP_Season_3_Grand_Final_-_San_Francisco_-_May_2023_(3188).jpg | Gregory Varnum | CC BY-SA 4.0 | 2026-12-21 | yes | `bbe117793ff28272` |
 | `sources/f50/tomlinson_turnock_prince_csys.pdf` | https://eprints.soton.ac.uk/469573/1/CSYS_Paper_Tomlinson_Turnock_Prince.pdf | Birch-Tomlinson, Turnock, Prince (24th Chesapeake Sailing Yacht Symposium, 2022) | not stated; not redistributed | 2026-12-21 | no | `576ee006eeacefc3` |
 | `sources/f50/tomlinson_turnock_prince_csys.txt` | https://eprints.soton.ac.uk/469573/1/CSYS_Paper_Tomlinson_Turnock_Prince.pdf | Birch-Tomlinson, Turnock, Prince (24th Chesapeake Sailing Yacht Symposium, 2022) | not stated; not redistributed | 2026-12-21 | no | `181f3112b78643d5` |
+| `sources/outrage280/boattest_280_outrage_2019.md` | https://boattest.com/boats/boston-whaler/280-outrage-2019.md | notes made for this project, from: BoatTEST, "Boston Whaler 280 Outrage (2019-)" | facts and short quotations; source text belongs to its owner | 2026-12-21 | yes | `4f9ded28b8c99b71` |
