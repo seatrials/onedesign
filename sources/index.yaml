@@ -678,3 +678,119 @@ files:
   retrieved: '2026-12-22'
   sha256: 81c7b2eeb24c50be36884a928965ef28681ea52df80d276a5d7176b60872e50f
   in_repo: true
+- path: sources/hobie16/hc16_manual_gb_201503.pdf
+  origin: https://media.hobie.com/digital_assets/hc16_manual_gb_201503.pdf
+  by: Hobie Cat Europe, assembly manual (rev. 12/2015)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-22'
+  sha256: 9582dadd9f1f2844ca29109f6871361d0aa350a7b5499f32ddf4c6ba7a971025
+  in_repo: false
+- path: sources/hobie16/hc16_manual_gb_201503_p1.svg
+  origin: https://media.hobie.com/digital_assets/hc16_manual_gb_201503.pdf
+  by: Hobie Cat Europe, assembly manual (rev. 12/2015)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-23'
+  sha256: cc41d3ad5d1c308c3366a4d4950f74edd59abf9a51d9e00f08bc7d764bb12695
+  in_repo: false
+  notes: page 1 as vector art, by pdftocairo -svg
+- path: sources/hobie16/hobie_16_manual_us_190109.pdf
+  origin: https://media.hobie.com/digital_assets/Hobie_16_Manual.pdf
+  by: Hobie Cat Company, Hobie 16 assembly manual (rev. 190109)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-22'
+  sha256: 7a82518d103ad7d7b26c5366599f78322470cfbe6a07990e639d52a86e079328
+  in_repo: false
+- path: sources/hobie16/hobie16_brochure_1971.pdf
+  origin: https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Brochure_2.pdf
+  by: Coast Catamaran, Hobie Cat 16 brochure (1971)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-22'
+  sha256: 9ef78cfeca21992a96ee8ec87f9ea896efc3d215c7ff75ba70a76f9cb9c780db
+  in_repo: false
+- path: sources/hobie16/hobie16_brochure_1971_p1.jpg
+  origin: https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Brochure_2.pdf
+  by: Coast Catamaran, Hobie Cat 16 brochure (1971)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-23'
+  sha256: bfa9a715a55f4cbee99356f7378aabd041b44f37533be7df8e75435fd9ff5537
+  in_repo: false
+  notes: the cover, extracted by pdfimages
+- path: sources/hobie16/hobie16_brochure_1971_p4.jpg
+  origin: https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Brochure_2.pdf
+  by: Coast Catamaran, Hobie Cat 16 brochure (1971)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-23'
+  sha256: 2cd0e660d1595ceaf9f123354087fd4e9333b7bc635d0b534ff7493cefd86024
+  in_repo: false
+  notes: page 4, extracted by pdfimages
+- path: sources/hobie16/hobie16_brochure_1970s.pdf
+  origin: https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Brochure_1.pdf
+  by: Coast Catamaran, Hobie Cat 16 brochure (1970s)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-22'
+  sha256: c6a7cd14c0d550cca0d2776aea5b95a490308935a523be08e385a809487c67ac
+  in_repo: false
+- path: sources/hobie16/hobie_cat_brochure_1987.pdf
+  origin: https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_Brochure.pdf
+  by: Hobie Cat Company, brochure (1987)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-22'
+  sha256: bc543e1eabcb63d9ec880630e7a4a9324e9580b32219ecc1e45eb57b14ed0727
+  in_repo: false
+- path: sources/hobie16/hobie16_article_1997.pdf
+  origin: https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Article.pdf
+  by: Hobie Cat 16 web page, printed 1997
+  licence: not stated; not redistributed
+  retrieved: '2026-12-22'
+  sha256: 4b04d70f55d52c44595b332646c91809b7440ab996ee49fcce9aa16d573477af
+  in_repo: false
+- path: sources/hobie16/ihca_class_rules_2025.pdf
+  origin: https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Racing_Rules.pdf
+  by: International Hobie Class Association, Class Rules 2025-2028 (rev. 1 June 2025)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-22'
+  sha256: 44b5eba2d8d63aa1f1b040a08cc24ac1dafbed312194ae7a7063ed9be433fdc2
+  in_repo: false
+- path: sources/hobie16/ihca_class_rules_2015.pdf
+  origin: https://www.sailing.org/tools/documents/HCAT2015CR011015a-[19163].pdf
+  by: International Hobie Class Association, Rule Book 2013-2016 (rev. 151001)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-22'
+  sha256: 2c97cc25322dd51d2f9269b540359e7726ce176d41d66aeae6f671b6e96663f9
+  in_repo: false
+- path: sources/hobie16/ihca_class_rules_2015.txt
+  origin: https://www.sailing.org/tools/documents/HCAT2015CR011015a-[19163].pdf
+  by: International Hobie Class Association, Rule Book 2013-2016 (rev. 151001)
+  licence: not stated; not redistributed
+  retrieved: '2026-12-22'
+  sha256: e89f9c0736200150080397a3f29b85df71a5a2f3a8a66284ac55183fbfc78fee
+  in_repo: false
+  notes: text extracted with pdftotext
+- path: sources/hobie16/largiader_hobie_history.html
+  origin: https://largiader.com/hobie/history/
+  by: Jim Largiader
+  licence: not stated; not redistributed
+  retrieved: '2026-12-22'
+  sha256: 4f57cfdebc945a611c6416ce330fb1855753328ba3f37d9de7eba07cf469e251
+  in_repo: false
+- path: sources/hobie16/hobie_2010_models_page.html
+  origin: https://media.hobie.com/2010_archive/sailing/models_hobie16.html
+  by: Hobie Cat Company
+  licence: not stated; not redistributed
+  retrieved: '2026-12-22'
+  sha256: 16dc4e5f9cc0224e823c19f5c801fbe6566252fd3cd7e9855b5bbb3b8cefd7b7
+  in_repo: false
+- path: sources/hobie16/hobie16_web_figures.md
+  origin: https://www.hobie.com/sail/hobie-16/
+  by: notes made for this project, from the seven web pages named in it
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-23'
+  sha256: 8ea4a3da7a16d12f472e26a3d9d57aa30f136f9245e0d2cba6fedbea1165f144
+  in_repo: true
+- path: sources/hobie16/hobie16_documents.md
+  origin: https://media.hobie.com/digital_assets/hc16_manual_gb_201503.pdf
+  by: notes made for this project, from the manuals, brochures and class rules named in it
+  licence: facts and short quotations; source text belongs to its owner
+  retrieved: '2026-12-23'
+  sha256: 964524a613386dcafe171cbfdd5a16b4c7d8233306569b79b222a00202b2548f
+  in_repo: true

@@ -18,6 +18,8 @@ redistributed (see `../index.yaml`) need your own copy of it.
 | `f50_wing_joints.py` | two photos of the 24 m wing | joints 6.9, 12.7 and 18.4 m above the foot: four flaps | `wing.flap_segments`, `wing.flap_joints` |
 | `f50_rudder_and_draft.py` | San Francisco photo; the model's hydrostatics | rudders 0.60 and 0.61 m; draft 0.332 m | `rudder.x`, `hull.draft_hullborne` |
 | `outrage280_from_spec_sheet.py` | the builder's plan view and photograph | outline; sheer 1.03 to 1.17 m, stem, hardtop; eye 2.0 m; fit 2 px rms | `outrage280/lines.yaml` |
+| `hobie16_from_drawings.py` | Hobie Cat Europe's vector side view (2015); the 1971 brochure's plan and front view | hull, frame, rig and sails; mast within 1 % of the published length, main 13.70 m² against 13.77, battens within 0.1 m of taped ones | `hobie16/lines.yaml`, `class.yaml` |
+| `hobie16_hull_against_1971_photo.py` | the 1971 brochure's cover photograph | the hull's edges, 8 mm rms from the model's; nothing was changed for it | a check only |
 | `tracing/ilca7_svg_hull.py`, `ilca7_svg_lines.py` | Commons side view | keel line, sheer, deck, foils | `ilca7/lines.yaml` |
 | `tracing/ilca7_deck_plan.py` | class hull diagram, p. 33 | half breadths | `ilca7/lines.yaml` |
 | `tracing/photo_to_model.py` | solved cameras | places on deck | crew positions |

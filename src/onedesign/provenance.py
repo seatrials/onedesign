@@ -19,7 +19,7 @@ import yaml
 from . import spec as specmod
 
 REPO = Path(__file__).resolve().parents[2]
-BOATS = ("j105", "ilca7", "f50", "outrage280")
+BOATS = ("j105", "ilca7", "f50", "outrage280", "hobie16")
 FIELDS = ("path", "origin", "by", "licence", "retrieved", "sha256", "in_repo")
 
 

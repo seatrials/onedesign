@@ -156,7 +156,8 @@ MATERIALS = {
 
 
 PARTS = {"hull": "hull", "wing": "wing", "flap": "wing", "console": "hull", "seat": "deck", "lounge": "deck", "hardtop": "hull", "radar": "hull",
-         "windscreen": "glass", "engine_port": "hull_dark", "engine_starboard": "hull_dark"}      # any other solid is a spar
+         "windscreen": "glass", "engine_port": "hull_dark", "engine_starboard": "hull_dark",
+         "frame": "fitting", "trampoline": "hull_dark", "tillers": "fitting"}      # any other solid is a spar
 
 
 def wave_normalmap(path, n=1024, seed=3):

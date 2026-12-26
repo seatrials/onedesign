@@ -16,7 +16,7 @@ import yaml
 from PIL import Image
 from shapely.geometry import MultiPolygon, Polygon
 
-from .boats import f50, ilca7, j105
+from .boats import f50, hobie16, ilca7, j105
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "out" / "drawings"
@@ -123,7 +123,7 @@ def _size(path):
     p = REPO / path
     if not p.exists():             # not redistributable: the size recorded with the lines traced from it
         from . import spec as specmod
-        return next(b["size_px"] for i in ("j105", "ilca7", "f50") for b in specmod.load(i).lines_raw.values()
+        return next(b["size_px"] for i in ("j105", "ilca7", "f50", "hobie16") for b in specmod.load(i).lines_raw.values()
                     if isinstance(b, dict) and b.get("image") == path)
     if p.suffix == ".svg":
         import re
@@ -301,11 +301,56 @@ def _f50(out):
           rows)
 
 
+def _hobie16(out):
+    b = _centred(hobie16, "upwind", ["main", "jib"])
+    L, q, S = b.lines, b.spec.q, b.spec.lines_raw["side"]
+    c, z_k = L.c, b.derived["draft"]["value"]
+    f = lambda v: np.column_stack([c["x_stern_px"] + v[:, 0] / L.k, c["keel_px"] - (v[:, 1] + z_k) / L.k])
+    inv = lambda p: L.m(p) - [0, z_k]
+    lay = _layers(b, 0, 2, f)
+    lay["extra"] = _line([[0, 0], [L.loa, 0]], f)
+    hull, boom = _silhouette(b.solids["hull"], 0, 2), _silhouette(b.solids["boom"], 0, 2)
+    blade = hull.intersection(shapely.box(-1, -9, -0.001, 9))
+    main, jib = (Polygon(_sail_outline(b.sails[n])[:, [0, 2]]).buffer(0) for n in ("main", "jib"))
+    rud = inv(S["rudder"])
+    rows = [
+        _row("bottom of the hull", inv(S["keel_line"])[1:-1], hull, "bottom", TRACED),
+        _row("deck, top of the lip", inv(S["deck_top"])[1:], hull, "top", TRACED),
+        _row("rudder, after edge", rud[:3], blade, "aft", TRACED),
+        _row("rudder, fore edge", rud[-5:], blade, "fwd", TRACED),
+        _row("main, leech", inv(S["main"])[2:-2], main, "aft", "flat outline from this drawing, flown with camber",
+             "camber draws the leech forward and the drawing shows the sail flat"),
+        _row("jib, leech", inv(S["jib"])[2:-3], jib, "aft", "flat outline from this drawing, flown with camber"),
+        *_point("masthead", b.points["masthead"][[0, 2]], inv([[299.0, 165.3]])[0], "published mast length",
+                "the drawing's mast is 8.16 m to the top of its sheave, the published one 8.08 m"),
+        *_point("boom end", b.points["boom_end"][[0, 2]], inv([S["boom"][1]])[0], "boom length from this drawing, hung from the flown main"),
+    ]
+    _comp(out, "Hobie 16", "Side view over the drawing in Hobie Cat Europe's manual", S["image"], lay,
+          "Scaled from the hull's length alone. Sails sheeted to the centreline.", rows)
+    P = b.spec.lines_raw["plan"]
+    k = P["calibration"]
+    kx = (k["y_stern_px"] - k["y_bow_px"]) / L.loa
+    px = [np.asarray(P[n], float) for n in ("left_outer", "left_inner", "right_inner", "right_outer")]
+    ky = (px[3][:, 0].max() - px[0][:, 0].min()) / q("hull.beam")
+    mid = lambda row: k["centre_x_px"] + k["tilt"] * (row - k["centre_y_px"])           # the scan leans by half a degree
+    f = lambda v: np.column_stack([mid(k["y_stern_px"] - v[:, 0] * kx) - v[:, 1] * ky, k["y_stern_px"] - v[:, 0] * kx])
+    inv = lambda p: np.column_stack([(k["y_stern_px"] - p[:, 1]) / kx, (mid(p[:, 1]) - p[:, 0]) / ky])
+    both = _silhouette(b.solids["hull"], 0, 1)
+    port, stbd = both.intersection(shapely.box(0, 0, 9, 9)), both.intersection(shapely.box(0, -9, 9, 0))
+    rows = [_row("left hull, outboard edge", inv(px[0]), port, "top", TRACED), _row("left hull, inboard edge", inv(px[1]), port, "bottom", TRACED),
+            _row("right hull, inboard edge", inv(px[2]), stbd, "top", TRACED), _row("right hull, outboard edge", inv(px[3]), stbd, "bottom", TRACED)]
+    for r in rows:
+        r.update(words=("to port", "to starboard"), why="the model has the mean of the two hulls, which the drawing does not make quite alike")
+    _comp(out, "Hobie 16", "Plan over the 1971 brochure", P["image"], _layers(b, 0, 1, f, sails=False, solids=["hull", "frame"]),
+          "Bow up. The drawing's length and beam are not at one scale: each axis is scaled on its own published dimension.", rows)
+
+
 def comparisons():
     out = []
     _j105(out)
     _ilca7(out)
     _f50(out)
+    _hobie16(out)
     return out
 
 
@@ -335,6 +380,8 @@ REFS = [
     ("ILCA 7", "sources/ilca7/ilca_measurement_bylaw-42.png", "Measurement bylaw (p. 42)"),
     ("ILCA 7", "sources/ilca7/ilca_measurement_bylaw-43.png", "Measurement bylaw (p. 43)"),
     ("F50", "sources/f50/sailgp_f50_page_render.png", "SailGP's F50 render"),
+    ("Hobie 16", "sources/hobie16/ihca_class_rules_2025.pdf", "Class rules 2025 (PDF)"),
+    ("Hobie 16", "sources/hobie16/hobie16_brochure_1971.pdf", "1971 brochure (PDF)"),
 ]
 
 
@@ -505,7 +552,7 @@ def export_public(out=REPO / "docs" / "drawings"):
     from matplotlib.patches import PathPatch
     from . import spec as specmod
     out.mkdir(parents=True, exist_ok=True)
-    ids = {"J/105": "j105", "ILCA 7": "ilca7", "F50": "f50"}
+    ids = {"J/105": "j105", "ILCA 7": "ilca7", "F50": "f50", "Hobie 16": "hobie16"}
     colour = dict(hull="#d1342b", spars="#7a2a8c", crew="#e8891c", sails="#1f6fd1", extra="#1a9a5a")
     done, seen = [], {}
     for c in comparisons():
