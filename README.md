@@ -9,13 +9,26 @@ One sourced definition of each one-design boat. Every Seatrials project takes it
 
 Every number has a unit, a kind and a source. The kinds are published, class rule, certificate, official offsets, measured on a drawing, or estimate. Every build is checked against the sources it was not tuned to.
 
-**Version 0.4.0** (2026-12-22). The boats still change as better sources turn up, so pin a version and quote it with your results: [Versions](#versions).
+**Version 0.5.0** (2026-12-23). The boats still change as better sources turn up, so pin a version and quote it with your results: [Versions](#versions).
 
 | J/105 | ILCA 7 (Laser) | SailGP F50 |
 |:---:|:---:|:---:|
 | ![J/105 turning, upwind with five crew](docs/gallery/j105_turntable.gif) | ![ILCA 7 turning, upwind, hiking](docs/gallery/ilca7_turntable.gif) | ![F50 turning, foiling upwind](docs/gallery/f50_turntable.gif) |
 | 10.5 m keelboat, five crew | 4.2 m singlehander | 15 m foiling catamaran, six crew |
 | [rotate the boat in 3D](docs/models/j105_boat.stl) · [its crew](docs/models/j105_crew.stl) | [rotate the boat in 3D](docs/models/ilca7_boat.stl) · [its sailor](docs/models/ilca7_crew.stl) | [rotate the boat in 3D](docs/models/f50_boat.stl) · [its crew](docs/models/f50_crew.stl) |
+
+The **Hobie 16** (`hobie16`), a 5 m beach catamaran with two crew on the trapeze:
+
+| turning, upwind | with its crew lifted off | over the builder's side view |
+|:---:|:---:|:---:|
+| ![Hobie 16 turning, upwind](docs/gallery/hobie16_turntable.gif) | ![Hobie 16 crew lifted off](docs/gallery/hobie16_parts.png) | ![Hobie 16 over the lines of the builder's drawing](docs/drawings/hobie16_1.png) |
+| [rotate the boat in 3D](docs/models/hobie16_boat.stl) · [its crew](docs/models/hobie16_crew.stl) | [still render](docs/gallery/hobie16_sailing.png) | [plan view](docs/drawings/hobie16_2.png) |
+
+- **Sources:** the side view, rig and sails are the builder's own vector drawing; the hulls' breadths and section are a 1971 brochure's.
+- **Checked:** nothing is fitted to her draft, which comes to 0.253 m against 0.254 m published. Her hull's edges lie within 8 mm rms of
+  those in a photograph.
+- **Not settled:** her jib has 4.06 m² against 5.12 m² published, the hull's section is known only amidships, and sail cambers and sheeting
+  angles are estimates. See [her notes](src/onedesign/data/hobie16/NOTES.md).
 
 And a powered boat, the **Boston Whaler 280 Outrage** (`outrage280`), an 8.5 m centre console with twin outboards, for the
 navigation sim (pelorus) and sailrl's engine-driven test boat. It has speed against rpm and handling as well as a shape.
@@ -75,12 +88,14 @@ Each model over the drawings of its class. Where a drawing may not be redistribu
 Each sailor is a simple articulated body, posed for the job:
 - J/105: hiking on the rail, helming, trimming;
 - ILCA: hiking from the side deck;
-- F50: crouched or grinding in a pod.
+- F50: crouched or grinding in a pod;
+- Hobie 16: on the trapeze, or sitting on the side bar.
 
 Each body is watertight and weighs what the class says, at 1000 kg/m³:
 - J/105: 500 kg in five;
 - ILCA: 80 kg;
-- F50: 483 kg in six.
+- F50: 483 kg in six;
+- Hobie 16: 129.3 kg in two, the class minimum.
 
 Each body is also cut clear of the hull, so nothing overlaps.
 
@@ -139,16 +154,16 @@ python3.12 -m venv .venv && .venv/bin/pip install -e '.[figures,render,test]'
 .venv/bin/python -m pytest -q
 ```
 
-`onedesign build` and `check` cover the J/105 only so far. The ILCA 7, F50 and 280 Outrage are built in Python, as below; their STLs are in [docs/models](docs/models).
+`onedesign build` and `check` cover the J/105 only so far. The ILCA 7, F50, Hobie 16 and 280 Outrage are built in Python, as below; their STLs are in [docs/models](docs/models).
 
 Some sources may not be redistributed and are not in the repository. Where one is missing, the overlays use the lines traced from it, and a photo comparison that needs it is skipped.
 
 From another project, pin a version and build in code:
 
 ```python
-# pip install "onedesign @ git+https://github.com/seatrials/onedesign@v0.4.1"
-from onedesign.boats import j105, ilca7, f50, outrage280
-boat = j105.build("upwind")            # or "downwind_a2"; ilca7: "upwind", "downwind"; f50: "foiling_upwind", "foiling_downwind", "hullborne"; outrage280: "underway"
+# pip install "onedesign @ git+https://github.com/seatrials/onedesign@v0.5.0"
+from onedesign.boats import j105, ilca7, f50, outrage280, hobie16
+boat = j105.build("upwind")            # or "downwind_a2"; ilca7: "upwind", "downwind"; f50: "foiling_upwind", "foiling_downwind", "hullborne"; outrage280: "underway"; hobie16: "upwind", "downwind"
 boat.hull                              # closed trimesh: canoe body, coachroof, keel, bulb, rudder
 boat.sails["main"]                     # (n_luff, n_chord, 3) surface points
 boat.rigging["forestay"]               # polyline + diameter
@@ -162,7 +177,7 @@ bare = j105.build("upwind", crew=False)
 
 - **What changed:** [CHANGELOG.md](CHANGELOG.md), boat by boat.
 - **What a number means:** the second number goes up when a boat's shape or data changes, so older results may not compare. The third goes up for documents, pictures and tools only.
-- **Get a version:** `git checkout v0.4.1`, or pin it with pip as above. `main` may be ahead of the last version.
+- **Get a version:** `git checkout v0.5.0`, or pin it with pip as above. `main` may be ahead of the last version.
 - **Which version made a file:** every STL has it in its header (`head -c 80 boat.stl`), as do `physics_*.json` and `boat.glb`. `onedesign --version` gives the installed one.
 - **Kept honest by a test:** `tests/test_version.py` fails if a boat's shape changes without a new version.
 - **Checked on GitHub:** every pull request, and every push to `main` or of a version tag, runs the tests on Python 3.10 and 3.12, builds each boat from a clean install, and on a tag checks that it names the version ([ci.yml](.github/workflows/ci.yml)).

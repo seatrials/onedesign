@@ -15,7 +15,7 @@ Anything that is not a file we may keep (a web page) is transcribed there as Mar
 
 ```yaml
 schema: onedesign/class/1
-id: <id>                  # lower case, used everywhere (j105, ilca7, f50, outrage280)
+id: <id>                  # lower case, used everywhere (j105, ilca7, f50, outrage280, hobie16)
 name: <display name>
 frame: {x: ..., y: ..., z: ..., dwl: ...}   # see "Frame" below
 sources:

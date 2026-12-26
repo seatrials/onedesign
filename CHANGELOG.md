@@ -1,12 +1,25 @@
 # Changelog
 
-Each version is a git tag (`v0.4.1`). Pin one, and quote it with any result made from these boats.
+Each version is a git tag (`v0.5.0`). Pin one, and quote it with any result made from these boats.
 
 - **Second number (0.2 to 0.3):** a boat's shape, or a number it is built from, changed. Results made with the older version may not compare.
 - **Third number (0.2.0 to 0.2.1):** documents, pictures, tools or tests only. The boats are the same.
 
 Every STL carries its version, boat and configuration in its header (`head -c 80 boat.stl`), and `physics_*.json` and
 `boat.glb` carry them too. Files without one were made with 0.1.0, or with an unreleased copy between 0.1.0 and 0.2.0.
+
+## 0.5.0, 2026-12-23
+
+The J/105, ILCA 7, F50 and Whaler are unchanged: results made with 0.4.0 or 0.4.1 still compare.
+
+- New: Hobie 16 (`hobie16`), configurations `upwind` (both crew on the trapeze) and `downwind`. Side view, rig and sails come
+  from the builder's own vector drawing; the hulls' breadths and section from the 1971 brochure, a small scan.
+- Not fitted, and agreeing: she draws 0.253 m at the class's lightest racing weight (0.254 m published), and her hull's edges lie
+  within 8 mm rms of a photographed boat's.
+- Her jib has 4.06 m², not the 5.12 m² published: no set of edges found, taped or drawn, gives the published area.
+- Her section away from amidships, sail cambers, sheeting angles and crew places are estimates
+  (`src/onedesign/data/hobie16/NOTES.md`).
+- Two new crew poses, `trapeze` and `sit_low`.
 
 ## 0.4.1, 2026-12-22
 

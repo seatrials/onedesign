@@ -44,6 +44,10 @@ POSES = {
     # hiking a dinghy from the side deck, feet under the strap, body leaning out back over the water
     "hike": dict(torso=-62, head=-35, upper_arm=(120, 12), forearm=(75, 0), thigh=(92, 4), shank=(150, 0),
                  right=dict(upper_arm=(95, 25), forearm=(60, 10))),
+    # out on a trapeze: feet on the boat's edge, body nearly straight, hanging from the hips; hands at the sheet or tiller
+    "trapeze": dict(torso=-66, head=-40, upper_arm=(118, 14), forearm=(78, 0), thigh=(100, 5), shank=(108, 0), foot=22),
+    # sitting on a low frame (a catamaran's side bar), legs out along the trampoline
+    "sit_low": dict(torso=-6, head=0, upper_arm=(145, 14), forearm=(85, 0), thigh=(74, 10), shank=(116, 0), foot=40),
     # helming a keelboat from the side deck, tiller in the aft hand, mainsheet in the other
     "helm": dict(torso=-8, head=0, upper_arm=(150, 15), forearm=(95, 0), thigh=(88, 10), shank=(170, 0)),
     # crouched in a pod: squatting, upper body forward
@@ -148,7 +152,7 @@ class Member:
 
 def place(role, pose, mass, at, facing, anchor="seat", stature=1.80, basis="") -> Member:
     """A sailor with its seat point (anchor "seat") or the soles of its feet (anchor "feet", `at` z is the floor)
-    at `at`, facing `facing` (deg from +x towards +y, in the boat's frame)."""
+    or its ankles (anchor "ankles") at `at`, facing `facing` (deg from +x towards +y, in the boat's frame)."""
     m, J = sailor(pose, mass, stature)
     a = math.radians(facing)
     T = np.eye(4)
@@ -157,6 +161,8 @@ def place(role, pose, mass, at, facing, anchor="seat", stature=1.80, basis="") -
     off = np.asarray(at, float).copy()
     if anchor == "feet":
         off[2] -= m.bounds[0, 2]
+    elif anchor == "ankles":
+        off -= T[:3, :3] @ (J["ankle_left"] + J["ankle_right"]) / 2
     m.apply_translation(off)
     joints = {n: (T[:3, :3] @ v + off) if isinstance(v, np.ndarray) and v.shape == (3,) and n != "head_dir" else v
               for n, v in J.items()}
@@ -199,7 +205,8 @@ def layout(entries: list, top, half_breadth, solids, centre_y: float = 0.0, stat
     Each entry: role, pose, mass, x (m from the stern), side (windward | leeward | centre), then where across:
     `inboard` (m in from the hull's side at x; negative is outboard of it) or `off_centre` (m out from the hull's
     centreline, towards `side`); height: `z` (m above the sheer at x, default 0) for the seat point, or `feet` (m
-    above the sheer, usually negative, for a floor in a pod or cockpit); facing (deg: 0 forward, 90 inboard, -90
+    above the sheer, usually negative, for a floor in a pod or cockpit); or instead of all these `seat` or `ankles`,
+    [y, z] in the boat's frame (a trapeze sailor's ankles are at the boat's edge); facing (deg: 0 forward, 90 inboard, -90
     outboard, 180 aft). centre_y: the centreline of the hull the crew are on (a catamaran's windward hull).
     one_piece: see cut()."""
     from .mesh import union
@@ -215,6 +222,9 @@ def layout(entries: list, top, half_breadth, solids, centre_y: float = 0.0, stat
             y = hull_c + (s or 1.0) * float(e.get("off_centre", 0.0))
         zt = float(top(x))
         anchor, z = ("feet", zt + float(e["feet"])) if "feet" in e else ("seat", zt + float(e.get("z", 0.0)))
+        for k in ("seat", "ankles"):          # placed outright: [y, z] in the boat's frame
+            if k in e:
+                anchor, (y, z) = k, e[k]
         facing = float(e.get("facing", 0.0)) * (-s if s else 1.0)
         name = e.get("name") or f"{e['role']}"
         if name in out:

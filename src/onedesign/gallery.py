@@ -1,7 +1,7 @@
 """Overview renders for the README: each boat sailing with its crew, and each boat with its crew lifted off (the crew
 are separate objects, printed and meshed on their own).
 
-    python -m onedesign.gallery [j105 ilca7 f50 outrage280]
+    python -m onedesign.gallery [j105 ilca7 f50 outrage280 hobie16]
         -> docs/gallery/<id>_sailing.png, <id>_parts.png, <id>_turntable.gif; docs/models/<id>_boat.stl, <id>_crew.stl
 """
 
@@ -26,6 +26,7 @@ SHOTS = {
     "ilca7": dict(configuration="upwind", heel=4.0, az=-48.0, cam_z=1.8, fov=34.0, sun=(40.0, -110.0)),
     "f50": dict(configuration="foiling_upwind", heel=0.0, az=-35.0, cam_z=7.0, fov=34.0, sun=(35.0, -120.0)),
     "outrage280": dict(configuration="underway", heel=0.0, az=38.0, cam_z=3.2, fov=34.0, sun=(35.0, 70.0), size=(1100, 700)),
+    "hobie16": dict(configuration="upwind", heel=6.0, az=-48.0, cam_z=2.4, fov=34.0, sun=(40.0, -110.0)),
 }
 
 
@@ -83,7 +84,7 @@ def parts(cid, W=1100, H=1400, spp=64):
     mesher gets as separate files."""
     s = SHOTS[cid]
     boat = _build(cid, s["configuration"])
-    lift = {"j105": 2.2, "ilca7": 1.4, "f50": 2.5, "outrage280": 2.6}[cid]
+    lift = {"j105": 2.2, "ilca7": 1.4, "f50": 2.5, "outrage280": 2.6, "hobie16": 1.6}[cid]
     meshes = R.boat_meshes(boat, split_deck=True)
     for n, c in boat.crew.items():
         m = c.mesh.copy()

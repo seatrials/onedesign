@@ -286,9 +286,75 @@ as scripts that hold the points picked and reproduce the result.
 | boattest | BoatTEST, "Boston Whaler 280 Outrage (2019-)" | https://boattest.com/boats/boston-whaler/280-outrage-2019.md | `sources/outrage280/boattest_280_outrage_2019.md` |
 | bw_spec_2020 | Boston Whaler, "2020 model year 280 Outrage" (specification sheet) | https://bostonwhaler.co.uk/pdfs/Outrage/280-OUTRAGE-2020-SPEC-SHEET-2.pdf | `sources/outrage280/bw_280_outrage_2020_spec_sheet.pdf`, `sources/outrage280/bw_280_outrage_2020_spec_sheet.md`, `sources/measurements/outrage280_from_spec_sheet.py` |
 
+## Hobie 16
+
+43 quantities: 15 published, 13 drawing, 9 estimate, 6 rule.
+
+| quantity | value | kind | source | note, other values |
+|---|---|---|---|---|
+| `hull.loa` | 5.055 m | published | hobie_com | 16 ft 7 in, without the rudders. The mast to hull ratio of the manual's drawing confirms that they are left out. **Other values:** 5.04 (hobie_com); 5.11 (hc16_manual_eu) |
+| `hull.beam` | 2.413 m | published | hobie_com | 7 ft 11 in. **Other values:** 2.43 (boat_specs) |
+| `hull.centre_y` | 1.05 m | drawing | brochure_1971 | Each keel line from the boat's centreline, front view. One owner taped 85 in (2.16 m) between the outer edges of the keels at the front pylons (hobie_forum), against 2.10 m here between their centres. |
+| `hull.depth` | 0.473 m | drawing | hc16_manual_eu | Keel to the underside of the lip round the deck, at its lowest. The lip stands 0.04 m higher. |
+| `hull.deck_camber` | 0.01 m | estimate |  | How far the deck rises above its lip amidships. Photographs from abeam show no deck above the lip, so it is small. |
+| `hull.floor_to_bow` | 0.597 m | published | hobie_com | 23.5 in, standing on a floor. A check only; the hull rocks on its curved keel, so the sum of the two is what to compare. |
+| `hull.floor_to_stern` | 0.61 m | published | hobie_com | 24 in. The drawing gives 0.622 + 0.579 = 1.201 m for the two at the underside of the lip, 0.681 + 0.617 = 1.298 at its top, against 1.207 m. |
+| `hull.lwl` | 4.64 m | published | boat_specs | Its load is not said. A check only. |
+| `hull.draft` | 0.254 m | published | hobie_com | 10 in with the rudders up; the load is not said. A check only. **Other values:** 0.27 (boat_specs) |
+| `hull.draft_rudders_down` | 0.6 m | published | boat_specs | A check only. |
+| `hull.weight` | 145.15 kg | rule | ihca_rules_2025 | Rule 8, the least a fully assembled boat may weigh (320 lb); also the published weight. **Other values:** 142.9 (brochure_1971); [145, 155] (hc16_manual_eu) |
+| `hull.maximum_load` | 362 kg | published | h16_manual_us |  **Other values:** 240 (hc16_manual_eu) |
+| `hull.displacement_design` | 274.45 kg | rule | ihca_rules_2025 | The lightest boat and crew the class allows (145.15 + 129.3 kg, rules 8 and 7.1). Sets z = 0. |
+| `hull.water_density` | 1025 kg/m3 | estimate |  | Salt water at 15 to 20 C. |
+| `hull.centre_of_gravity_height` | 0.9 m | estimate |  | The bare boat's, above the keel; no weighing is public. Roughly 100 kg of hulls and frame at 0.5 m and 25 to 30 kg of rig at 3.5 m. Not used by the build. |
+| `frame.bar_diameter` | 0.078 m | drawing | brochure_1971 | Crossbars and side bars, read on the plan, 0.075 to 0.08 m. The real bars are not all round. |
+| `frame.side_y` | 1.045 m | drawing | brochure_1971 | Centre of each side bar from the centreline. |
+| `frame.crossbar_x` | {"aft": 0.902, "front": 2.931} m | drawing | hc16_manual_eu | Centre of each pylon. The 1987 brochure has the same drawing. The 1971 plan puts both about 0.14 m further forward; the 1971 cover photograph fits either, depending on how far away its camera was. **Other values:** {'aft': 1.05, 'front': 3.06} (brochure_1971) |
+| `frame.dolphin_striker_drop` | 0.17 m | drawing | brochure_1971 | How far the rod under the front crossbar drops at its post. Compulsory (ihca_rules_2025, 6.4). |
+| `frame.pylon_width` | [0.07, 0.05] m | estimate |  | Fore and aft, athwartships. The side view shows 0.06 to 0.08 m fore and aft; the other is a guess. |
+| `frame.trampoline_thickness` | 0.008 m | estimate |  | Thicker than the cloth, to keep the solid printable. |
+| `rudder.thickness` | {"top": 0.0258, "near_tip": 0.0127, "near_tip_at": 0.0508, "taper": 0.6096} m | rule | ihca_rules_2025 | Rule 1.2, the largest allowed: 25.8 mm, tapering over 0.61 m to 12.7 mm at 50.8 mm above the tip. The outline is the drawing's (lines.yaml, side.rudder); the class's profile plans are not public. The section is a NACA four-digit one, an estimate. |
+| `rudder.rake_setting` | 0.0286 m | published | h16_manual_us | 1-1/8 in, the standard rake adjustment. Recorded, not modelled apart from the drawing's own rake. |
+| `rudder.tiller_bar_length` | 1.93 m | published | hobie_forum | About 76 in between the tillers. |
+| `rig.mast_length` | 8.077 m | published | hobie_com | 26 ft 6 in. The manual's drawing gives 8.16 m to the top of the sheave. **Other values:** 7.92 (hc16_manual_eu) |
+| `rig.mast_rake` | 4.1 deg | drawing | hc16_manual_eu | Racers are said to rake it further; no figure was found. |
+| `rig.mast_section` | [0.1, 0.06] m | drawing | hc16_manual_eu | Fore and aft from the side view; athwartships is an estimate. |
+| `rig.boom_length` | 2.73 m | drawing | hc16_manual_eu |  |
+| `rig.boom_section` | [0.075, 0.05] m | estimate |  | High and wide. The side view shows about 0.09 m with its line widths; the width is a guess. |
+| `rig.shroud_length` | 5.747 m | published | largiader | 18 ft 10.25 in from 2009. The model's hounds to chainplate is 5.86 m: the wire and its adjuster plate. **Other values:** 5.766 (largiader); 5.842 (largiader) |
+| `rig.bridle_length` | 1.156 m | published | largiader | 3 ft 9.5 in. The model's crown to bow is 1.32 m, with the adjuster at the bow. **Other values:** 1.118 (ihca_rules_2025) |
+| `rig.wire_diameter` | see class.yaml | estimate | ihca_rules_2025 | The trapeze wires are the rule's least, 2.38 mm (9). The others are typical 1x19 wire and rope, not measured. |
+| `sails.main` | {"luff": 7.456, "foot": 2.679, "leech": 7.586, "head": 0.084} m | drawing | hc16_manual_eu | Straight distances between the corners. The outline with its roach is lines.yaml side.main. boat_specs gives P 7.45 m, and the eight battens agree with an owner's tape to 0.1 m or better. **Other values:** {'luff': 7.315, 'foot': 2.743, 'leech': 7.666, 'head': 0.102} (sail_data) |
+| `sails.main_area` | 13.77 m2 | published | boat_specs | The outline has 13.70 m2. **Other values:** 15.14 (brochure_1987) |
+| `sails.jib` | {"luff": 4.68, "foot": 1.647, "leech": 4.55} m | drawing | hc16_manual_eu |  **Other values:** {'luff': 4.661, 'foot': 1.664, 'leech': 4.521} (largiader); {'luff': 4.877, 'foot': 1.753, 'leech': 4.801} (sail_data); {'luff': 4.75, 'foot': 1.613, 'leech': 4.547} (hobie_forum) |
+| `sails.jib_area` | 4.06 m2 | drawing | hc16_manual_eu | The outline's, with its roach. The published 5.12 m2 (55 sq ft) does not fit any set of edges found, taped or drawn: the largest of them, 4.88 x 4.80 x 1.75 m, encloses 4.17 m2 as a triangle. Use this one for forces, the published one to compare ratings. **Other values:** 5.12 (boat_specs); 4.166 (sail_data) |
+| `sails.battens` | [2.654, 2.565, 2.413, 2.273, 2.057, 1.778, 1.461, 1.016] m | published | hobie_forum | One aftermarket mainsail, taped, foot to head. A check on the outline; the build uses the drawing. |
+| `sails.cambers` | {"main": [0.1, 0.42], "jib": [0.1, 0.38]} | estimate |  | Camber over chord, and where from the luff. No sail scan of the class was found. The battens set it, so it varies from boat to boat. |
+| `sails.spinnaker_area` | 17.65 m2 | rule | ihca_rules_2015 | Youth events only, the most allowed, on a 3.2 m bowsprit. Not modelled. |
+| `sails.structure` | {"main": {"traced": "main_panels"}, "jib": {"traced": "jib_panels"}} | drawing | hc16_manual_eu | The eight main and four jib battens, for renders only. |
+| `crew.count` | 2 | rule | ihca_rules_2025 |  |
+| `crew.min_weight` | 129.3 kg | rule | ihca_rules_2025 | Rule 7.1, both together. Women's and youth events 118.2 kg. |
+| `crew.trapeze_ankles` | {"outboard": 0.12, "z": 0.03} m | estimate |  | Ankles of a sailor on the trapeze, from the centre of the side bar. |
+
+### Hobie 16: sources
+
+| key | what | where | files |
+|---|---|---|---|
+| hc16_manual_eu | Hobie Cat Europe, Hobie Cat 16 assembly manual (rev. 12/2015) | https://media.hobie.com/digital_assets/hc16_manual_gb_201503.pdf | `sources/hobie16/hc16_manual_gb_201503.pdf`, `sources/hobie16/hc16_manual_gb_201503_p1.svg`, `sources/hobie16/hobie16_documents.md` |
+| h16_manual_us | Hobie Cat Company, Hobie 16 assembly manual (rev. 190109) | https://media.hobie.com/digital_assets/Hobie_16_Manual.pdf | `sources/hobie16/hobie_16_manual_us_190109.pdf`, `sources/hobie16/hobie16_documents.md` |
+| brochure_1971 | Coast Catamaran, Hobie Cat 16 brochure (1971), with front, side and plan views on page 4 | https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Brochure_2.pdf | `sources/hobie16/hobie16_brochure_1971.pdf`, `sources/hobie16/hobie16_brochure_1971_p4.jpg`, `sources/hobie16/hobie16_documents.md` |
+| brochure_1987 | Hobie Cat Company, Hobie Cat brochure (1987) | https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_Brochure.pdf | `sources/hobie16/hobie_cat_brochure_1987.pdf`, `sources/hobie16/hobie16_documents.md` |
+| ihca_rules_2025 | International Hobie Class Association, Class Rules 2025-2028 (rev. 1 June 2025), Hobie 16 rules, pages 20 to 22 | https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Racing_Rules.pdf | `sources/hobie16/ihca_class_rules_2025.pdf`, `sources/hobie16/hobie16_documents.md` |
+| ihca_rules_2015 | International Hobie Class Association, Rule Book 2013-2016 (rev. 151001) | https://www.sailing.org/tools/documents/HCAT2015CR011015a-[19163].pdf | `sources/hobie16/ihca_class_rules_2015.pdf`, `sources/hobie16/ihca_class_rules_2015.txt`, `sources/hobie16/hobie16_documents.md` |
+| hobie_com | Hobie Cat Company, Hobie 16 page (read as a search excerpt; the 2010 page, read in full, agrees) | https://www.hobie.com/sail/hobie-16/ | `sources/hobie16/hobie16_web_figures.md`, `sources/hobie16/hobie_2010_models_page.html` |
+| boat_specs | Boat-Specs.com, Hobie Cat 16 Classic | https://www.boat-specs.com/sailing/sailboats/hobie-cat/hobie-cat-16-classic | `sources/hobie16/hobie16_web_figures.md` |
+| sail_data | Good Old Boat / Sailrite sail data, Hobie 16 | https://goodoldboat.com/saildata/boat/hobie-16/ | `sources/hobie16/hobie16_web_figures.md` |
+| largiader | Jim Largiader, Hobie history (an owner's record of changes, with taped parts) | https://largiader.com/hobie/history/ | `sources/hobie16/largiader_hobie_history.html`, `sources/hobie16/hobie16_web_figures.md` |
+| hobie_forum | hobie.com forums, owners' tape measurements (read as search excerpts) | https://www.hobie.com/forums/ | `sources/hobie16/hobie16_web_figures.md` |
+
 ## Every source file
 
-85 files, 39 of them not in the public repository.
+101 files, 53 of them not in the public repository.
 
 | file | from | by | licence | retrieved | in the repository | sha256 (first 16) |
 |---|---|---|---|---|---|---|
@@ -377,3 +443,19 @@ as scripts that hold the points picked and reproduce the result.
 | `sources/outrage280/boattest_280_outrage_2019.md` | https://boattest.com/boats/boston-whaler/280-outrage-2019.md | notes made for this project, from: BoatTEST, "Boston Whaler 280 Outrage (2019-)" | facts and short quotations; source text belongs to its owner | 2026-12-21 | yes | `4f9ded28b8c99b71` |
 | `sources/outrage280/bw_280_outrage_2020_spec_sheet.pdf` | https://bostonwhaler.co.uk/pdfs/Outrage/280-OUTRAGE-2020-SPEC-SHEET-2.pdf | Boston Whaler, "2020 model year 280 Outrage" | not stated; not redistributed | 2026-12-22 | no | `bcc0640cb4dfe323` |
 | `sources/outrage280/bw_280_outrage_2020_spec_sheet.md` | https://bostonwhaler.co.uk/pdfs/Outrage/280-OUTRAGE-2020-SPEC-SHEET-2.pdf | notes made for this project, from: Boston Whaler, "2020 model year 280 Outrage" | facts and short quotations; source text belongs to its owner | 2026-12-22 | yes | `81c7b2eeb24c50be` |
+| `sources/hobie16/hc16_manual_gb_201503.pdf` | https://media.hobie.com/digital_assets/hc16_manual_gb_201503.pdf | Hobie Cat Europe, assembly manual (rev. 12/2015) | not stated; not redistributed | 2026-12-22 | no | `9582dadd9f1f2844` |
+| `sources/hobie16/hc16_manual_gb_201503_p1.svg` | https://media.hobie.com/digital_assets/hc16_manual_gb_201503.pdf | Hobie Cat Europe, assembly manual (rev. 12/2015) | not stated; not redistributed | 2026-12-23 | no | `cc41d3ad5d1c308c` |
+| `sources/hobie16/hobie_16_manual_us_190109.pdf` | https://media.hobie.com/digital_assets/Hobie_16_Manual.pdf | Hobie Cat Company, Hobie 16 assembly manual (rev. 190109) | not stated; not redistributed | 2026-12-22 | no | `7a82518d103ad7d7` |
+| `sources/hobie16/hobie16_brochure_1971.pdf` | https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Brochure_2.pdf | Coast Catamaran, Hobie Cat 16 brochure (1971) | not stated; not redistributed | 2026-12-22 | no | `9ef78cfeca21992a` |
+| `sources/hobie16/hobie16_brochure_1971_p1.jpg` | https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Brochure_2.pdf | Coast Catamaran, Hobie Cat 16 brochure (1971) | not stated; not redistributed | 2026-12-23 | no | `bfa9a715a55f4cbe` |
+| `sources/hobie16/hobie16_brochure_1971_p4.jpg` | https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Brochure_2.pdf | Coast Catamaran, Hobie Cat 16 brochure (1971) | not stated; not redistributed | 2026-12-23 | no | `2cd0e660d1595cea` |
+| `sources/hobie16/hobie16_brochure_1970s.pdf` | https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Brochure_1.pdf | Coast Catamaran, Hobie Cat 16 brochure (1970s) | not stated; not redistributed | 2026-12-22 | no | `c6a7cd14c0d550cc` |
+| `sources/hobie16/hobie_cat_brochure_1987.pdf` | https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_Brochure.pdf | Hobie Cat Company, brochure (1987) | not stated; not redistributed | 2026-12-22 | no | `bc543e1eabcb63d9` |
+| `sources/hobie16/hobie16_article_1997.pdf` | https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Article.pdf | Hobie Cat 16 web page, printed 1997 | not stated; not redistributed | 2026-12-22 | no | `4b04d70f55d52c44` |
+| `sources/hobie16/ihca_class_rules_2025.pdf` | https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Racing_Rules.pdf | International Hobie Class Association, Class Rules 2025-2028 (rev. 1 June 2025) | not stated; not redistributed | 2026-12-22 | no | `44b5eba2d8d63aa1` |
+| `sources/hobie16/ihca_class_rules_2015.pdf` | https://www.sailing.org/tools/documents/HCAT2015CR011015a-[19163].pdf | International Hobie Class Association, Rule Book 2013-2016 (rev. 151001) | not stated; not redistributed | 2026-12-22 | no | `2c97cc25322dd51d` |
+| `sources/hobie16/ihca_class_rules_2015.txt` | https://www.sailing.org/tools/documents/HCAT2015CR011015a-[19163].pdf | International Hobie Class Association, Rule Book 2013-2016 (rev. 151001) | not stated; not redistributed | 2026-12-22 | no | `e89f9c0736200150` |
+| `sources/hobie16/largiader_hobie_history.html` | https://largiader.com/hobie/history/ | Jim Largiader | not stated; not redistributed | 2026-12-22 | no | `4f57cfdebc945a61` |
+| `sources/hobie16/hobie_2010_models_page.html` | https://media.hobie.com/2010_archive/sailing/models_hobie16.html | Hobie Cat Company | not stated; not redistributed | 2026-12-22 | no | `16dc4e5f9cc0224e` |
+| `sources/hobie16/hobie16_web_figures.md` | https://www.hobie.com/sail/hobie-16/ | notes made for this project, from the seven web pages named in it | facts and short quotations; source text belongs to its owner | 2026-12-23 | yes | `8ea4a3da7a16d12f` |
+| `sources/hobie16/hobie16_documents.md` | https://media.hobie.com/digital_assets/hc16_manual_gb_201503.pdf | notes made for this project, from the manuals, brochures and class rules named in it | facts and short quotations; source text belongs to its owner | 2026-12-23 | yes | `964524a613386dca` |

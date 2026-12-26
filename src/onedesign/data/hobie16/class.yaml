@@ -1,0 +1,383 @@
+# Hobie 16: every number the model is built from, with where it comes from.
+# Schema: docs/SCHEMA.md. Units SI (m, kg, m2, deg). What is firm and what is not: NOTES.md.
+#
+# The class's hull, sail and rudder plans are not public. The side view is the builder's own vector drawing (Hobie Cat Europe,
+# 2015), which the published and taped dimensions check to 1 or 2 %. The hulls' breadths and section come from the 1971
+# brochure's plan and front view, a rougher drawing. lines.yaml holds both.
+schema: onedesign/class/1
+id: hobie16
+name: Hobie 16
+designer: Hobie Alter (introduced 1969 to 1971)
+builder: Hobie Cat Company (USA), Hobie Cat Europe, Hobie Cat Australasia
+rig: fully battened mainsail with a boom, battened jib on a forestay and bridle, rotating mast; two trapezes a side
+appendages: two asymmetric hulls and no boards; two kick-up rudders
+
+frame:
+  x: metres forward of the transoms, the aftmost point of the hulls (the rudders hang behind it)
+  y: metres to port of the boat's centreline (each hull's keel is at +- hull.centre_y)
+  z: metres up from the design waterline
+  dwl: >-
+    The builder publishes no waterline. This one is where the upright, level hulls float in salt water at the lightest racing
+    weight the class allows: boat 145.15 kg and crew 129.3 kg (hull.displacement_design).
+
+sources:
+  hc16_manual_eu:
+    title: Hobie Cat Europe, Hobie Cat 16 assembly manual (rev. 12/2015)
+    url: https://media.hobie.com/digital_assets/hc16_manual_gb_201503.pdf
+    files: [sources/hobie16/hc16_manual_gb_201503.pdf, sources/hobie16/hc16_manual_gb_201503_p1.svg, sources/hobie16/hobie16_documents.md]
+    accessed: 2026-12-22
+  h16_manual_us:
+    title: Hobie Cat Company, Hobie 16 assembly manual (rev. 190109)
+    url: https://media.hobie.com/digital_assets/Hobie_16_Manual.pdf
+    files: [sources/hobie16/hobie_16_manual_us_190109.pdf, sources/hobie16/hobie16_documents.md]
+    accessed: 2026-12-22
+  brochure_1971:
+    title: Coast Catamaran, Hobie Cat 16 brochure (1971), with front, side and plan views on page 4
+    url: https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_16_Brochure_2.pdf
+    files: [sources/hobie16/hobie16_brochure_1971.pdf, sources/hobie16/hobie16_brochure_1971_p4.jpg, sources/hobie16/hobie16_documents.md]
+    accessed: 2026-12-22
+  brochure_1987:
+    title: Hobie Cat Company, Hobie Cat brochure (1987)
+    url: https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Cat_Brochure.pdf
+    files: [sources/hobie16/hobie_cat_brochure_1987.pdf, sources/hobie16/hobie16_documents.md]
+    accessed: 2026-12-22
+  ihca_rules_2025:
+    title: International Hobie Class Association, Class Rules 2025-2028 (rev. 1 June 2025), Hobie 16 rules, pages 20 to 22
+    url: https://sailrite-saildata.nyc3.digitaloceanspaces.com/media/boat_documents/Hobie_Racing_Rules.pdf
+    files: [sources/hobie16/ihca_class_rules_2025.pdf, sources/hobie16/hobie16_documents.md]
+    accessed: 2026-12-23
+  ihca_rules_2015:
+    title: International Hobie Class Association, Rule Book 2013-2016 (rev. 151001)
+    url: https://www.sailing.org/tools/documents/HCAT2015CR011015a-[19163].pdf
+    files: [sources/hobie16/ihca_class_rules_2015.pdf, sources/hobie16/ihca_class_rules_2015.txt, sources/hobie16/hobie16_documents.md]
+    accessed: 2026-12-22
+  hobie_com:
+    title: Hobie Cat Company, Hobie 16 page (read as a search excerpt; the 2010 page, read in full, agrees)
+    url: https://www.hobie.com/sail/hobie-16/
+    files: [sources/hobie16/hobie16_web_figures.md, sources/hobie16/hobie_2010_models_page.html]
+    accessed: 2026-12-22
+  boat_specs:
+    title: Boat-Specs.com, Hobie Cat 16 Classic
+    url: https://www.boat-specs.com/sailing/sailboats/hobie-cat/hobie-cat-16-classic
+    files: [sources/hobie16/hobie16_web_figures.md]
+    accessed: 2026-12-22
+  sail_data:
+    title: Good Old Boat / Sailrite sail data, Hobie 16
+    url: https://goodoldboat.com/saildata/boat/hobie-16/
+    files: [sources/hobie16/hobie16_web_figures.md]
+    accessed: 2026-12-22
+  largiader:
+    title: Jim Largiader, Hobie history (an owner's record of changes, with taped parts)
+    url: https://largiader.com/hobie/history/
+    files: [sources/hobie16/largiader_hobie_history.html, sources/hobie16/hobie16_web_figures.md]
+    accessed: 2026-12-22
+  hobie_forum:
+    title: hobie.com forums, owners' tape measurements (read as search excerpts)
+    url: https://www.hobie.com/forums/
+    files: [sources/hobie16/hobie16_web_figures.md]
+    accessed: 2026-12-22
+
+quantities:
+  # ---------------------------------------------------------------- hulls
+  hull.loa:
+    value: 5.055
+    unit: m
+    kind: published
+    source: hobie_com
+    note: 16 ft 7 in, without the rudders. The mast to hull ratio of the manual's drawing confirms that they are left out.
+    alternatives:
+      - {value: 5.04, source: hobie_com, note: the same page's metric figure}
+      - {value: 5.11, source: hc16_manual_eu}
+  hull.beam:
+    value: 2.413
+    unit: m
+    kind: published
+    source: hobie_com
+    note: 7 ft 11 in.
+    alternatives: [{value: 2.43, source: boat_specs}]
+  hull.centre_y:
+    value: 1.050
+    unit: m
+    kind: drawing
+    source: brochure_1971
+    note: >-
+      Each keel line from the boat's centreline, front view. One owner taped 85 in (2.16 m) between the outer edges of the keels at the
+      front pylons (hobie_forum), against 2.10 m here between their centres.
+  hull.depth:
+    value: 0.473
+    unit: m
+    kind: drawing
+    source: hc16_manual_eu
+    note: Keel to the underside of the lip round the deck, at its lowest. The lip stands 0.04 m higher.
+  hull.deck_camber:
+    value: 0.01
+    unit: m
+    kind: estimate
+    note: How far the deck rises above its lip amidships. Photographs from abeam show no deck above the lip, so it is small.
+  hull.floor_to_bow:
+    value: 0.597
+    unit: m
+    kind: published
+    source: hobie_com
+    note: 23.5 in, standing on a floor. A check only; the hull rocks on its curved keel, so the sum of the two is what to compare.
+  hull.floor_to_stern:
+    value: 0.610
+    unit: m
+    kind: published
+    source: hobie_com
+    note: 24 in. The drawing gives 0.622 + 0.579 = 1.201 m for the two at the underside of the lip, 0.681 + 0.617 = 1.298 at its top, against 1.207 m.
+  hull.lwl:
+    value: 4.64
+    unit: m
+    kind: published
+    source: boat_specs
+    note: Its load is not said. A check only.
+  hull.draft:
+    value: 0.254
+    unit: m
+    kind: published
+    source: hobie_com
+    note: 10 in with the rudders up; the load is not said. A check only.
+    alternatives: [{value: 0.27, source: boat_specs}]
+  hull.draft_rudders_down:
+    value: 0.60
+    unit: m
+    kind: published
+    source: boat_specs
+    note: A check only.
+  hull.weight:
+    value: 145.15
+    unit: kg
+    kind: rule
+    source: ihca_rules_2025
+    note: Rule 8, the least a fully assembled boat may weigh (320 lb); also the published weight.
+    alternatives:
+      - {value: 142.9, source: brochure_1971, note: 315 lb}
+      - {value: [145, 155], source: hc16_manual_eu}
+  hull.maximum_load:
+    value: 362
+    unit: kg
+    kind: published
+    source: h16_manual_us
+    alternatives: [{value: 240, source: hc16_manual_eu}]
+  hull.displacement_design:
+    value: 274.45
+    unit: kg
+    kind: rule
+    source: ihca_rules_2025
+    note: The lightest boat and crew the class allows (145.15 + 129.3 kg, rules 8 and 7.1). Sets z = 0.
+  hull.water_density:
+    value: 1025
+    unit: kg/m3
+    kind: estimate
+    note: Salt water at 15 to 20 C.
+  hull.centre_of_gravity_height:
+    value: 0.9
+    unit: m
+    kind: estimate
+    note: >-
+      The bare boat's, above the keel; no weighing is public. Roughly 100 kg of hulls and frame at 0.5 m and 25 to 30 kg of rig at 3.5 m.
+      Not used by the build.
+  # ---------------------------------------------------------------- frame
+  frame.bar_diameter:
+    value: 0.078
+    unit: m
+    kind: drawing
+    source: brochure_1971
+    note: Crossbars and side bars, read on the plan, 0.075 to 0.08 m. The real bars are not all round.
+  frame.side_y:
+    value: 1.045
+    unit: m
+    kind: drawing
+    source: brochure_1971
+    note: Centre of each side bar from the centreline.
+  frame.crossbar_x:
+    value: {aft: 0.902, front: 2.931}
+    unit: m
+    kind: drawing
+    source: hc16_manual_eu
+    note: >-
+      Centre of each pylon. The 1987 brochure has the same drawing. The 1971 plan puts both about 0.14 m further forward; the 1971
+      cover photograph fits either, depending on how far away its camera was.
+    alternatives: [{value: {aft: 1.05, front: 3.06}, source: brochure_1971}]
+  frame.dolphin_striker_drop:
+    value: 0.17
+    unit: m
+    kind: drawing
+    source: brochure_1971
+    note: How far the rod under the front crossbar drops at its post. Compulsory (ihca_rules_2025, 6.4).
+  frame.pylon_width:
+    value: [0.07, 0.05]
+    unit: m
+    kind: estimate
+    note: Fore and aft, athwartships. The side view shows 0.06 to 0.08 m fore and aft; the other is a guess.
+  frame.trampoline_thickness:
+    value: 0.008
+    unit: m
+    kind: estimate
+    note: Thicker than the cloth, to keep the solid printable.
+  # ---------------------------------------------------------------- rudders
+  rudder.thickness:
+    value: {top: 0.0258, near_tip: 0.0127, near_tip_at: 0.0508, taper: 0.6096}
+    unit: m
+    kind: rule
+    source: ihca_rules_2025
+    note: >-
+      Rule 1.2, the largest allowed: 25.8 mm, tapering over 0.61 m to 12.7 mm at 50.8 mm above the tip. The outline is the
+      drawing's (lines.yaml, side.rudder); the class's profile plans are not public. The section is a NACA four-digit one, an estimate.
+  rudder.rake_setting:
+    value: 0.0286
+    unit: m
+    kind: published
+    source: h16_manual_us
+    note: 1-1/8 in, the standard rake adjustment. Recorded, not modelled apart from the drawing's own rake.
+  rudder.tiller_bar_length:
+    value: 1.93
+    unit: m
+    kind: published
+    source: hobie_forum
+    note: About 76 in between the tillers.
+  # ---------------------------------------------------------------- rig
+  rig.mast_length:
+    value: 8.077
+    unit: m
+    kind: published
+    source: hobie_com
+    note: 26 ft 6 in. The manual's drawing gives 8.16 m to the top of the sheave.
+    alternatives: [{value: 7.92, source: hc16_manual_eu, note: mast height}]
+  rig.mast_rake:
+    value: 4.1
+    unit: deg
+    kind: drawing
+    source: hc16_manual_eu
+    note: Racers are said to rake it further; no figure was found.
+  rig.mast_section:
+    value: [0.100, 0.060]
+    unit: m
+    kind: drawing
+    source: hc16_manual_eu
+    note: Fore and aft from the side view; athwartships is an estimate.
+  rig.boom_length:
+    value: 2.73
+    unit: m
+    kind: drawing
+    source: hc16_manual_eu
+  rig.boom_section:
+    value: [0.075, 0.050]
+    unit: m
+    kind: estimate
+    note: High and wide. The side view shows about 0.09 m with its line widths; the width is a guess.
+  rig.shroud_length:
+    value: 5.747
+    unit: m
+    kind: published
+    source: largiader
+    note: >-
+      18 ft 10.25 in from 2009. The model's hounds to chainplate is 5.86 m: the wire and its adjuster plate.
+    alternatives:
+      - {value: 5.766, source: largiader, note: 18 ft 11 in from 1995}
+      - {value: 5.842, source: largiader, note: 19 ft 2 in before that}
+  rig.bridle_length:
+    value: 1.156
+    unit: m
+    kind: published
+    source: largiader
+    note: 3 ft 9.5 in. The model's crown to bow is 1.32 m, with the adjuster at the bow.
+    alternatives: [{value: 1.118, source: ihca_rules_2025, note: the least allowed (5.1), pin to pin}]
+  rig.wire_diameter:
+    value: {shroud: 0.004, forestay: 0.004, bridle: 0.004, trapeze: 0.0024, sheet: 0.010}
+    unit: m
+    kind: estimate
+    source: ihca_rules_2025
+    note: The trapeze wires are the rule's least, 2.38 mm (9). The others are typical 1x19 wire and rope, not measured.
+  # ---------------------------------------------------------------- sails
+  sails.main:
+    value: {luff: 7.456, foot: 2.679, leech: 7.586, head: 0.084}
+    unit: m
+    kind: drawing
+    source: hc16_manual_eu
+    note: >-
+      Straight distances between the corners. The outline with its roach is lines.yaml side.main. boat_specs gives P 7.45 m, and the
+      eight battens agree with an owner's tape to 0.1 m or better.
+    alternatives: [{value: {luff: 7.315, foot: 2.743, leech: 7.666, head: 0.102}, source: sail_data}]
+  sails.main_area:
+    value: 13.77
+    unit: m2
+    kind: published
+    source: boat_specs
+    note: The outline has 13.70 m2.
+    alternatives: [{value: 15.14, source: brochure_1987, note: 163 sq ft with the spars}]
+  sails.jib:
+    value: {luff: 4.680, foot: 1.647, leech: 4.550}
+    unit: m
+    kind: drawing
+    source: hc16_manual_eu
+    alternatives:
+      - {value: {luff: 4.661, foot: 1.664, leech: 4.521}, source: largiader, note: a jib of 2000, taped to the middle clew hole}
+      - {value: {luff: 4.877, foot: 1.753, leech: 4.801}, source: sail_data}
+      - {value: {luff: 4.750, foot: 1.613, leech: 4.547}, source: hobie_forum}
+  sails.jib_area:
+    value: 4.06
+    unit: m2
+    kind: drawing
+    source: hc16_manual_eu
+    note: >-
+      The outline's, with its roach. The published 5.12 m2 (55 sq ft) does not fit any set of edges found, taped or drawn: the largest of
+      them, 4.88 x 4.80 x 1.75 m, encloses 4.17 m2 as a triangle. Use this one for forces, the published one to compare ratings.
+    alternatives: [{value: 5.12, source: boat_specs}, {value: 4.166, source: sail_data, note: a triangle}]
+  sails.battens:
+    value: [2.654, 2.565, 2.413, 2.273, 2.057, 1.778, 1.461, 1.016]
+    unit: m
+    kind: published
+    source: hobie_forum
+    note: One aftermarket mainsail, taped, foot to head. A check on the outline; the build uses the drawing.
+  sails.cambers:
+    value: {main: [0.10, 0.42], jib: [0.10, 0.38]}
+    unit: ""
+    kind: estimate
+    note: Camber over chord, and where from the luff. No sail scan of the class was found. The battens set it, so it varies from boat to boat.
+  sails.spinnaker_area:
+    value: 17.65
+    unit: m2
+    kind: rule
+    source: ihca_rules_2015
+    note: Youth events only, the most allowed, on a 3.2 m bowsprit. Not modelled.
+  sails.structure:
+    value: {main: {traced: main_panels}, jib: {traced: jib_panels}}
+    unit: ""
+    kind: drawing
+    source: hc16_manual_eu
+    note: The eight main and four jib battens, for renders only.
+  # ---------------------------------------------------------------- crew
+  crew.count:
+    value: 2
+    unit: ""
+    kind: rule
+    source: ihca_rules_2025
+  crew.min_weight:
+    value: 129.3
+    unit: kg
+    kind: rule
+    source: ihca_rules_2025
+    note: Rule 7.1, both together. Women's and youth events 118.2 kg.
+  crew.trapeze_ankles:
+    value: {outboard: 0.12, z: 0.03}
+    unit: m
+    kind: estimate
+    note: Ankles of a sailor on the trapeze, from the centre of the side bar.
+
+# Trim: [foot, head] degrees off the centreline. All estimates; the class publishes no sheeting angles. mast_rotation is how far
+# the mast is turned, its fore edge to windward.
+configurations:
+  upwind:
+    sails: [main, jib]
+    trim: {main: [3.0, 12.0], jib: [11.0, 19.0], mast_rotation: 35.0}
+    crew:
+      - {role: helm, pose: trapeze, mass: 68.0, x: 1.45, ankles: true, facing: 90}
+      - {role: crew, pose: trapeze, mass: 61.3, x: 2.15, ankles: true, facing: 90}
+  downwind:
+    sails: [main, jib]
+    trim: {main: [42.0, 58.0], jib: [32.0, 46.0], mast_rotation: 75.0}
+    crew:
+      - {role: helm, pose: sit_low, mass: 68.0, x: 1.35, side: windward, off_centre: 0.0, seat_on_frame: true, facing: 90}
+      - {role: crew, pose: sit_low, mass: 61.3, x: 2.10, side: windward, off_centre: 0.0, seat_on_frame: true, facing: 90}

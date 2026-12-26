@@ -64,9 +64,9 @@ jobs:
         run: |
           python - <<'EOF'
           import onedesign
-          from onedesign.boats import f50, ilca7, j105, outrage280
+          from onedesign.boats import f50, hobie16, ilca7, j105, outrage280
           assert "site-packages" in onedesign.__file__, onedesign.__file__
-          for mod, cfg in ((j105, "upwind"), (ilca7, "upwind"), (f50, "foiling_upwind"), (outrage280, "underway")):
+          for mod, cfg in ((j105, "upwind"), (ilca7, "upwind"), (f50, "foiling_upwind"), (outrage280, "underway"), (hobie16, "upwind")):
               boat = mod.build(cfg)
               assert boat.solids and all(m.volume > 0 for m in boat.solids.values()), mod.__name__
               print(mod.__name__, cfg, len(boat.solids), "solids")
